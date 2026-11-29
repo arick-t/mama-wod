@@ -25,7 +25,7 @@ _NOTE_WORDS = (
     r'scaling|scale|time\s+cap|rest\s+between|why|goals?|scoreboard|'
     r'[\w\s]{0,30}alternatives?'
 )
-_NOTE_LEAD = re.compile(r'^(?:' + _NOTE_WORDS + r')\s*[:\-–]', re.I)
+_NOTE_LEAD = re.compile(r'^(?:' + _NOTE_WORDS + r')\s*[:=\-–]', re.I)
 _NOTE_HEADING = re.compile(r'^(?:' + _NOTE_WORDS + r')\s*:\s*$', re.I)
 _WORK_LEAD = re.compile(r'^[\d:]')          # "10 Push-ups", ":30 hold", "2:00 Row"
 
