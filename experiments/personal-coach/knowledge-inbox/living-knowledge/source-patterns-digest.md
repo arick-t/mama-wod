@@ -124,6 +124,78 @@ Recurring **productive pairings** observed (inspire, don’t clone):
 
 <!-- WEEKLY_DIGEST_ANCHOR -->
 
+### 2026-11-22 — weekly digest
+- Window: 2026-11-16 → 2026-11-22 (Israel calendar; sources: myleo + Restoration only).
+- Sessions seen: myleo=7, restoration=7.
+- Format signals: for time:7, amrap:5, emom:3, partner:1.
+- Recurring part titles: General Warm-Up (×7); RPE: (×7); Primary Objective: (×7); Secondary Objective: (×6); For Time (×4); 2:00 AMRAP (×4); MOBILITY 3MIN (×4); Kettlebell Power Stairs (×4).
+- Load language samples: 20%, 00%, 40%, 50%, 60%, 75%, 24/16kg, 24/16kg, 5/30kg, 35/25kg, 60/40kg, 70/50kg.
+- Action for coach: strengthen matching principles in sections A–E above if signals confirm; do not append raw WODs.
+
+
+### 2026-11-15 — weekly digest
+- Window: 2026-11-09 → 2026-11-15 (Israel calendar; sources: myleo + Restoration only).
+- Sessions seen: myleo=7, restoration=7.
+- Format signals: emom:4, for time:3, partner:1.
+- Recurring part titles: RPE: (×5); Loading Notes: (×4); Modifications: (×4); MOBILITY 3MIN (×4); Primary Objective: (×4); Warm-Up (×3); General Warm-Up (×3); WARM UP 6MIN (×3).
+- Load language samples: 50%, 60%, 65%, 70%, 40%, 50%, 55%, 60%, 65%, 70%, 5/15kg, 15/12kg.
+- Action for coach: strengthen matching principles in sections A–E above if signals confirm; do not append raw WODs.
+
+
+### 2026-11-08 — weekly digest
+- Window: 2026-11-02 → 2026-11-08 (Israel calendar; sources: myleo + Restoration only).
+- Sessions seen: myleo=7, restoration=7.
+- Format signals: for time:8, amrap:3, stamina:1, partner:1.
+- Recurring part titles: General Warm-Up (×7); RPE: (×6); Primary Objective: (×6); Secondary Objective: (×6); Loading Notes: (×4); For Time (×4); Time Cap: (×4); MOBILITY 3MIN (×4).
+- Load language samples: 55%, 60%, 60%, 60%, 80%, 5/15kg, 5/15kg, 9/6kg, 15/12kg, 9/6kg, 40/30kg, 60%.
+- Action for coach: strengthen matching principles in sections A–E above if signals confirm; do not append raw WODs.
+
+
+### 2026-11-01 — weekly digest
+- Window: 2026-10-26 → 2026-11-01 (Israel calendar; sources: myleo + Restoration only).
+- Sessions seen: myleo=7, restoration=7.
+- Format signals: for time:5, amrap:4, partner:4, stamina:2, emom:2.
+- Recurring part titles: General Warm-Up (×7); Goal: (×6); RPE: (×6); Primary Objective: (×5); Secondary Objective: (×5); 12 Power Cleans (×5); MOBILITY 3MIN (×4); Barbell: (×4).
+- Load language samples: 50%, 55%, 60%, 65%, 5/15kg, 15/12kg, 24/16kg, 50/35kg, 60%, 75%, 60%, 75%.
+- Action for coach: strengthen matching principles in sections A–E above if signals confirm; do not append raw WODs.
+
+
+### 2026-10-25 — weekly digest
+- Window: 2026-10-19 → 2026-10-25 (Israel calendar; sources: myleo + Restoration only).
+- Sessions seen: myleo=7, restoration=7.
+- Format signals: for time:10, amrap:4, partner:4, emom:1, stamina:1.
+- Recurring part titles: General Warm-Up (×7); RPE: (×6); Loading Notes: (×5); Primary Objective: (×5); Secondary Objective: (×5); Goal: (×4); MOBILITY 4MIN (×3); WARM UP 4MIN (×3).
+- Load language samples: 50%, 60%, 65%, 70%, 60/40kg, 5/15kg, 15/12kg, 20/15kg, 40/30kg, 60%, 61/43kg, 5/15kg.
+- Action for coach: strengthen matching principles in sections A–E above if signals confirm; do not append raw WODs.
+
+
+### 2026-10-18 — weekly digest
+- Window: 2026-10-12 → 2026-10-18 (Israel calendar; sources: myleo + Restoration only).
+- Sessions seen: myleo=7, restoration=7.
+- Format signals: for time:6, emom:4, partner:4, amrap:3, stamina:1.
+- Recurring part titles: General Warm-Up (×7); Goal: (×7); RPE: (×6); Primary Objective: (×6); Secondary Objective: (×6); Barbell: (×5); MOBILITY 3MIN (×4); MOBILITY 4MIN (×3).
+- Load language samples: 70%, 70%, 61/43kg, 50/35kg, 60/40kg, 50%, 60%, 70%, 43/30kg, 34/25kg, 20/15kg, 20/14lbs.
+- Action for coach: strengthen matching principles in sections A–E above if signals confirm; do not append raw WODs.
+
+
+### 2026-10-11 — weekly digest
+- Window: 2026-10-05 → 2026-10-11 (Israel calendar; sources: myleo + Restoration only).
+- Sessions seen: myleo=7, restoration=7.
+- Format signals: amrap:9, for time:5, partner:5, emom:3, stamina:1.
+- Recurring part titles: General Warm-Up (×7); Goal: (×7); RPE: (×7); Primary Objective: (×7); Secondary Objective: (×7); Barbell: (×6); MOBILITY 3MIN (×5); WARM UP 5MIN (×4).
+- Load language samples: 61/43kg, 5/15kg, 50%, 60%, 70%, 50%, 60%, 70%, 32/24kg, 24/16kg, 5/15kg, 5/15kg.
+- Action for coach: strengthen matching principles in sections A–E above if signals confirm; do not append raw WODs.
+
+
+### 2026-10-04 — weekly digest
+- Window: 2026-09-28 → 2026-10-04 (Israel calendar; sources: myleo + Restoration only).
+- Sessions seen: myleo=7, restoration=6.
+- Format signals: amrap:2, for time:2, emom:1, partner:1.
+- Recurring part titles: Wall Ball: (×4); MOBILITY 3MIN (×3); MOBILITY 4MIN (×3); WARM UP 4MIN (×3); General Warm-Up (×3); Goals: (×3); RPE: (×3); General warm-up (×2).
+- Load language samples: 92%, 92%, 5/15kg, 75%, 70%, 75%, 50s/35s, 92%, 40/30kg, 50/35kg, 50%, 60%.
+- Action for coach: strengthen matching principles in sections A–E above if signals confirm; do not append raw WODs.
+
+
 ### 2026-09-27 — weekly digest
 - Window: 2026-09-21 → 2026-09-27 (Israel calendar; sources: myleo + Restoration only).
 - Sessions seen: myleo=7, restoration=7.
