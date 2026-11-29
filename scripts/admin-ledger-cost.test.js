@@ -227,7 +227,9 @@ async function addClients(from, to) {
      button asks whenever he says so (owner, 2026-10-02). */
   ok("the admin page sets no server timer at all", !/adminPollTimer = setInterval/.test(page));
   ok("the poll function is only called by hand or on return", !/setInterval[\s\S]{0,200}pollAdminListStamp/.test(page));
-  ok("coming back to the tab still asks once", /visibilitychange[\s\S]{0,160}pollAdminListStamp\(\)/.test(page));
+  /* And not on returning to the tab either (owner, 2026-11-29): manual refresh only. */
+  ok("COMING BACK TO THE TAB ASKS NOTHING", !/visibilitychange[\s\S]{0,300}pollAdminListStamp\(\)/.test(page));
+  ok("the place the poll started is empty on purpose", /function startAdminLivePoll\(\) \{\}/.test(page));
   ok("and there is a button to ask with", /id="btn-admin-refresh"[\s\S]{0,120}adminManualRefresh\(\)/.test(page));
   ok("which asks the cheap question first", /function adminManualRefresh[\s\S]{0,600}pollAdminListStamp\(\)/.test(page));
 

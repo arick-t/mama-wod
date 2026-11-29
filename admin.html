@@ -6,7 +6,7 @@
 <!-- The back office has no business in a search index. It carried no such tag while
      it was only an athlete admin; now that it also holds paying clients, it says so. -->
 <meta name="robots" content="noindex, nofollow">
-<title>DUCK-WOD Admin · 5.10</title>
+<title>DUCK-WOD Admin · 6.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Heebo:wght@400;600;700;800;900&display=swap" media="print" onload="this.media='all'">
@@ -633,6 +633,18 @@ header .count{background:var(--bg-elev);padding:4px 12px;border-radius:8px;
 /* Athlete tabs — calm active (soft brand fill), not glowing pills */
 .tabs-bar{background:var(--bg-elev);border-bottom:1px solid var(--line);padding:10px 20px;
   display:flex;gap:8px;overflow-x:auto;flex-shrink:0}
+/* THE STRIP HAS TO BE SCROLLABLE BY A PERSON, not just by scrollLeft.
+   With eighteen clients it overflows by 800px and there was no way to reach the far end:
+   the global ::-webkit-scrollbar rule sets only WIDTH, which is the vertical bar, so the
+   horizontal one kept its default height with a #333 thumb on a near-black track — present,
+   20px tall, and invisible. A mouse wheel does not scroll a horizontal container on Windows
+   either. So the owner had eight clients he could see and ten he could not (2026-10-05).
+   Its own bar, with contrast, plus a wheel that works — see the handler in the page. */
+.tabs-bar{scrollbar-width:thin;scrollbar-color:var(--brand) var(--bg)}
+.tabs-bar::-webkit-scrollbar{height:9px}
+.tabs-bar::-webkit-scrollbar-track{background:var(--bg);border-radius:5px}
+.tabs-bar::-webkit-scrollbar-thumb{background:#4a4a4a;border-radius:5px}
+.tabs-bar:hover::-webkit-scrollbar-thumb{background:var(--brand)}
 .athlete-tab{padding:8px 14px;border-radius:10px;background:var(--bg-panel);color:var(--text-muted);
   font-size:13px;cursor:pointer;white-space:nowrap;border:1px solid var(--line);flex-shrink:0;
   font-weight:600;transition:background .15s,border-color .15s,color .15s;box-shadow:none}
@@ -1388,6 +1400,9 @@ textarea#directives-input:focus{outline:2px solid var(--brand);border-color:tran
 .client-kind-card.is-athlete .ck-title{color:#9adcf5}
 .client-kind-card.is-athlete:hover{border-color:#7DD3F0;background:rgba(125,211,240,.13)}
 .client-kind-card.is-blank{border-inline-start-color:#4EC9B0;background:rgba(78,201,176,.06)}
+.client-kind-card.is-gym{border-inline-start-color:#E0A458;background:rgba(224,164,88,.06)}
+.client-kind-card.is-gym .ck-title{color:#efc189}
+.client-kind-card.is-gym:hover{border-color:#E0A458;background:rgba(224,164,88,.13)}
 .client-kind-card.is-blank .ck-title{color:#79dcc7}
 .client-kind-card.is-blank:hover{border-color:#4EC9B0;background:rgba(78,201,176,.13)}
 .client-kind-card.is-coach{border-inline-start-color:#B57BE8;background:rgba(181,123,232,.06)}
@@ -1688,7 +1703,7 @@ body:has(#intake-modal.open) #adminChatFloat{
 #intake-modal .itabs button.on.done{color:#fff}
 /* A step he has not reached yet. Drawn, so he can see the road; dead, because the
    answers between here and there have not been given. */
-#intake-modal .itabs button[disabled]{opacity:.38;cursor:not-allowed}
+#intake-modal .itabs button[disabled],#gymIntakeModal .itabs button[disabled]{opacity:.38;cursor:not-allowed}
 /* The header's "Step 3 of 8", the same line the studio card carries. */
 #athleteIntakeStep{font-size:12px;color:var(--text-meta);white-space:nowrap}
 
@@ -1734,6 +1749,84 @@ body:has(#intake-modal.open) #adminChatFloat{
   border-inline-start:2px solid var(--coach-deep)}
 #clientScreen .sub-branch .sub-branch{margin-bottom:4px}
 #clientScreen .pick-row{display:flex;gap:26px;flex-wrap:wrap;margin:0 0 12px}
+
+/* THE GYM QUESTIONNAIRE'S FORM RULES.
+   Everything above is scoped to #clientScreen, and the gym card is a floating modal that is
+   not inside it, so the BASE rows are repeated here under the modal's own id rather than
+   widening the originals, which serve the studio card and must not move.
+   The LOOK is not repeated. Since 23.1 the studio questionnaire is the reference face for all
+   of them ("תחקור אחד לשלושה"), so every rule that gives an answer its box, its dark field and
+   its step-bar tabs now names #gymIntakeModal alongside #intakeCard, a few dozen lines up —
+   ONE declaration serving both. A second copy of a look is a look that drifts. */
+/* The finished month borrows the questionnaire's form rules for its findings strip; the month
+   itself is drawn by PprogDisplay, whose own styles are global. */
+
+/* A CARD THAT FITS THE WINDOW, AND SCROLLS WHEN IT DOES NOT.
+   Without this the card simply grew past the bottom of the screen with no scrollbar of its
+   own and no way down — the owner had to zoom the whole browser out to reach the Next button
+   (2026-10-03). The studio card has carried exactly these two lines since the day it became a
+   modal; the gym card was written without them. */
+/* THE CARD'S SHAPE, AND WHY THESE FOUR LINES EXIST.
+   .intake-workspace is a flex column of FIXED height — height:min(92vh,900px) — and that one
+   declaration produced both of the owner's complaints, which looked like opposites:
+
+     tall step  (Schedule; Equipment with the list open) — the column had to find room, the
+                header has flex-shrink:0 and the TAB STRIP DOES NOT, so the strip was crushed
+                to thirteen pixels and Back/Next were pushed out. "לא רואים את הכותרות."
+     short step (Equipment ticked shut; Goals) — the card still stood 735px tall with 140px
+                of empty card below the buttons.
+
+   Measured in the browser on 2026-10-04; neither was visible from the source. The scroll I
+   put on the body the day before was a plaster on the symptom.
+
+   So: the strip and the buttons never shrink, only the QUESTIONS scroll, and the card is as
+   tall as what is in it up to the same ceiling. Scoped to this card — #intake-modal wears
+   .intake-workspace too and belongs to the other questionnaire. */
+#gymIntakeModal > .intake-workspace{height:auto;max-height:min(92vh,900px)}
+#gymIntakeModal .itabs{flex-shrink:0}
+#gymIntakeModal .intake-ws-body > .row{flex-shrink:0}
+#gymIntakeModal #gymIntakeBody{flex:1 1 auto;min-height:0;overflow-y:auto}
+#gymIntakeModal label.fld{display:block;margin:0 0 10px}
+#gymIntakeModal label.fld span{display:block;font-size:.8rem;color:var(--text-meta);margin:0 0 4px}
+#gymIntakeModal input[type=text]:not([class]),#gymIntakeModal input[type=number]:not([class]),
+#gymIntakeModal textarea:not([class]),#gymIntakeModal select:not([class]){
+  width:100%;font-family:var(--font-ui);font-size:16px;color:var(--text);background:var(--bg-panel);
+  border:1px solid var(--line);border-radius:8px;padding:11px}
+#gymIntakeModal textarea:not([class]){min-height:120px;resize:vertical;line-height:1.6;direction:ltr;text-align:left}
+#gymIntakeModal input:not([class]):focus,#gymIntakeModal textarea:not([class]):focus,
+#gymIntakeModal select:not([class]):focus{outline:2px solid var(--coach);outline-offset:1px}
+#gymIntakeModal .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#gymIntakeModal .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#gymIntakeModal .err{color:var(--brand);font-size:.88rem;margin:8px 0 0;min-height:1.2em}
+/* THE NAV ROW ONLY. The first version of this rule said "every button in the body", which
+   swallowed the tab strip and painted all five tabs brand orange — and it outranked the ghost
+   rule below it on specificity, so Back came out orange too (2026-09-30). The tabs have their
+   own look a few lines up; this is for Back, Next and the build button and nothing else. */
+#gymIntakeModal .intake-ws-body > .row button{
+  font-family:var(--font-ui);font-size:15px;font-weight:500;cursor:pointer;background:var(--brand);
+  color:#fff;border:0;border-radius:8px;min-height:44px;padding:10px 16px}
+#gymIntakeModal .intake-ws-body > .row button.ghost{
+  background:transparent;color:var(--text-muted);border:1px solid var(--line)}
+#gymIntakeModal .itabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#gymIntakeModal .itabs button{min-height:36px;padding:6px 13px;background:var(--bg-panel);color:var(--text-muted);
+  border:1px solid var(--line);white-space:nowrap;border-radius:8px;font-size:13.5px}
+#gymIntakeModal .itabs button.on{background:var(--coach-deep);color:#fff;border-color:var(--coach)}
+#gymIntakeModal .itabs button.done{border-color:var(--part);color:var(--part)}
+#gymIntakeModal .itabs button.on.done{color:#fff}
+#gymIntakeModal .gym-pane label.fld span{font-size:.82rem}
+#gymIntakeModal .chk-row{display:flex;gap:10px;cursor:pointer}
+#gymIntakeModal .chk-row input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--brand)}
+#gymIntakeModal .chk-row span{color:var(--text)}
+#gymIntakeModal .chk-row .inline-num{width:82px;margin-inline-start:14px;padding:8px 10px;text-align:center;
+  font-size:19px;font-weight:700;font-family:var(--font-display);letter-spacing:1px;
+  color:var(--brand-gold);border-color:var(--coach-deep);background:var(--bg-panel);border:1px solid var(--coach-deep);
+  border-radius:8px}
+#gymIntakeModal .sub-branch{margin:2px 0 12px;padding-inline-start:16px}
+#gymIntakeModal .sub-branch .sub-branch{margin-bottom:4px}
+#gymIntakeModal .pick-row{display:flex;gap:26px;flex-wrap:wrap;margin:0 0 12px}
+#gymIntakeModal .pprog-fixed-title{font-family:var(--font-display);font-size:1.02rem;margin:0 0 4px}
+#gymIntakeModal .pprog-fixed-note,#gymIntakeModal .meta{color:var(--text-meta);font-size:.82rem;margin:0 0 10px}
+#gymIntakeModal .pprog-skills-all span{color:var(--brand-gold);font-weight:600}
 /* The equipment checklist. One row per implement, the numbers on the same line as the tick,
    because a count that lives somewhere else is a count nobody fills in. */
 #clientScreen .equip-group{margin:0 0 14px}
@@ -1760,15 +1853,16 @@ body:has(#intake-modal.open) #adminChatFloat{
   width:min(920px,100%);max-height:92vh;overflow-y:auto;margin:0;border-radius:14px;
   box-shadow:0 20px 56px rgba(0,0,0,.5)}
 /* Every answer in a box of its own — the one visible difference between the two forms. */
-#intakeCard .chk-row{padding:10px 12px;background:#222;border:1px solid #444;border-radius:8px;
+#intakeCard .chk-row,#gymIntakeModal .chk-row{padding:10px 12px;background:#222;border:1px solid #444;border-radius:8px;
   align-items:center;margin:0 0 8px}
-#intakeCard .chk-row span{font-size:.88rem;line-height:1.35}
-#intakeCard .pick-row .chk-row{margin:0}
-#intakeCard .sub-branch{border-inline-start:2px solid var(--line);margin-inline-start:6px}
-#intakeCard label.fld span{font-size:.82rem;color:#aaa;line-height:1.4}
-#intakeCard .ipane textarea,#intakeCard .ipane input[type="text"],#intakeCard .ipane input[type="number"]{
+#intakeCard .chk-row span,#gymIntakeModal .chk-row span{font-size:.88rem;line-height:1.35}
+#intakeCard .pick-row .chk-row,#gymIntakeModal .pick-row .chk-row{margin:0}
+#intakeCard .sub-branch,#gymIntakeModal .sub-branch{border-inline-start:2px solid var(--line);margin-inline-start:6px}
+#intakeCard label.fld span,#gymIntakeModal label.fld span{font-size:.82rem;color:#aaa;line-height:1.4}
+#intakeCard .ipane textarea,#intakeCard .ipane input[type="text"],#intakeCard .ipane input[type="number"],
+#gymIntakeModal .gym-pane textarea,#gymIntakeModal .gym-pane input[type="text"],#gymIntakeModal .gym-pane input[type="number"]{
   background:#222;border:1px solid #555;border-radius:8px;color:#eee;font-family:inherit}
-#intakeCard .ipane textarea{min-height:88px}
+#intakeCard .ipane textarea,#gymIntakeModal .gym-pane textarea{min-height:88px}
 #intakeCard .age-range{display:flex;align-items:center;gap:10px}
 #intakeCard .age-range .inline-num{margin-inline-start:0;width:88px}
 #intakeCard .age-dash{color:var(--text-meta)}
@@ -1786,7 +1880,7 @@ body:has(#intake-modal.open) #adminChatFloat{
   font-size:.88rem;color:var(--text)}
 #intakeCard .cap-row .cap-none input{width:20px;height:20px;flex:0 0 auto;accent-color:var(--brand)}
 /* The tabs read like a step bar rather than a row of buttons in a card. */
-#clientScreen #intakeCard .itabs{padding:0 0 12px;border-bottom:1px solid var(--line);margin:0 0 14px}
+#clientScreen #intakeCard .itabs,#gymIntakeModal .itabs{padding:0 0 12px;border-bottom:1px solid var(--line);margin:0 0 14px}
 #clientScreen .equip-always{color:var(--text-muted);font-size:.74rem;margin:0 0 12px;line-height:1.5}
 #clientScreen .sched-sep{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 /* N sessions, laid out one under the other with the week navigation above them. */
@@ -1891,7 +1985,7 @@ header{flex-wrap:wrap;row-gap:8px}
   <div class="login-box">
     <div class="brand">DUCK-WOD</div>
     <div class="sub">Founder Admin · יציב</div>
-    <div class="ver" id="login-ver-badge" title="Admin 5.10 · Coach 3.1">Admin 5.10<span class="ver-sep">·</span><span class="ver-coach">Coach 3.1</span></div>
+    <div class="ver" id="login-ver-badge" title="Admin 6.0 · Coach 3.1">Admin 6.0<span class="ver-sep">·</span><span class="ver-coach">Coach 3.1</span></div>
     <input type="password" id="pw-input" placeholder="סיסמת אדמין" autocomplete="current-password"/>
     <label class="login-remember">
       <input type="checkbox" id="pw-remember"/>
@@ -1907,7 +2001,7 @@ header{flex-wrap:wrap;row-gap:8px}
   <header>
     <img class="hdr-duck" src="assets/hamamen-coach-duck.png" alt="" width="30" height="30" draggable="false">
     <span class="logo">DUCK-WOD</span>
-    <span class="ver-badge" id="admin-ver-badge" title="Admin 5.10 · Coach 3.1">Admin 5.10<span class="ver-sep">·</span><span class="ver-coach">Coach 3.1</span></span>
+    <span class="ver-badge" id="admin-ver-badge" title="Admin 6.0 · Coach 3.1">Admin 6.0<span class="ver-sep">·</span><span class="ver-coach">Coach 3.1</span></span>
     <span class="count-wrap">
       <span class="count" id="athlete-count" title="מספר הלקוחות והמתאמנים">0 לקוחות</span>
       <!-- The list is asked for when he asks for it. Nothing here runs on a clock
@@ -2342,6 +2436,7 @@ header{flex-wrap:wrap;row-gap:8px}
     </div>
     </div>
 
+
     <div id="detail" hidden></div>
   </div>
   </div>
@@ -2424,6 +2519,11 @@ header{flex-wrap:wrap;row-gap:8px}
         <span class="ck-desc">בלי תחקור. שם, מין, תשלום — וחודש של ימים ריקים שאתה כותב בעצמך.
           לינק, קוד ומסירה בדיוק כמו כל לקוח אחר.</span>
       </button>
+      <button type="button" class="client-kind-card is-gym" onclick="chooseClientKind('gym')">
+        <span class="ck-title">מתאמן חדר כושר</span>
+        <span class="ck-desc">אדם אחד בחדר כושר מסחרי. תחקור משלו — פיצול לפי מספר האימונים,
+          ציוד המכון, מגבלות, מטרות → לבנה של שישה שבועות. מוח נפרד, לא הקרוספיט.</span>
+      </button>
       <button type="button" class="client-kind-card is-coach" onclick="chooseClientKind('coach')">
         <span class="ck-title">מאמן / סטודיו</span>
         <span class="ck-desc">אתה כותב תוכנית שהוא מעביר למתאמנים שלו. תחקור רוחבי — ציוד, לו״ז,
@@ -2490,6 +2590,57 @@ header{flex-wrap:wrap;row-gap:8px}
 <!-- A click beside the box does NOT close it. The owner was two steps into an intake,
      clicked next to it by accident, and lost everything he had typed (owner,
      2026-09-03). Only "סגור" closes this, and it asks first. -->
+<!-- THE GYM QUESTIONNAIRE. A FLOATING CARD, like every other questionnaire in this module.
+     It was first built inside #clientScreen, which split the screen in two and looked nothing
+     like the others (owner, 2026-09-30). The reason it was put there is real and is handled
+     below instead: .fld, .chk-row, .pick-row, .sub-branch, .inline-num and .grid2 are all
+     scoped to #clientScreen, so a card outside it loses every one of them. The design spec
+     names both ways out; this is the second — the same rules, repeated under this modal's own
+     id, exactly as #intake-modal .itabs already does. -->
+<div class="modal-backdrop" id="gymIntakeModal">
+  <div class="intake-workspace" dir="ltr" style="text-align:left;max-width:720px"
+       onclick="event.stopPropagation()">
+    <div class="intake-ws-header" dir="rtl">
+      <h2 id="gymIntakeTitle">New gym client</h2>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="meta" id="gymIntakeStep"></span>
+        <button type="button" class="btn-secondary" onclick="closeGymIntake()">סגור</button>
+      </div>
+    </div>
+    <div class="intake-ws-body">
+      <div class="itabs" id="gymIntakeTabs" role="tablist"></div>
+      <div id="gymIntakeBody"></div>
+      <div class="row" style="margin-top:14px">
+        <button id="gxPrev" class="ghost" type="button" hidden>Back</button>
+        <button id="gxNext" type="button">Next</button>
+        <button id="gxCreate" type="button" hidden>Build the block</button>
+      </div>
+      <!-- One row, always here even when empty, so the card cannot jump as it fills. -->
+      <p class="err" id="gymIntakeErr" role="alert" style="min-height:1.2em"></p>
+    </div>
+    <!-- THE SAME DUCK THE OTHER QUESTIONNAIRE SHOWS WHILE THE BRAIN WRITES. The gym card had
+         nothing at all: a button that said "Building…" and then forty seconds of a form sitting
+         still (owner, 2026-10-03). Same classes, same video, same fallback — one look, not a
+         second copy of it. It is absolutely positioned against the card, so it covers the card
+         and nothing else. -->
+    <div id="gymBuildOverlay" class="admin-intake-build-overlay" aria-live="polite" aria-busy="true" hidden>
+      <div class="admin-intake-build-center">
+        <video id="gymBuildVideo" class="admin-intake-build-video" muted playsinline webkit-playsinline
+               loop preload="auto" poster="assets/hamamen-coach-duck.png">
+          <source src="assets/coach-thinking.mp4" type="video/mp4">
+        </video>
+        <!-- `hidden`, not an inline style: the attribute is how everything else on this
+             screen is shown and hidden, and the page's own reset already backs it. -->
+        <img id="gymBuildFallback" class="admin-intake-build-video" src="assets/hamamen-coach-duck.png"
+             alt="Coach" hidden width="340" height="340">
+        <div class="admin-intake-build-status" id="gymBuildStatus">
+          <strong>Coach</strong> is writing the week…
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="intake-modal">
   <!-- Three questionnaires, one face. This header is the studio card's header, down to
        the "Step N of M" beside the way out, because the owner opened all three in one
@@ -2696,7 +2847,7 @@ var DECLARATION_CYCLE_DAYS = 183; /* ~6 months */
  */
 var COACH_BUILD_MAY_SAVE = false;
 
-var ADMIN_UI_VERSION = "5.10";
+var ADMIN_UI_VERSION = "6.0";
 var LIVE_COACH_VERSION = "3.1";
 var LIVE_COACH_VERSION_FETCHED_AT = 0;
 
@@ -3473,13 +3624,13 @@ function pollAdminListStamp() {
  *     (he edited on his phone and turned back to the laptop);
  *   - and the refresh button beside the count asks whenever he says so.
  */
-function startAdminLivePoll() {
-  try {
-    document.addEventListener("visibilitychange", function () {
-      if (!document.hidden && adminIsAuthed()) pollAdminListStamp();
-    });
-  } catch (eVis) {}
-}
+/* Nothing asks the server on its own any more — not on a clock, not on returning to the
+   tab (owner, 2026-11-29): "if there are any updates, they are done by manual refresh —
+   that is entirely acceptable as a user experience, and we need nothing else". Twice the
+   Blob store was suspended by a page that asked without being told to. His own writes
+   still redraw what they changed, and ⟳ asks whenever he says so. Kept as a named no-op
+   so the place where the poll used to start says, in words, why it is empty. */
+function startAdminLivePoll() {}
 
 /**
  * "רענן" — the question, asked on purpose.
@@ -3988,9 +4139,60 @@ function toggleMonthlyIncome() {
   renderMonthlyIncome();
 }
 
+/**
+ * A WHEEL THAT WORKS ON A SIDEWAYS STRIP, and the open client brought into view.
+ *
+ * Windows does not scroll a horizontal container with a plain wheel — it wants shift — so a
+ * strip wider than the screen reads as a strip that cannot be moved. With eighteen clients
+ * the owner could see eight of them and had no way to reach the rest (2026-10-05).
+ *
+ * Bound once, on the element, and only when there is something to scroll: a wheel over a
+ * strip that fits must still scroll the PAGE.
+ */
+function wirePeopleStripScroll(sb) {
+  if (!sb || sb.__wheelWired) return;
+  sb.__wheelWired = true;
+  sb.addEventListener(
+    "wheel",
+    function (ev) {
+      if (sb.scrollWidth <= sb.clientWidth) return;
+      if (ev.deltaX) return; /* a trackpad already sends sideways — leave it alone */
+      /* Instantly, not smoothly. scroll-behavior:smooth restarts an animation on every tick,
+         so a wheel under it feels broken even though the number is moving. The one place that
+         DOES want easing asks for it itself — see scrollActiveTabIntoView. */
+      sb.scrollBy({ left: ev.deltaY, behavior: "auto" });
+      ev.preventDefault();
+    },
+    { passive: false }
+  );
+}
+
+/** The client he is looking at, dragged into view. Nothing else moves the strip for him. */
+function scrollActiveTabIntoView(sb) {
+  if (!sb) return;
+  var active = sb.querySelector(".athlete-tab.active");
+  if (!active || sb.scrollWidth <= sb.clientWidth) return;
+  var a = active.getBoundingClientRect();
+  var b = sb.getBoundingClientRect();
+  if (a.left >= b.left && a.right <= b.right) return;
+  /* BY ARITHMETIC, NOT BY scrollIntoView. On this strip — RTL, flex, inside a parent that
+     clips — scrollIntoView({inline:"center"}) simply does nothing in Chrome; measured on
+     2026-10-05 with the active chip sitting 587px off the left edge and staying there.
+     Where the chip should land, how far that is, and move by exactly that. */
+  var centre = b.left + (b.width - a.width) / 2;
+  var want = sb.scrollLeft + (a.left - centre);
+  /* The travel is the same number in both directions; which SIGN is legal is not. */
+  var span = sb.scrollWidth - sb.clientWidth;
+  var rtl = getComputedStyle(sb).direction === "rtl";
+  var min = rtl ? -span : 0;
+  var max = rtl ? 0 : span;
+  sb.scrollLeft = Math.max(min, Math.min(max, want));
+}
+
 function renderPeopleStrip() {
   var sb = document.getElementById("athlete-tabs");
   if (!sb || !window.AdminPeopleStrip) return;
+  wirePeopleStripScroll(sb);
   /* Not while he is holding one. A poll that redraws the strip mid-drag takes the chip
      out of his hand (owner, 2026-09-05). */
   if (stripDragging) return;
@@ -4013,6 +4215,7 @@ function renderPeopleStrip() {
      a second time. Two polls and every list load were rewriting this markup on a timer,
      identical byte for byte (owner, 2026-09-02). */
   if (sb.innerHTML !== nextHtml) sb.innerHTML = nextHtml;
+  scrollActiveTabIntoView(sb);
   var countEl = document.getElementById("athlete-count");
   if (countEl) {
     /* Both numbers, always. When the owner reported "all my athletes disappeared" there
@@ -7064,6 +7267,12 @@ function chooseClientKind(kind) {
     openBlankClientForm();
     return;
   }
+  /* Its own questionnaire, its own brain. Nothing about a gym client goes through the
+     functional path — see lib/gym-intake.js and lib/gym-layers/. */
+  if (kind === "gym") {
+    if (typeof openGymIntake === "function") openGymIntake();
+    return;
+  }
   if (kind === "coach") {
     /* The cross-cutting intake opens in place. It used to be a trip to another page —
        which is the seam the owner had me remove (2026-09-02). */
@@ -7723,6 +7932,10 @@ function showBrickFlags(res) {
     window.CoachBrickFlagsView.blockingBoxHtml(res || {}) +
     window.CoachBrickFlagsView.flagsBoxHtml(res || {}, {
       retryFn: "retryIntakeBlockAfterCut",
+      /* This path does not save. Since 22.0 an individual's build is a pipe test — the brick
+         comes back and is thrown away — so the notes box must not end with "ונשמרה" while the
+         status line beside it says the opposite (2026-10-05). */
+      saved: COACH_BUILD_MAY_SAVE === true,
     });
 }
 window.showBrickFlags = showBrickFlags;
@@ -8162,6 +8375,10 @@ tryRestoreAdminSession();
 <script src="lib/pprog-display.js"></script>
 <script src="lib/admin-day-edit.js"></script>
 <script src="lib/admin-done-debrief.js"></script>
+<script src="lib/gym-intake.js"></script>
+<!-- What one gym block leaves for the next: measured off the block that was delivered. -->
+<script src="lib/gym-handoff.js"></script>
+<script src="admin-gym-intake.js"></script>
 <script src="admin-fixed-intake.js"></script>
 <script src="lib/day-rest-toggle.js"></script>
 <script src="lib/coach-ledger.js"></script>
@@ -8209,7 +8426,7 @@ tryRestoreAdminSession();
   /* The same number admin.html shows, because this is the same back office and two
      versions on two pages of one product is a bug report waiting to happen.
      scripts/admin-clients-page.test.js fails if it drifts from admin.html's own. */
-  var ADMIN_UI_VERSION = "5.10";
+  var ADMIN_UI_VERSION = "6.0";
 
   var SESSION_KEY = "dw_admin_session";
   var REMEMBER_KEY = "dw_admin_remember";
@@ -8534,6 +8751,40 @@ tryRestoreAdminSession();
 
   function startNextBlock() {
     if (!S.program) return;
+    /* A GYM CLIENT'S NEXT MONTH IS NOT THIS QUESTIONNAIRE'S TO ASK FOR.
+       Pressing this used to open the STUDIO card, whose create button calls add_block with a
+       studio intake — it would have overwritten his own answers with answers from the wrong
+       questionnaire and left him four empty weeks (found in the browser, 2026-10-04). His
+       card is the gym one, opened on his own answers, carrying what the last block left
+       behind so the next one does not repeat it. */
+    if (isGymClient()) {
+      if (typeof window.openGymBlockFor !== "function" || !window.GymHandoff) {
+        banner("warn", "מסך תחקור חדר הכושר עוד לא נטען — נסה שוב בעוד רגע.");
+        return;
+      }
+      var gymBlocks = S.program.blocks || [];
+      var lastGym = gymBlocks[gymBlocks.length - 1];
+      var gymStart = (lastGym && parseInt(lastGym.startWeek, 10)) || 1;
+      var gymWeeks = (S.program.weeks || []).slice(gymStart - 1);
+      var carried = window.GymHandoff.handoffFrom({
+        block: { weeks: gymWeeks },
+        startWeek: gymStart,
+        answers: S.program.gymIntake || {},
+      });
+      window.openGymBlockFor({
+        programId: S.program.programId,
+        version: S.program.version,
+        clientName: S.program.clientName,
+        monthlyAmount: S.program.monthlyAmount,
+        paymentMethod: S.program.paymentMethod,
+        outputLanguage: S.program.outputLanguage,
+        answers: S.program.gymIntake || {},
+        /* No handoff when the last block is still empty: there is nothing to carry, and a
+           made-up one would tell the brain to avoid exercises nobody was given. */
+        handoff: carried.ok ? carried.handoff : null,
+      });
+      return;
+    }
     /* Nothing to ask a blank client: another month of empty squares, on the spot
        (owner, 2026-09-04). */
     if (isBlankClient()) {
@@ -8951,6 +9202,12 @@ tryRestoreAdminSession();
     if (unread.length) {
       html += '<div class="banner warn">' + unread.length + ' ימים שהלקוח שינה ואתה עוד לא פתחת. פתח יום כדי לסמן שנקרא.</div>';
     }
+    /* WHAT THE CHECK FOUND IN A MONTH THE GYM BRAIN JUST WROTE. It used to be printed above a
+       read-only preview in a box of its own; the box is gone (owner, 2026-10-03) and the
+       findings belong here, over the programme they are about. Blocking is what the athlete
+       cannot do; a flag is what a coach might have meant — deciding between them is his job,
+       which is why nothing here acts on them. */
+    html += gymFindingsHtml();
     /* No week bar: the calendar carries the W1…W5 rail itself, the same way the admin
        module shows a brick. A second week selector above it only competed with it. */
     html += '<div id="adminDays"></div>' +
@@ -11217,6 +11474,8 @@ tryRestoreAdminSession();
     if (g("data-nextblock")) { startNextBlock(); return; }
     if (g("data-brick-copy")) { copyBrickToSheet(); return; }
     if (g("data-brick-csv")) { downloadBrickCsv(); return; }
+    /* Read and dismissed. The findings are a report, not a state of the client. */
+    if (g("data-gym-findings-close")) { S.gymFindings = null; renderDetail(); return; }
     if (g("data-approve")) { approveBlock(parseInt(g("data-approve"), 10) || 0); return; }
 
     /* One click, one intent: the link and the code are the same handover, and asking
@@ -12372,6 +12631,15 @@ tryRestoreAdminSession();
           var built = typeof parseBlockFromText === "function" ? parseBlockFromText(j.text, j) : j.block;
           var builtWeeks = (built && built.weeks) || [];
           week = builtWeeks.length ? Object.assign({}, builtWeeks[0], { weekIndex: 1 }) : null;
+          /* AND IF THE WHOLE BLOCK WOULD NOT PARSE, TAKE THE WEEK THE SERVER ALREADY SAVED.
+             parseBlockFromText needs a closing BLOCK_JSON>>> or a text ending in "}", and a
+             truncated answer has neither — so a studio brick cut off in week four threw away
+             week one as well, which HAD arrived whole and was sitting right there in j.week
+             (2026-10-05). One rescued week is a week he can send; nothing is nothing. */
+          if (!week && j.week && j.week.days) {
+            week = Object.assign({}, j.week, { weekIndex: 1 });
+            builtWeeks = [];
+          }
           /* The block also comes back with the HEADERS of the weeks after it — theme,
              phase and the day map — and those are the plan the fills are written
              against, so they are kept now rather than asked for again. */
@@ -12481,6 +12749,11 @@ tryRestoreAdminSession();
   /** Four answers and an empty month — no questionnaire to open, ever. */
   function isBlankClient() {
     return !!(S.program && S.program.clientKind === "blank");
+  }
+
+  /** Written by the gym brain, from the gym questionnaire. Not this screen's to continue yet. */
+  function isGymClient() {
+    return !!(S.program && S.program.clientKind === "gym");
   }
 
   /**
@@ -13093,10 +13366,14 @@ tryRestoreAdminSession();
        touched, so it kept whatever it was last time - which is how backing out of an
        individual's intake and then adding a studio client showed the individual's
        next-block pane (owner, 2026-09-03). */
-    var allPanes = document.querySelectorAll(".ipane");
+    /* INSIDE THIS CARD. The selector used to be page-wide, and on 2026-09-30 that reached a
+       pane belonging to the gym questionnaire and hid it — a form that drew itself correctly
+       and then vanished, with nothing in the console to say why. These panes are the studio
+       card's; nobody else's are this function's business. */
+    var allPanes = document.querySelectorAll("#intakeCard .ipane");
     for (var pi = 0; pi < allPanes.length; pi++) allPanes[pi].hidden = true;
     tabs.forEach(function (t, i) {
-      var pane = document.querySelector('.ipane[data-pane="' + t.id + '"]');
+      var pane = document.querySelector('#intakeCard .ipane[data-pane="' + t.id + '"]');
       if (pane && i === iStep) pane.hidden = false;
     });
     el("intakeStep").textContent = "Step " + (iStep + 1) + " of " + tabs.length;
@@ -13557,6 +13834,61 @@ tryRestoreAdminSession();
     var params = new URLSearchParams(location.search);
   }
 
+  /** The gym check's findings, over the programme they are about. Nothing acts on them. */
+  function gymFindingsHtml() {
+    var f = S.gymFindings;
+    if (!f) return "";
+    var blocking = (f.blocking || []).slice(0, 12);
+    var flags = (f.flags || []).slice(0, 12);
+    if (!blocking.length && !flags.length) {
+      return '<div class="banner good">הבודק לא מצא מה להעיר' +
+        (f.model ? ' · ' + esc(f.model) : "") +
+        ' <button type="button" class="ghost sm" data-gym-findings-close="1">סגור</button></div>';
+    }
+    var html = '<div class="banner ' + (blocking.length ? "bad" : "warn") + '">';
+    html += '<div style="font-weight:700;margin:0 0 6px">הבודק עבר על הלבנה' +
+      (f.model ? ' · ' + esc(f.model) : "") + "</div>";
+    blocking.forEach(function (b) {
+      html += '<div style="margin:0 0 4px">⛔ ' + esc(b) + "</div>";
+    });
+    flags.forEach(function (x) {
+      html += '<div style="margin:0 0 4px">⚠️ ' + esc(x) + "</div>";
+    });
+    html += '<button type="button" class="ghost sm" data-gym-findings-close="1" style="margin-top:6px">סגור</button>';
+    return html + "</div>";
+  }
+
+  /**
+   * A client who has just been created, put on screen.
+   *
+   * Opened FROM the response rather than re-read. A failed re-read used to look exactly like
+   * the page ignoring him (owner, 2026-09-03), and that is worse for a client who now exists
+   * than an honest warning beside him.
+   */
+  function openGymCreated(program, warn) {
+    S.adding = false;
+    S.blockMode = false;
+    S.sel = program.programId;
+    S.program = program;
+    S.access = null;
+    S.wi = 0;
+    S.day = "sun";
+    S.calMode = "month";
+    S.selected = [];
+    S.edit = null;
+    S.edits = {};
+    adminOpenedSomeone = true;
+    try {
+      if (typeof window.renderPeopleStripActive === "function") {
+        window.renderPeopleStripActive(program.programId);
+      }
+    } catch (eStrip) {}
+    renderViewMode();
+    renderDetail();
+    loadList();
+    return { ok: true, program: program, warn: warn || "" };
+  }
+
   /**
    * The doors admin.html uses. This screen renders into #clientScreen, which sits beside
    * #content; the page decides which of the two is showing.
@@ -13633,6 +13965,8 @@ tryRestoreAdminSession();
       S.blockMode = false;
       /* A link belongs to the client it was issued for. */
       S.linkShown = "";
+      /* And so does a report about his block. */
+      S.gymFindings = null;
       S.moreOpen = false;
       openClient(programId);
     },
@@ -13671,6 +14005,150 @@ tryRestoreAdminSession();
      * opened from the response rather than re-read: a failed re-read used to look
      * exactly like the page ignoring him (owner, 2026-09-03).
      */
+    /**
+     * A COMMERCIAL-GYM CLIENT, AND THE MONTH THE GYM BRAIN JUST WROTE FOR THEM.
+     *
+     * Two calls, in this order and not the other way round. `create` asks the SERVER for the
+     * container — six weeks of squares, with the deload cadence laid over them and every
+     * training day flagged "I have not been over this" — because the shape of a month is the
+     * server's to decide for every kind, and a second way to lay one out is a second way to
+     * get it wrong. Only then is what the brain wrote poured into those squares.
+     *
+     * The flags SURVIVE that pour. They are the coach's own to-do list on a block nobody has
+     * read yet, and a month that arrived already ticked off would be a month nobody checks.
+     * A day with nothing written in it loses the flag: there is nothing there to review.
+     */
+    /**
+     * HIS NEXT SIX WEEKS, POURED INTO A BLOCK THE SERVER LAYS OUT.
+     *
+     * Same two calls as createGym and in the same order, and for the same reason: add_block
+     * decides which squares exist — six weeks, the deload cadence over them, every training
+     * day flagged unreviewed — and only then is what the brain wrote poured in. The weeks of
+     * the EARLIER blocks are left exactly as they are; a continuation must never rewrite a
+     * month the athlete has already trained.
+     */
+    addGymBlock: function (what, answers, weeks, findings) {
+      const target = what && typeof what === "object" ? what : {};
+      return api({
+        action: "add_block",
+        programId: target.programId,
+        expectedVersion: target.version || (S.program && S.program.version),
+        gymIntake: answers,
+      }).then(function (r) {
+        if (r.status !== 200 || !r.body.ok) {
+          return { ok: false, error: (r.body && r.body.error) || "" };
+        }
+        const program = r.body.program;
+        const blockIndex = r.body.blockIndex;
+        const written = Array.isArray(weeks) ? weeks : [];
+        /* Which weeks the new block occupies. appendEmptyBlock put them at the end, so the
+           block just added is the last `added` weeks of the programme. */
+        const total = (program.weeks || []).length;
+        const from = Math.max(0, total - (r.body.added || written.length));
+        S.gymFindings = findings || null;
+        if (!written.length) return openGymCreated(program);
+        const merged = (program.weeks || []).map(function (w, i) {
+          if (i < from) return w;
+          const src = written[i - from];
+          if (!src) return w;
+          const out = JSON.parse(JSON.stringify(w));
+          out.theme = String(src.theme || "");
+          out.summaryLine = String(src.summaryLine || "");
+          if (Array.isArray(src.overview)) out.overview = src.overview;
+          ["sun", "mon", "tue", "wed", "thu", "fri", "sat"].forEach(function (k) {
+            const day = out.days[k] || (out.days[k] = { parts: [] });
+            const fromDay = (src.days || {})[k] || {};
+            day.parts = Array.isArray(fromDay.parts) ? JSON.parse(JSON.stringify(fromDay.parts)) : [];
+            if (!day.parts.length) delete day.ownerUnreviewed;
+          });
+          return out;
+        });
+        return api({
+          action: "save",
+          programId: program.programId,
+          expectedVersion: program.version,
+          program: { weeks: merged },
+        }).then(function (r2) {
+          if (r2.status !== 200 || !r2.body.ok) {
+            return Object.assign(
+              openGymCreated(program, "הלבנה נוספה אבל התוכן לא נשמר: " + ((r2.body && r2.body.error) || "")),
+              { blockIndex: blockIndex }
+            );
+          }
+          return Object.assign(openGymCreated(r2.body.program), { blockIndex: blockIndex });
+        });
+      });
+    },
+
+    /**
+     * BUILD THE MONTH FOR A CLIENT WHOSE ANSWERS ARE ALREADY ON FILE.
+     *
+     * The studio path has always ended this way — create, read, and the questionnaire he just
+     * filled in becomes the month. The individual's questionnaire had no way to reach it, so
+     * his month was never written at all. The owner on what an end user's intake is FOR
+     * (2026-10-05): "אם יש מתאמן קצה שעבר תחקיר כל הרעיון הוא שהתחקיר יהפוך ללבנה ולא
+     * לאימונים ריקים" — an empty month belongs to a BLANK client and to nobody else.
+     */
+    buildMonthFromIntake: function () {
+      try {
+        if (brainAutoStart("intake")) {
+          renderDetail();
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    },
+
+    createGym: function (form, weeks, findings) {
+      var f = form || {};
+      return api({
+        action: "create",
+        clientKind: "gym",
+        clientName: f.clientName,
+        clientGender: f.clientGender,
+        monthlyAmount: f.monthlyAmount,
+        paymentMethod: f.paymentMethod,
+        gymIntake: f.gymIntake,
+        blockStart: israelSundayIso(),
+      }).then(function (r) {
+        if (r.status !== 200 || !r.body.ok) {
+          return { ok: false, error: (r.body && r.body.error) || "" };
+        }
+        var program = r.body.program;
+        var written = Array.isArray(weeks) ? weeks : [];
+        S.gymFindings = findings || null;
+        if (!written.length) return openGymCreated(program);
+        var merged = (program.weeks || []).map(function (w, i) {
+          var src = written[i];
+          if (!src) return w;
+          var out = JSON.parse(JSON.stringify(w));
+          /* The server owns the phase — it read the cadence off the questionnaire and the
+             absolute week, which is the one place that decision lives (POL-032). */
+          out.theme = String(src.theme || "");
+          out.summaryLine = String(src.summaryLine || "");
+          if (Array.isArray(src.overview)) out.overview = src.overview;
+          ["sun", "mon", "tue", "wed", "thu", "fri", "sat"].forEach(function (k) {
+            var day = out.days[k] || (out.days[k] = { parts: [] });
+            var from = (src.days || {})[k] || {};
+            day.parts = Array.isArray(from.parts) ? JSON.parse(JSON.stringify(from.parts)) : [];
+            if (!day.parts.length) delete day.ownerUnreviewed;
+          });
+          return out;
+        });
+        return api({
+          action: "save",
+          programId: program.programId,
+          expectedVersion: r.body.program.version,
+          program: { weeks: merged, outputLanguage: f.outputLanguage === "he" ? "he" : "en" },
+        }).then(function (r2) {
+          if (r2.status !== 200 || !r2.body.ok) {
+            /* The client EXISTS — saying "failed" would send the coach to make a second one. */
+            return openGymCreated(program, "הלקוח נוצר אבל הלבנה לא נשמרה: " + ((r2.body && r2.body.error) || ""));
+          }
+          return openGymCreated(r2.body.program);
+        });
+      });
+    },
     createBlank: function (form) {
       var f = form || {};
       return api({
@@ -13712,6 +14190,7 @@ tryRestoreAdminSession();
       });
     },
     close: function () {
+      S.gymFindings = null;
       S.adding = false;
       S.blockMode = false;
       S.sel = null;

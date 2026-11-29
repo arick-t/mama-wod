@@ -883,7 +883,13 @@ ok("a failed open is said out loud, not into a hidden banner", /showHdrToast\(wh
  * individual's next-block window. Two causes, both here: a pane belonging to no tab in
  * the current list was never touched, so it kept whatever it was last time; and nothing
  * emptied the fields between clients (owner, 2026-09-03). */
-ok("every pane is hidden before the current one is shown", /var allPanes = document\.querySelectorAll\("\.ipane"\)/.test(page));
+/* Scoped to the card, since 2026-09-30. Page-wide, it reached a pane belonging to the gym
+   questionnaire and hid it — a form that drew itself and then vanished. Every pane in THIS
+   card is still hidden first, which is what this check is for. */
+ok(
+  "every pane in this card is hidden before the current one is shown",
+  /var allPanes = document\.querySelectorAll\("#intakeCard \.ipane"\)/.test(page)
+);
 ok("a new client starts on an empty form", /function clearIntakeForm/.test(page));
 ok("and it is called when adding one", /clearIntakeForm\(\);[\s\S]{0,40}renderIntakeTabs\(\);/.test(page));
 ok("the individual tab is emptied too", /fillAthleteGoalsTab\(null\)/.test(page));
@@ -1085,7 +1091,13 @@ ok("the last tab asks about the place and the people", /id="inPopulation"/.test(
    failing loudly on its content. The list card is gone (the header's strip replaced
    it), so the open-client view is now what follows the wizard. */
 const intakeStart = page.indexOf('<div class="card" id="intakeCard"');
-const intakeEnd = page.indexOf('id="detail" hidden');
+/* End at whatever comes first: the next card, or the detail pane. The gym questionnaire is a
+   sibling card between the two (2026-09-30), and without this the slice ran straight through
+   it and read its Hebrew header as the studio card's own. */
+const nextCardAfterIntake = page.indexOf('<div class="card"', intakeStart + 10);
+const detailAt = page.indexOf('id="detail" hidden');
+const intakeEnd =
+  nextCardAfterIntake > intakeStart && nextCardAfterIntake < detailAt ? nextCardAfterIntake : detailAt;
 const intakeCard = intakeStart >= 0 && intakeEnd > intakeStart ? page.slice(intakeStart, intakeEnd) : "";
 ok("the intake card exists", intakeCard.length > 200);
 ok("the intake card is left-to-right", /id="intakeCard" dir="ltr"/.test(page));
@@ -1324,7 +1336,14 @@ ok(
   "and one show() call still drives it",
   (page.match(/show\("intakeCard"/g) || []).length === 1
 );
-ok("every answer sits in a box of its own", /#intakeCard \.chk-row\{padding:10px 12px/.test(page));
+/* The rule, not the selector LIST. Since 23.1 the gym questionnaire wears the same face and
+   is named on the same line, and a test that pinned the exact string would have read that
+   as a regression — the version-pin trap, in CSS. What matters is that #intakeCard is one
+   of the selectors carrying the box. */
+ok(
+  "every answer sits in a box of its own",
+  /(^|,)#intakeCard \.chk-row(,[^{]*)?\{padding:10px 12px/m.test(page)
+);
 
 /* --- the equipment tab, as the owner reordered it (2026-09-15) ------------- */
 const equipPane = page.slice(
@@ -1489,7 +1508,7 @@ ok("the individual's questionnaire carries the studio's title", /<h2 id="athlete
 ok("and its step counter", /<span class="meta" id="athleteIntakeStep">/.test(page));
 ok("and a strip of steps to press", /<div class="itabs" id="athleteIntakeTabs" role="tablist" hidden>/.test(page));
 ok("the strip is styled like the studio's", /#intake-modal \.itabs button\.on\{background:var\(--coach-deep\)/.test(page));
-ok("a step he has not reached is drawn but dead", /#intake-modal \.itabs button\[disabled\]\{opacity/.test(page));
+ok("a step he has not reached is drawn but dead", /(^|,)#intake-modal \.itabs button\[disabled\](,[^{]*)?\{opacity/m.test(page));
 
 ok("the steps are named in English", /profile: "Profile"/.test(fixedIntake) && /goals: "Goals"/.test(fixedIntake));
 ok("pressing one goes there", /window\.adminFixedGoto = function adminFixedGoto\(step\)/.test(fixedIntake));
