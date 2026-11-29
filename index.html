@@ -11390,8 +11390,16 @@ function esc(s) {
 }
 function formatLbToKg(str) {
   if (!str || typeof str !== "string") return str;
-  return str.replace(/\b(\d+(?:\.\d+)?)\s*(-?\s*lb)\b/gi, function(_, num, lbPart) {
+  /* The source already gives kilograms ("50/35lb (22.5/15kg)") — adding ours would only
+     repeat it, and wrongly when just one side of a pair was converted. */
+  if (/\d\s*kg\b/i.test(str)) return str;
+  /* A male/female pair converts as a pair: "50/35lb" → "50/35lb (23/16 kg)". */
+  return str.replace(/\b(\d+(?:\.\d+)?)(?:\/(\d+(?:\.\d+)?))?(\s*-?\s*lb)\b/gi, function(_, num, num2, lbPart) {
     var kg = Math.round(parseFloat(num) * 0.453592);
+    if (num2) {
+      var kg2 = Math.round(parseFloat(num2) * 0.453592);
+      return num + "/" + num2 + lbPart + " (" + kg + "/" + kg2 + " kg)";
+    }
     return num + lbPart + " (" + kg + " kg)";
   });
 }

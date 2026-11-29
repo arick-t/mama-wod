@@ -90,6 +90,17 @@ ok("but the coach still must never copy a published workout", /Never\*\* copy a 
 ok("the engine marks coaching notes on every save, locally", /from scrapers\._notes\s+import mark_notes/.test(engine) && /mark_notes\(w\.get\('sections'\)\)/.test(engine));
 ok("a line that opens with work is never turned into a note", /_WORK_LEAD = re\.compile\(r'\^\[\\d:\]'\)/.test(read("backend/scrapers/_notes.py")));
 
+/* ---- pounds → kilograms: never twice, pairs as pairs -------------------------------- */
+{
+  const a = index.indexOf("function formatLbToKg");
+  let i = index.indexOf("{", a), d = 0;
+  for (;; i++) { if (index[i] === "{") d++; else if (index[i] === "}") { d--; if (!d) break; } }
+  const formatLbToKg = new Function(index.slice(a, i + 1) + "; return formatLbToKg;")();
+  ok("a line that already gives kg is left alone", formatLbToKg("2 x 50/35lb (22.5/15kg)") === "2 x 50/35lb (22.5/15kg)");
+  ok("a male/female pair converts as a pair", formatLbToKg("21 Thrusters 95/65 lb") === "21 Thrusters 95/65 lb (43/29 kg)");
+  ok("a single load still converts", formatLbToKg("Deadlift 225lb") === "Deadlift 225lb (102 kg)");
+}
+
 /* ---- the disclaimer is there, and quiet --------------------------------------------- */
 ok("About says what we are: free, non-commercial, credited", /id="about-disclaimer"/.test(index) && /non-commercial/i.test(index));
 
