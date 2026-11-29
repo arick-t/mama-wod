@@ -946,7 +946,16 @@ async function main() {
   const bBeforeSign = await H.client(bClaim.body.clientToken, { action: "read", programId: bp.programId });
   ok("and signs the same terms as everyone else", bBeforeSign.status === 403 && bBeforeSign.body.code === "TERMS_REQUIRED");
   await H.client(bClaim.body.clientToken, { action: "sign", programId: bp.programId, accepted: true });
-  const bView = await H.client(bClaim.body.clientToken, { action: "read", programId: bp.programId });
+  /* Device + name (owner, 2026-11-29). The page sent no name at all; the server signs
+     with the one the owner gave this client, and the device beside it. */
+  const bSigRow = H.data.get("client-access/" + bp.programId + ".json");
+  ok(
+    "THE SIGNATURE CARRIES THE CLIENT'S NAME, NOT AN EMPTY FIELD",
+    !!(bSigRow && bSigRow.signature && bSigRow.signature.signerName) &&
+      bSigRow.signature.signerName === bp.clientName
+  );
+  ok("and the device that signed", !!(bSigRow && bSigRow.signature && bSigRow.signature.deviceId));
+  const bView =await H.client(bClaim.body.clientToken, { action: "read", programId: bp.programId });
   ok("but sees nothing until the block is approved", bView.status === 200 && (bView.body.program.blockGroups || []).length === 0);
   await H.owner({ action: "approve_block", programId: bp.programId, expectedVersion: bp.version, blockIndex: 1 });
   const bView2 = await H.client(bClaim.body.clientToken, { action: "read", programId: bp.programId });

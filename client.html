@@ -2299,27 +2299,13 @@ button.ghost:hover{color:var(--text)}
     } catch (e) {}
   });
 
-  /* A change from the coach's side is the only way this plan moves, so pull
-     whenever the page comes back to the foreground — but a phone foregrounds a page
-     dozens of times an hour, and every pull is a read we pay for. Coming back twice in
-     a minute shows what is already on screen. */
+  /* The plan is read when the page opens and when the client presses ⟳ — and at no
+     other moment (owner, 2026-11-29): "if there are any updates, they are done by manual
+     refresh — that is entirely acceptable as a user experience, and we need nothing
+     else". This page used to pull on every return to the foreground, and a phone
+     foregrounds a page dozens of times an hour: three reads each, on a store that allows
+     about 333 a day before it is suspended. */
   var lastProgramLoadMs = 0;
-  /* A minute was too long: the coach writes, the client flips back, and sees the old
-     plan (owner, 2026-09-02). Fifteen seconds is still one small read, not a poll. */
-  var FOREGROUND_MIN_GAP_MS = 15000;
-  function pullIfStale() {
-    if (frozenShown) return;
-    if (!state.program || state.edit) return;
-    if (Date.now() - lastProgramLoadMs < FOREGROUND_MIN_GAP_MS) return;
-    loadProgram();
-  }
-  document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState !== "visible") return;
-    pullIfStale();
-  });
-  /* Coming back to the tab on a desktop does not always change visibility — switching
-     windows fires focus instead, and that was the case where he saw a stale plan. */
-  window.addEventListener("focus", pullIfStale);
 
   /* A paused account has to stop being able to read the plan, and a client who leaves
      the tab open all morning never triggers a pull. So while the page is actually being

@@ -1337,7 +1337,13 @@ async function clientHandler(req, res, body) {
       programId: programId,
       accepted: body.accepted === true,
       deviceId: verified.device.id,
-      signerName: body.signerName,
+      /* The device AND the name (owner, 2026-11-29): "the signature must be tied to the
+         device + the name — fields we have filled anyway". The name is the one the
+         owner gave this client, read by the server a moment ago — never typed by the page,
+         which would let anyone sign under any name. The page's value is only a fallback
+         for a programme that has no name at all. */
+      signerName:
+        (kindRead.ok && kindRead.program && kindRead.program.clientName) || body.signerName,
       signedAtClient: body.signedAtClient,
       ip: clientIp(req),
       ua: String((req.headers && req.headers["user-agent"]) || "").slice(0, 300),

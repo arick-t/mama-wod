@@ -1312,12 +1312,18 @@
   }
 
   /**
-   * OFF until production (owner, 2026-09-02).
+   * The OLD build path, and it stays off. This flag does NOT decide whether finishing an
+   * intake costs money — read this before touching it.
    *
-   * True means finishing the intake asks Gemini for a four-week block — real money, on
-   * every rehearsal. It also puts a plan in front of the athlete that the owner has not
-   * read, which is the opposite of the procedure he set: he writes, he approves, he
-   * sends. Turn this on when the product goes live, not before.
+   * True would route the intake through generateIntakeBlockFromFixedPacket(), the
+   * pre-22.0 path that put a plan in front of the athlete before the owner had read it.
+   * False — today — creates the client with createAthleteAsClient(), and the client
+   * screen then builds the month by itself through brainAutoStart("intake"): ONE paid
+   * Gemini call per finished intake (about ₪0.20), which the owner asked for on
+   * 2026-10-05 ("the intake should become a brick, not empty workouts").
+   *
+   * Every paid call is behind his admin login (api/gym-coach.js, api/personal-coach.js
+   * refuse anyone else before reading the body), so only he can start one.
    */
   var ATHLETE_AI_BUILD_ENABLED = false;
 

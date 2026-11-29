@@ -55,3 +55,9 @@ data/coach-training/
 .vercel/
 .vercel
 .env*
+
+# Client programmes, access rows and the coach's book live in private Blob in production.
+# Copies on disk are local test data and never belong in a public repository (owner, 2026-11-29).
+data/client-access/
+data/client-programs/
+data/coach-ledger/

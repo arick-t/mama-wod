@@ -162,8 +162,11 @@ ok("an unstable connection is disclosed", /connection looks unstable/.test(html)
 
 /* --- the pull that keeps the plan current -------------------------- */
 
-ok("the page pulls on returning to the foreground", /visibilitychange/.test(html));
-ok("it does not pull while the coach is mid-edit", /if \(!state\.program \|\| state\.edit\) return;/.test(html));
+/* Manual refresh only (owner, 2026-11-29): the plan is read when the page opens and when
+   ⟳ is pressed — never on returning to the foreground. */
+ok("THE PAGE DOES NOT PULL ON RETURNING TO THE FOREGROUND", !/visibilitychange/.test(html));
+ok("nor on window focus", !/window\.addEventListener\("focus"/.test(html));
+ok("the ⟳ button is there to ask with", /id="cvRefresh"/.test(html) && /addEventListener\("click", manualRefresh\)/.test(html));
 /* Refresh is gone on the owner's instruction (2026-09-01), and it was redundant: the
    page already pulls when it comes back to the foreground and reloads itself after
    every save. A button that repeats what happens anyway reads as a button that is
@@ -250,8 +253,7 @@ ok("localhost still works for dev", /localhost/.test(html));
 /* Fifteen seconds, not sixty: the coach writes, the client flips back, and a minute of
    silence looked like the update never arrived (owner, 2026-09-02). Still one small
    read on return, never a poll. */
-ok("but not twice in a few seconds", /FOREGROUND_MIN_GAP_MS = 15000/.test(html) && /Date\.now\(\) - lastProgramLoadMs < FOREGROUND_MIN_GAP_MS/.test(html));
-ok("switching windows counts as coming back", /window\.addEventListener\("focus", pullIfStale\)/.test(html));
+ok("no foreground pull survives anywhere on the page", !/pullIfStale|FOREGROUND_MIN_GAP_MS/.test(html));
 
 
 /* The rest tick is a mark here too: nothing is written until Save, or until the day is

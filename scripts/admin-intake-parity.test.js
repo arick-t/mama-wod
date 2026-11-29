@@ -589,11 +589,11 @@ ok("admin remembers session token not password", /pw-remember/.test(adminHtml) &
  *
  * A poll asks one small question now. These assertions are the reason it stays that way.
  * --------------------------------------------------------------------- */
-ok("there is still a live poll", /startAdminLivePoll/.test(adminHtml));
-ok("it asks for a stamp, not the list", /pollAdminListStamp\(\);/.test(adminHtml) && /action: "admin_list_stamp"/.test(adminHtml));
+ok("the live poll is an empty function — nothing asks on its own (owner, 2026-11-29)", /function startAdminLivePoll\(\) \{\}/.test(adminHtml));
+ok("⟳ asks for a stamp, not the list", /function adminManualRefresh[\s\S]{0,600}pollAdminListStamp\(\)/.test(adminHtml) && /action: "admin_list_stamp"/.test(adminHtml));
 ok("the poll does NOT fetch the list directly", !/\}, ADMIN_POLL_MS\);[\s\S]{0,80}loadAthletes/.test(adminHtml));
 ok("only a changed stamp pays for the list", /if \(!stamp \|\| stamp === lastAdminListStamp\) return;/.test(adminHtml));
-ok("returning to the tab asks the cheap question too", /if \(!document\.hidden && adminIsAuthed\(\)\) pollAdminListStamp\(\)/.test(adminHtml));
+ok("returning to the tab asks NOTHING — manual refresh only (owner, 2026-11-29)", !/if \(!document\.hidden && adminIsAuthed\(\)\) pollAdminListStamp\(\)/.test(adminHtml));
 /* The literal moved on 2026-09-30, on the way back to the free plan: 45 seconds cost an
    open tab about 14,000 reads a month, two minutes costs roughly 5,300. Pinning the
    NUMBER is what let the badge lie for two releases elsewhere, so what is pinned here
