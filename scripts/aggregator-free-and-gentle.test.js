@@ -75,6 +75,21 @@ const serverSide = ["api", "lib"].flatMap((d) =>
   fs.readdirSync(path.join(root, d)).filter((f) => f.endsWith(".js")).map((f) => read(`${d}/${f}`)));
 ok("no server or coach code reads the imported workouts", serverSide.every((s) => !/workouts\.json|special_cache/.test(s.replace(/\/\*[\s\S]*?\*\//g, ""))));
 
+/* ---- ...and the coach's brain carries nothing distilled from them (owner, 2026-11-29) - */
+const brief = require(path.join(root, "lib", "coach-foundation-brief.js"));
+const coachPrompt = require(path.join(root, "lib", "hamamen-prompt.js"));
+const coachPolicy = require(path.join(root, "lib", "coach-policy.js"));
+const SOURCE_FLAVOR = /דפוסי מקורות|source[- ]patterns?|myleo\s*\+\s*restoration|steal \(rebuild/i;
+ok("the foundation brief has no source-patterns section", !SOURCE_FLAVOR.test(brief));
+ok("the coach's prompt does not point at a source-patterns document", !SOURCE_FLAVOR.test(String(coachPrompt)));
+ok("the coach's policy does not point at one either", !SOURCE_FLAVOR.test(String(coachPolicy)));
+ok("the programming instruction does not name it", !/דפוסי מקורות/.test(read("api/personal-coach.js")));
+ok("but the coach still must never copy a published workout", /Never\*\* copy a published session/.test(String(coachPolicy)));
+
+/* ---- coaching notes show as notes ---------------------------------------------------- */
+ok("the engine marks coaching notes on every save, locally", /from scrapers\._notes\s+import mark_notes/.test(engine) && /mark_notes\(w\.get\('sections'\)\)/.test(engine));
+ok("a line that opens with work is never turned into a note", /_WORK_LEAD = re\.compile\(r'\^\[\\d:\]'\)/.test(read("backend/scrapers/_notes.py")));
+
 /* ---- the disclaimer is there, and quiet --------------------------------------------- */
 ok("About says what we are: free, non-commercial, credited", /id="about-disclaimer"/.test(index) && /non-commercial/i.test(index));
 

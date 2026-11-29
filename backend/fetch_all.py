@@ -51,6 +51,7 @@ from scrapers.heroes        import fetch_hero, fetch_all_heroes
 from scrapers.benchmarks    import fetch_all_benchmarks, fetch_benchmarks_for_days
 from scrapers.open_wods     import fetch_open, fetch_all_open
 from scrapers._polite       import stats as polite_stats
+from scrapers._notes        import mark_notes
 
 DATA_DIR  = Path(__file__).parent.parent / 'data'
 DATA_FILE = DATA_DIR / 'workouts.json'
@@ -223,6 +224,12 @@ def main():
             else:
                 stats['fail'] += 1
                 print("    ❌ No workout returned")
+
+    # Coaching notes ("Loading Notes:", "Stimulus:", "(Score is …)") are marked so the app
+    # shows them as notes. Local and idempotent — no request, no change on the next run.
+    for ws in data['workouts'].values():
+        for w in ws:
+            mark_notes(w.get('sections'))
 
     cutoff = (now_i - timedelta(days=DAYS)).strftime('%Y-%m-%d')
     for k in [k for k in data['workouts'] if k < cutoff]:
