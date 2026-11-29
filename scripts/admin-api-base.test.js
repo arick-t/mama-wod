@@ -32,9 +32,13 @@ ok("fixed intake uses adminApiUrl for handoff", /fetch\(adminApiUrl\("\/api\/adm
    matters is that the base comes from adminApiUrl and never from a bare path. */
 ok("claim builds its URL with adminApiUrl", /adminApiUrl\("\/api\/admin-handoff/.test(claimHtml));
 ok("claim never fetches a bare /api path", !/fetch\("\/api\//.test(claimHtml));
-ok("athlete snapshot helper uses getApiBase", /function pprogAdminSnapshotUrl/.test(indexHtml) && /getApiBase\(\)/.test(indexHtml.slice(indexHtml.indexOf("function pprogAdminSnapshotUrl"), indexHtml.indexOf("function pprogAdminSnapshotUrl") + 400)));
+/* 24.1 (owner, 2026-11-29): the public app never talks to the admin. The in-app coach that
+   pushed snapshots and pulled admin edits has been off since 21.7; in 24.1 its doors were
+   shut and their helpers removed. Inverted rather than deleted, so re-opening a door fails
+   the suite and says why. */
+ok("the app has no admin snapshot helper", !/function pprogAdminSnapshotUrl/.test(indexHtml));
 ok("athlete snapshot push is not relative /api", !/fetch\("\/api\/admin-snapshot"/.test(indexHtml));
-ok("athlete snapshot fetch uses helper", /fetch\(pprogAdminSnapshotUrl\(\)/.test(indexHtml));
+ok("the app never fetches the admin snapshot endpoint", !/admin-snapshot"/.test(indexHtml.replace(/\/\*[\s\S]*?\*\//g, "")));
 ok(
   "handoff links use pagesAbsoluteUrl",
   /pagesAbsoluteUrl\(d\.path\)/.test(adminHtml) || /pagesAbsoluteUrl\(linkPath\)/.test(fixedJs)

@@ -3,6 +3,10 @@ CrossFit.com Scraper - FIXED for current site structure (2026)
 The site now uses React/Next.js - content may be in different selectors
 """
 import requests
+try:
+    from ._polite import get as polite_get
+except ImportError:
+    from _polite import get as polite_get
 from bs4 import BeautifulSoup
 from datetime import datetime
 import re
@@ -43,6 +47,46 @@ def parse_sections(lines):
     return sections or [{'title': 'WORKOUT', 'lines': lines}]
 
 
+# ── The workout block (2026-11-29) ────────────────────────────────────────────
+# crossfit.com renders the day's post inside div[class*="_workout-of-the-day-content"]:
+# the workout paragraphs first, then bold-led extras we deliberately leave out (owner:
+# "only the workout, no explanations"). For past days that block often arrives empty —
+# the old fallback then scraped comments or an unrelated article. Empty now means None.
+_EXTRAS_RE = re.compile(
+    r'^(stimulus|intermediate|beginner|scaling|resources|find a gym|coaching|'
+    r'compare to|post (?:time|total|rounds|load|reps|score|results?)|'
+    r'read more|see course photos)', re.I)
+
+
+def parse_wod_block(soup):
+    box = soup.find(class_=lambda c: c and '_workout-of-the-day-content' in c)
+    if not box:
+        return None
+    lines = []
+    for p in box.find_all(['p', 'li']):
+        if p.find(['p', 'li']):
+            continue
+        for br in p.find_all('br'):
+            br.replace_with('\n')
+        first = p.get_text('').strip()
+        if _EXTRAS_RE.match(first):
+            if re.match(r'^(stimulus|intermediate|beginner|scaling|resources|find a gym)', first, re.I):
+                break                     # everything after this is commentary
+            continue                      # a single extra line ("Post total calories to comments.")
+        for raw in p.get_text('').split('\n'):
+            t = re.sub(r'\s+', ' ', raw.replace('\xa0', ' ')).strip()
+            if t:
+                lines.append(t)
+    if not lines or lines[0].lower().startswith('rest day'):
+        return None
+    section = {'title': 'WORKOUT', 'lines': lines}
+    if lines[0].endswith(':') and len(lines) > 1:
+        section['sub_title'] = lines[0].rstrip(':')
+        section['lines'] = lines[1:]
+    return [section]
+
+
+
 def fetch_workout(date):
     """Fetch from CrossFit.com - tries multiple URL formats. Rest day on Sundays: skip."""
     if date.weekday() == 6:  # Sunday = rest day on CrossFit.com
@@ -55,13 +99,26 @@ def fetch_workout(date):
 
     try:
         print(f"    → Fetching {url}")
-        r = requests.get(url, timeout=15, headers=HEADERS)
+        r = polite_get(url, timeout=15, headers=HEADERS)
 
         if r.status_code != 200:
             print(f"    → Status {r.status_code}")
             return None
 
         soup = BeautifulSoup(r.text, 'html.parser')
+
+        # The workout block is the only source of truth; no guessing from the rest of the page.
+        sections = parse_wod_block(soup)
+        if not sections:
+            print("    → No workout in the post (rest day, or not rendered for past days)")
+            return None
+        return {
+            'date':        date_str,
+            'source':      'crossfit_com',
+            'source_name': 'CrossFit.com',
+            'url':         url,
+            'sections':    sections,
+        }
 
         # Remove noise
         for tag in soup.find_all(['script', 'style', 'img', 'nav',

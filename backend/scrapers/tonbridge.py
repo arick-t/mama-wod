@@ -11,6 +11,10 @@ Logic:
 """
 import re
 import requests
+try:
+    from ._polite import get as polite_get
+except ImportError:
+    from _polite import get as polite_get
 from bs4 import BeautifulSoup
 from datetime import datetime, timedelta
 
@@ -22,116 +26,90 @@ HEADERS = {
     ),
 }
 
-# Only these start a new top-level section (כותרת משנה). Do NOT use generic hints
-# like 'power' or 'barbell' so lines like "6 Power Snatch @ 60/42.5kg" stay content.
-FIRST_LEVEL_HEADERS = [
-    'strength', 'met con', 'metcon', 'wod', 'warm', 'warm up', 'conditioning',
-    'skill', 'gymnastics', 'cool down', 'accessory', 'olympic', 'endurance',
-]
-# First line under Met Con that matches this → sub_title (תת כותרת משנה), like 1013.
-SUB_TITLE_PATTERN = re.compile(
-    r'^\d+\s*Rounds?\s+(?:For\s+Time|for\s+time)',
-    re.IGNORECASE
+# A heading is a known section word at the start of a line, optionally followed by
+# ":" / ":-" and a name on the same line ("Metcon:- Chipper", "Hero WOD:", "Strength:-").
+HEADER_RE = re.compile(
+    r'^(?P<head>hero\s+wod|team\s+wod|partner\s+wod|wod|strength(?:\s*&\s*skill)?|'
+    r'met\s*con|metcon|warm[\s-]*up|conditioning|skill|gymnastics|accessory|'
+    r'cool[\s-]*down|endurance|olympic(?:\s+lifting)?|finisher|core)'
+    r'\s*(?::\s*-?|-|–)?\s*(?P<rest>.*)$',
+    re.IGNORECASE,
 )
-# Also treat as sub_title: "X Min EMOM", "X Min AMRAP", "For Time:", etc.
-SUB_TITLE_ALSO = re.compile(
-    r'^(\d+\s*Min\s+(?:EMOM|AMRAP|Amrap|Emom)|For\s+Time\s*:|AMRAP|EMOM\b)',
-    re.IGNORECASE
+# A line that names the format of the piece → shown as a sub heading, like myleo.
+FORMAT_RE = re.compile(
+    r'(\bamrap\b|\bemom\b|\be\d+mom\b|for\s+time|\brft\b|\btabata\b|'
+    r'\brounds?\b.*:|\bevery\s+\d|\bon\s+the\s+minute|\bcap\b|\bchipper\b)',
+    re.IGNORECASE,
 )
 
 
-def _is_first_level_header(line):
-    """True only if line is exactly or starts with a known section title (e.g. Strength:, Met Con:)."""
+def _header(line):
+    """(title, rest) when the line opens a section, else None. Long lines are content."""
     s = (line or '').strip()
     if not s or len(s) > 70:
-        return False
-    lo = s.lower()
-    for h in FIRST_LEVEL_HEADERS:
-        if lo == h or lo.startswith(h + ':') or lo.startswith(h + ' '):
-            return True
-    return False
+        return None
+    m = HEADER_RE.match(s)
+    if not m:
+        return None
+    rest = (m.group('rest') or '').strip()
+    # "WOD 5 rounds of…" with no colon/dash is ordinary text, not a heading.
+    sep = s[len(m.group('head')):len(s) - len(rest)] if rest else ':'
+    if rest and not re.search(r'[:\-–]', sep):
+        return None
+    head = re.sub(r'\s+', ' ', m.group('head')).strip()
+    lo = head.lower()
+    if lo.replace(' ', '') == 'metcon':
+        head = 'METCON'
+    elif lo == 'wod':
+        head = 'WOD'
+    else:
+        head = head[:1].upper() + head[1:]
+    return head, rest
 
 
-def _normalize_section_title(raw):
-    """Display: Strength, METCON (חובר), WOD. Met Con → METCON."""
-    lo = (raw or '').strip().lower()
-    if 'met con' in lo or 'metcon' in lo:
-        return 'METCON'
-    if 'strength' in lo:
-        return 'Strength'
-    if 'wod' in lo:
-        return 'WOD'
-    return (raw or '').strip()
-
-
-def _is_sub_title_line(line):
-    """תת כותרת: שורה המכילה rounds / for time / EMOM (הדפוס החזק – בדרך כלל השורה הראשונה אחרי Met Con)."""
-    s = (line or '').strip()
-    if not s:
-        return False
-    lo = s.lower()
-    if 'rounds' in lo or 'for time' in lo or 'emom' in lo:
-        return True
-    return bool(SUB_TITLE_PATTERN.match(s) or SUB_TITLE_ALSO.match(s))
-
-
-def _is_note_line(line):
-    """הערה: משקל/אופציה/הנחיה – למשל 16/24kg KB, so do 4 STOH..., rx+ option."""
-    s = (line or '').strip()
-    if not s or len(s) > 120:
-        return False
-    lo = s.lower()
-    if re.search(r'\d+/\d+\s*kg', lo) or re.search(r'\d+\s*kg\b', lo):
-        return True
-    if ' so do ' in lo or ' so do' in lo or 'option:' in lo or 'rx+' in lo or 'rx:' in lo:
-        return True
-    return False
+def post_lines(container):
+    """Every visible line of a post, keeping the author's line breaks and keeping
+    inline links/bold inside their line."""
+    for br in container.find_all('br'):
+        br.replace_with('\n')
+    blocks = [p for p in container.find_all(['p', 'li', 'h2', 'h3', 'h4', 'h5'])
+              if not p.find(['p', 'li'])] or [container]
+    out = []
+    for b in blocks:
+        for raw in b.get_text('').split('\n'):
+            t = raw.replace('\xa0', ' ').strip()
+            if t:
+                out.append(t)
+    return out
 
 
 def parse_sections(lines):
-    """
-    Parse flat lines into sections like 1013:
-    - First line that looks like "Strength" or "Strength:" = section 1 title; content until next header.
-    - "Met Con" or "Met Con:" = section 2 title. If the first content line is "X Rounds For Time:" etc.
-      → that line is sub_title (תת כותרת משנה), rest are lines.
-    - Never treat exercise lines (e.g. "6 Power Snatch @ 60/42.5kg") as section headers.
-    """
+    """Sections in the shape the app renders: title, optional sub_title / sub_title2, lines."""
     sections = []
-    i = 0
-    while i < len(lines):
-        line = lines[i]
-        if not _is_first_level_header(line):
-            if not sections:
-                # First block with no header (e.g. Open workout day) → one section
-                section_lines = []
-                while i < len(lines) and not _is_first_level_header(lines[i]):
-                    section_lines.append(lines[i])
-                    i += 1
-                if section_lines:
-                    sections.append({'title': 'WORKOUT', 'lines': section_lines})
-                continue
-            i += 1
+    cur = None
+    for line in lines:
+        h = _header(line)
+        if h:
+            title, rest = h
+            cur = {'title': title, 'lines': []}
+            if rest:
+                cur['sub_title'] = rest.rstrip(':').strip()
+            sections.append(cur)
             continue
-        title = _normalize_section_title(line)
-        i += 1
-        section_lines = []
-        sub_title = None
-        while i < len(lines) and not _is_first_level_header(lines[i]):
-            section_lines.append(lines[i])
-            i += 1
-        # METCON/WOD: השורה הראשונה אחרי הכותרת תמיד תת כותרת (תת כותרת משנה)
-        if title in ('METCON', 'WOD') and section_lines:
-            sub_title = section_lines[0].strip()
-            section_lines = section_lines[1:]
-        # הערות: שורות משקל/אופציה/הנחיה → מקדימים *
-        section_lines = [("* " + ln.strip()) if _is_note_line(ln) else ln for ln in section_lines]
-        if sub_title is not None:
-            sections.append({'title': title, 'sub_title': sub_title, 'lines': section_lines})
-        else:
-            sections.append({'title': title, 'lines': section_lines})
-    if not sections:
-        return [{'title': 'WORKOUT', 'lines': lines}]
-    return sections
+        if cur is None:
+            cur = {'title': 'WORKOUT', 'lines': []}
+            sections.append(cur)
+        # The first lines under a heading that name the piece or its format are sub headings.
+        if not cur['lines'] and 'sub_title2' not in cur and len(line) <= 60:
+            is_format = bool(FORMAT_RE.search(line))
+            is_name = (not re.search(r'\d', line) and len(line) <= 40
+                       and 'sub_title' not in cur and cur['title'].lower().startswith('hero'))
+            if is_format or is_name:
+                cur['sub_title2' if 'sub_title' in cur else 'sub_title'] = line.rstrip(':').strip()
+                continue
+        cur['lines'].append(line)
+    sections = [s for s in sections if s['lines'] or s.get('sub_title')]
+    return sections or [{'title': 'WORKOUT', 'lines': lines}]
 
 
 def fetch_workout(date):
@@ -144,7 +122,7 @@ def fetch_workout(date):
 
     try:
         print(f"    -> Fetching {url}")
-        r = requests.get(url, timeout=15, headers=HEADERS)
+        r = polite_get(url, timeout=15, headers=HEADERS)
 
         if r.status_code != 200:
             print(f"    -> HTTP {r.status_code}")
@@ -189,14 +167,8 @@ def fetch_workout(date):
                     print(f"    -> No fusion-post-content-container div found")
                     continue
                 
-                # Get all <p> tags
-                workout_lines = []
-                for p in content_div.find_all('p'):
-                    text = p.get_text(strip=True)
-                    # Skip empty or &nbsp;
-                    if text and text != '\xa0' and text != ' ':
-                        workout_lines.append(text)
-                
+                workout_lines = post_lines(content_div)
+
                 if not workout_lines:
                     print(f"    -> No workout content")
                     return None

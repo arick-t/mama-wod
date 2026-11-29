@@ -8,6 +8,10 @@ import json
 import re
 import hashlib
 import requests
+try:
+    from ._polite import get as polite_get
+except ImportError:
+    from _polite import get as polite_get
 from bs4 import BeautifulSoup
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -49,7 +53,7 @@ def _scrape_all_heroes():
     heroes = []
     try:
         print(f"    → Fetching {url}")
-        r = requests.get(url, timeout=15, headers=HEADERS)
+        r = polite_get(url, timeout=15, headers=HEADERS)
         if r.status_code != 200:
             print(f"    → HTTP {r.status_code}")
             return []
@@ -212,14 +216,15 @@ def fetch_all_heroes():
         _HERO_CACHE = heroes
         return _HERO_CACHE
 
-    heroes = _scrape_all_heroes()
-    if heroes:
+    scraped = _scrape_all_heroes()
+    # A failed refresh keeps the warehouse we have (it used to empty it for the run)
+    # and is stamped, so the next run does not try again until next month.
+    if scraped and len(scraped) >= len(heroes) // 2:
+        heroes = scraped
         data['heroes'] = heroes
-        data['last_heroes_update'] = datetime.now().strftime('%Y-%m-%d')
-        _save_cache(data)
-        _HERO_CACHE = heroes
-    else:
-        _HERO_CACHE = []
+    data['last_heroes_update'] = datetime.now().strftime('%Y-%m-%d')
+    _save_cache(data)
+    _HERO_CACHE = heroes
     return _HERO_CACHE
 
 

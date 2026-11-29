@@ -71,4 +71,4 @@ COACH_FEEDBACK_TO=contact.duckwod@gmail.com
 
 - **Actions** → **📊 Weekly Analytics Report** → **Run workflow**
 - **Cron:** לפי workflow
-- Coach patterns digest: `.github/workflows/weekly-coach-patterns-digest.yml`
+- ~~Coach patterns digest~~ — retired 2026-11-29

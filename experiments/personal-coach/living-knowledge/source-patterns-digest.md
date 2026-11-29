@@ -1,3 +1,5 @@
+> **Retired 2026-11-29.** The weekly job that appended to this file was switched off by the owner. Kept as history; nothing reads it.
+
 # מסמך דפוסי מקורות (Source Patterns Digest)
 
 **שם רשמי:** מסמך דפוסי מקורות  

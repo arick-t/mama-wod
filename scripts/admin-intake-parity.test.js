@@ -563,11 +563,17 @@ ok("phone package applies intake", /applyIntakeProfileToPhoneStore/.test(handoff
 ok("snapshot allows intakeProfile", /"intakeProfile"/.test(snap) || /intakeProfile/.test(snap));
 ok("app loads sync contract", /coach-intake-sync-contract\.js/.test(index));
 ok("app loads normalize block lib", /normalize-pprog-block\.js/.test(index));
-ok("app push syncs intakeProfile", /intakeProfile: intakeProfile/.test(index));
+/* 24.1 (owner, 2026-11-29): the public app never talks to the admin. The in-app coach that
+   pushed snapshots and pulled admin edits has been off since 21.7; in 24.1 its doors were
+   shut and their helpers removed. Inverted rather than deleted, so re-opening a door fails
+   the suite and says why. */
+ok("the app no longer pushes an intake to the admin", !/intakeProfile: intakeProfile/.test(index));
 ok("app shared packet path", /CoachIntakeSync\.buildFixedIntakePrompt/.test(index));
+/* The reclaim flag travelled inside the snapshot push, which 24.1 shut; the rule that the
+   app never mints a fresh identity still holds. */
 ok(
   "phone keeps same athleteId on reclaim",
-  /reclaimSameAthlete:\s*true/.test(index) && !/pprogMintNewAthleteIdentity/.test(index)
+  !/reclaimSameAthlete:\s*true/.test(index) && !/pprogMintNewAthleteIdentity/.test(index)
 );
 ok(
   "join email after Terms on snapshot write",
@@ -632,9 +638,10 @@ ok(
   /pprogRequireFreshLegalForNewIntakeSitting/.test(index) &&
     /intakeSittingLegalOk/.test(index)
 );
+/* 24.1: the device no longer sends it (the snapshot push is shut); the server still accepts it. */
 ok(
   "admin gets declarationAcceptedAt from device",
-  /declarationAcceptedAt:\s*store\.legalAcceptedAt/.test(index) &&
+  !/declarationAcceptedAt:\s*store\.legalAcceptedAt/.test(index) &&
     /declarationAcceptedAt/.test(snap) &&
     /CLIENT_ALLOWED_KEYS[\s\S]*declarationAcceptedAt/.test(snap)
 );

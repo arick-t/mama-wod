@@ -93,10 +93,13 @@ assert.ok(!/function toggleLearningMode/.test(admin), "nothing can turn it on an
 assert.ok(!/dw_admin_learning_mode/.test(admin), "it is not remembered between visits");
 assert.ok(!/מגרש לימוד/.test(admin), "the note box has one wording");
 
-/* What was deliberately NOT deleted, so a later reader knows it was a decision:
-   the weekly Drive digest (the button went, not the capability) and the sandbox
-   endpoint, which belongs to the coach-brain work running separately. */
-assert.ok(fs.existsSync(path.join(__dirname, "..", "scripts", "coach-weekly-patterns-digest.js")), "the drive sync capability itself is untouched");
+/* The weekly "source patterns" digest was retired on 2026-11-29 (owner's decision, mail
+   included): it counted words in two gyms' public posts, its output never reached the
+   coach's prompts, and every run redeployed production for a file nobody read. The Drive
+   sync itself (scripts/lib/coach-brain-sync.js) is a separate capability and stays. */
+assert.ok(!fs.existsSync(path.join(__dirname, "..", "scripts", "coach-weekly-patterns-digest.js")), "the weekly digest script is gone");
+assert.ok(!fs.existsSync(path.join(__dirname, "..", ".github", "workflows", "weekly-coach-patterns-digest.yml")), "and nothing schedules it");
+assert.ok(fs.existsSync(path.join(__dirname, "..", "scripts", "lib", "coach-brain-sync.js")), "the Drive sync capability itself is untouched");
 
 /* ------------------------------------------------------------------------
  * THE APPROVED LOOK IS NOT NEGOTIABLE, AND A SELECTOR CAN BREAK IT SILENTLY.

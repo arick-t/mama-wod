@@ -200,20 +200,21 @@ Copy a block below. Keep IDs unique (`POL-###`).
 ### POL-021 — Knowledge pyramid (L1/L2 base → Layer-2 ops → athlete inquiry → craft application)
 - **Type:** HARD
 - **Scope:** all programming + coaching advice that shapes the plan (generate_* / revise_* / focus planning / engine or skill blocks)
-- **Trigger:** writing or revising any training plan; athlete states a goal (cardio/engine, strength/1RM, skill, Open prep, general GPP); using Drive / living pattern digests / warehouses
+- **Trigger:** writing or revising any training plan; athlete states a goal (cardio/engine, strength/1RM, skill, Open prep, general GPP); using Drive / warehouses
 - **Required behavior:**
   1. **Think in a pyramid.**  
      - **Base / Layer 1 (always):** CrossFit **Level 1** + **Level 2** — applied via the runtime **Foundation Brief** on every brick fill (methodology + session application).  
      - **Layer 2 ops (programming path):** elite-stimulus protocol — intake calendar first, M/G/W × Single/Couplet/Triplet rotation, primers/accessory, preserve intended stimulus when scaling. Injected on `generate_*` / `revise_*` only (not daily chat).  
-     - **Second floor:** (a) athlete inquiry / intake / goals / capability profile (**POL-016**), then (b) **מסמך דפוסי מקורות** (source-patterns digest: myleo+Restoration + warehouse formats) + specialty Drive craft when needed.  
+     - **Second floor:** (a) athlete inquiry / intake / goals / capability profile (**POL-016**), then (b) specialty Drive craft when needed.  
   2. **Goal → seek method:** If the athlete wants a focus (e.g. improve cardio/engine across a 4-week brick), go find the relevant professional method and embed it inside a coherent CF week — do not invent a random specialty plan that abandons the base.
-  3. **Patterns ≠ copy:** מסמך דפוסי מקורות teaches *principles* (architecture, pairings, formats, intensity language). **Never** copy a scraped session, Hero, Open, or Benchmark verbatim into athlete JSON.
+  3. **Never copy:** **Never** copy a published session, Hero, Open, or Benchmark verbatim into athlete JSON — write fresh programming for this athlete.
   4. **Warehouses are occasional seasoning:** Hero / Open / Benchmark structures may appear rarely when they align with athlete goals; they must be rebuilt/scaled for this athlete and must not dominate the brick.
-  5. **Conflict order: see POL-030.** That ladder is the only one; this rule does not state a second. No stated focus → do not let source patterns collapse the brick into one source’s style. Intake schedule / Rest / mid-week start beat rigid template day numbers.
+  5. **Conflict order: see POL-030.** That ladder is the only one; this rule does not state a second. No stated focus → do not let any single style collapse the brick. Intake schedule / Rest / mid-week start beat rigid template day numbers.
   6. Never reveal Drive / digest / warehouse / source names (POL-007 / POL-019).
-- **Examples:** Good: athlete wants engine → L1/L2 varied week + Layer-2 stimulus/scale rules + endurance methods + source-pattern ideas for long-aerobic / interval shapes, loads from POL-016. Bad: pasting a scraped 36-min team WOD as “Week 2 Thursday.” Bad: Open every day because the warehouse exists. Bad: forcing Days 1/5/9 numbering over athlete Rest days.
+- **Examples:** Good: athlete wants engine → L1/L2 varied week + Layer-2 stimulus/scale rules + endurance methods, loads from POL-016. Bad: pasting a published 36-min team WOD as “Week 2 Thursday.” Bad: Open every day because the warehouse exists. Bad: forcing Days 1/5/9 numbering over athlete Rest days.
 - **Added:** 2026-07-31 — learning leap: pyramid doctrine + living digests under L1/L2
-- **Updated:** 2026-07-31 — Foundation Brief runtime ground layer; rename digest to מסמך דפוסי מקורות
+- **Updated:** 2026-07-31 — Foundation Brief runtime ground layer
+- **Updated:** 2026-11-29 — the public-gym patterns digest is no longer part of the pyramid (owner: imported workouts never shape the coach); "never copy" kept
 - **Updated:** 2026-08-03 — Layer 2 programming ops brief (programming path only; product-flex calendar)
 
 ### POL-025 — Done finish-feedback learning (threshold → surgical forward bias)
@@ -424,7 +425,7 @@ Copy a block below. Keep IDs unique (`POL-###`).
 - **Type:** HARD
 - **Scope:** conflict resolution with athlete rewrite spam
 - **Trigger:** cost caps vs repeated “rewrite everything” demand
-- **Required behavior:** Safety → Intake Rest/schedule/equipment → HARD policy/**cost caps** → Layer 1 → Layer 2 → source-pattern flavor. **Cost caps override** repeated rewrite demand.
+- **Required behavior:** Safety → Intake Rest/schedule/equipment → HARD policy/**cost caps** → Layer 1 → Layer 2. **Cost caps override** repeated rewrite demand.
 - **Added:** 2026-08-03 — cost guardrails
 
 ### POL-COST-009 — Cost non-regressions

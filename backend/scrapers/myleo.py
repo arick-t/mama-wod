@@ -4,6 +4,10 @@ Tested against actual site structure
 """
 
 import requests
+try:
+    from ._polite import get as polite_get
+except ImportError:
+    from _polite import get as polite_get
 from bs4 import BeautifulSoup
 from datetime import datetime
 import re
@@ -16,7 +20,7 @@ def fetch_workout(date):
     
     try:
         print(f"    → Fetching {url}")
-        response = requests.get(url, timeout=15, headers={
+        response = polite_get(url, timeout=15, headers={
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
         })
         
@@ -64,6 +68,15 @@ def fetch_workout(date):
             print(f"    → No content container found")
             return None
         
+        # A paragraph that opens with underlined/bold text and has no "a)" letter is its own
+        # section ("<u>Sunday Endurance for Open Gym</u>"). Mark it so the parser opens one.
+        for p in content.find_all('p'):
+            first = next((c for c in p.children if not (isinstance(c, str) and not c.strip())), None)
+            if getattr(first, 'name', None) in ('u', 'strong', 'b'):
+                txt = first.get_text(' ', strip=True)
+                if txt and not re.match(r'^[a-z]\)', txt, re.I):
+                    first.replace_with('__HDR__' + txt)
+
         # Extract text
         raw_text = content.get_text(separator='\n', strip=True)
         
@@ -116,7 +129,8 @@ def fetch_workout(date):
         sections = []
         current_section = None
         skip_keywords = ['weekly overview', 'post your score', 'compare to', 'skill class',
-                         'cookie', 'privacy', 'login', 'register', 'subscribe']
+                         'cookie', 'privacy', 'login', 'register', 'subscribe',
+                         'bisher hat noch niemand', 'noch keinen score']
 
         for line in raw_text.split('\n'):
             stripped = line.strip()
@@ -132,13 +146,15 @@ def fetch_workout(date):
                 continue
 
             # From "score:" onward → notes (scoring method + stimulus type)
-            if 'score:' in lower:
+            if 'score:' in lower and not stripped.startswith('__HDR__'):
                 score_zone = True
             is_note = score_zone or is_note_line(stripped)
             line_to_append = ('* ' + stripped) if is_note else stripped
 
             # Section header pattern: a), b), c), d)...
             match = re.match(r'^([a-z])\)\s*(.+)', stripped, re.IGNORECASE)
+            if not match and stripped.startswith('__HDR__'):
+                match = re.match(r'^__HDR__()(.+)', stripped)
             if match:
                 if current_section and (current_section['lines'] or current_section.get('sub_title')):
                     sections.append(current_section)

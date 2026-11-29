@@ -7,6 +7,10 @@ Content is often inside <header class="entry-header"> in WordPress!
 """
 import re
 import requests
+try:
+    from ._polite import get as polite_get
+except ImportError:
+    from _polite import get as polite_get
 from bs4 import BeautifulSoup, NavigableString
 from datetime import datetime
 
@@ -107,13 +111,124 @@ def parse_sections(lines):
     return sections or [{'title': 'WORKOUT', 'lines': lines}]
 
 
+# ── Wodify structure (2026-11-29) ─────────────────────────────────────────────
+# Restoration publishes through the Wodify plugin, which marks every part explicitly:
+#   .sos_wodify_section_section  → .soswodify_section_title  ("Warm-up", "PRVN Reset")
+#                                  .soswodify_section_comment (paragraphs; "–" between blocks)
+#   .soswodify_component_show_wrapper → .soswodify_component_name ("Bench Press (Every 3:00 x 5 Sets")
+#                                       .soswodify_component_wrapper / _comment (paragraphs)
+# Exercise names inside a line are links to demo videos — they stay inside their line.
+_SCORE_SUFFIX = re.compile(r'\s*\((checkmark|time|reps|rounds?\s*\+\s*reps|load|weight|distance|calories|other|no score)\)\s*$', re.I)
+_BLOCK_SEP = {'–', '-', '—', '+'}
+
+
+def _para_lines(el):
+    """Visible lines of an element: one per <p>/<li>, <br> breaks kept, inline links kept inline."""
+    for br in el.find_all('br'):
+        br.replace_with('\n')
+    blocks = [p for p in el.find_all(['p', 'li']) if not p.find(['p', 'li'])]
+    if not blocks:
+        blocks = [el]
+    out = []
+    for b in blocks:
+        for raw in b.get_text('').split('\n'):
+            t = re.sub(r'\s+', ' ', raw.replace('\xa0', ' ')).strip()
+            if t:
+                out.append(t)
+    return out
+
+
+def _starts_block(line):
+    """A short line with no leading count/time names the block under it ("General Warm-Up")."""
+    s = line.strip()
+    return (len(s) <= 45 and not re.match(r'^[\d:•*(]', s) and not s.endswith('.')
+            and not re.search(r'\d+\s*(lb|kg|%)', s, re.I))
+
+
+def _comment_sections(title, lines):
+    """Section comment → one or more sections. '–' separates blocks; a block that opens
+    with a name becomes its own titled section, otherwise a spacer keeps the rhythm."""
+    sections = [{'title': title, 'lines': []}]
+    new_block = True
+    for ln in lines:
+        if ln in _BLOCK_SEP:
+            if ln == '+':
+                sections[-1]['lines'].append('+')
+            else:
+                new_block = True
+            continue
+        cur = sections[-1]
+        if new_block and _starts_block(ln):
+            if not cur['lines'] and 'sub_title' not in cur:
+                cur['sub_title'] = ln.rstrip(':')
+            else:
+                sections.append({'title': ln.rstrip(':'), 'lines': []})
+            new_block = False
+            continue
+        if new_block and cur['lines'] and cur['lines'][-1] != '':
+            cur['lines'].append('')
+        new_block = False
+        cur['lines'].append(ln)
+    return [s for s in sections if s['lines']]
+
+
+def _component_section(comp):
+    name_el = comp.find(class_='soswodify_component_name')
+    if not name_el:
+        return None
+    inner = _para_lines(name_el.__copy__()) if name_el.find('p') else []
+    own = ''.join(t for t in name_el.find_all(string=True, recursive=False)).strip()
+    own = re.sub(r'\s+', ' ', own) or (inner.pop(0) if inner else '')
+    own = _SCORE_SUFFIX.sub('', own).strip().rstrip(':').strip()
+    sub = None
+    if ' (' in own:                      # "Bench Press (Every 3:00 x 5 Sets" → name + format
+        own, sub = own.split(' (', 1)
+        sub = sub.rstrip(')').strip() or None
+    lines = list(inner)
+    if lines and lines[-1].endswith(')') and lines[-1].count(')') > lines[-1].count('('):
+        lines[-1] = lines[-1][:-1]       # the format's closing ")" lands on its last line
+    for w in comp.find_all(class_=['soswodify_component_wrapper']):
+        lines += _para_lines(w)
+    lines = ['' if l in ('–', '-', '—') else l for l in lines]
+    if not sub and lines and _starts_block(lines[0]):
+        sub = lines.pop(0).rstrip(':')   # "For Quality" names how the piece is done
+    sec = {'title': own or 'WORKOUT', 'lines': lines}
+    if sub:
+        sec['sub_title'] = sub
+    return sec if lines or sub else None
+
+
+def parse_wodify(soup):
+    """Sections from the Wodify wrapper, or None when the page doesn't use it."""
+    wrap = soup.find(class_='soswodify_wod_wrapper')
+    if not wrap:
+        return None
+    sections = []
+    for el in wrap.find_all(class_=['sos_wodify_section_section', 'soswodify_component_show_wrapper']):
+        classes = el.get('class') or []
+        if 'sos_wodify_section_section' in classes:
+            t_el = el.find(class_='soswodify_section_title')
+            title = re.sub(r'\s+', ' ', t_el.get_text('').strip()) if t_el else 'WORKOUT'
+            if title.endswith('-'):          # Wodify truncates "Warm-up" to "Warm-"
+                title = title + 'up' if title.lower() == 'warm-' else title.rstrip('-')
+            c_el = el.find(class_='soswodify_section_comment')
+            if c_el:
+                sections += _comment_sections(title or 'WORKOUT', _para_lines(c_el))
+        else:
+            sec = _component_section(el)
+            if sec:
+                sections.append(sec)
+    return sections or None
+
+
+
 def fetch_workout(date):
     date_str = date.strftime('%Y-%m-%d')
     url = make_url(date)
 
     try:
         print(f"    → Fetching {url}")
-        r = requests.get(url, timeout=15, headers=HEADERS)
+        r = polite_get(url, timeout=15, headers=HEADERS)
 
         if r.status_code == 404:
             print(f"    → 404 – no WOD for {date_str}")
@@ -123,6 +238,18 @@ def fetch_workout(date):
             return None
 
         soup = BeautifulSoup(r.text, 'html.parser')
+
+        # Preferred path: the Wodify structure names every section explicitly.
+        wodify = parse_wodify(soup)
+        if wodify:
+            print(f"    → Wodify: {len(wodify)} sections")
+            return {
+                'date':        date_str,
+                'source':      'restoration',
+                'source_name': 'CrossFit Restoration',
+                'url':         url,
+                'sections':    wodify,
+            }
 
         # ── MINIMAL cleanup - remove ONLY obvious noise ───────────────────────
         # Remove scripts, styles, iframes

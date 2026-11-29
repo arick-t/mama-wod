@@ -9,6 +9,10 @@ Structure on site:
 """
 import re
 import requests
+try:
+    from ._polite import get as polite_get
+except ImportError:
+    from _polite import get as polite_get
 from bs4 import BeautifulSoup
 from datetime import datetime, timedelta
 
@@ -216,6 +220,10 @@ def _get_next_page_url(soup):
         href = (a.get('href') or '').strip()
         if 'offset=' not in href:
             continue
+        # Only "older posts". The "newer" link carries reversePaginate, which 1013's
+        # robots.txt disallows — and following it bounced us between two pages.
+        if 'reversepaginate' in href.lower():
+            continue
         if href.startswith('http'):
             return href
         if href.startswith('/'):
@@ -228,7 +236,7 @@ def _get_next_page_url(soup):
 
 def _fetch_page(url):
     """Fetch one WOD page; return (soup, next_page_url or None)."""
-    r = requests.get(url, timeout=15, headers=HEADERS)
+    r = polite_get(url, timeout=15, headers=HEADERS)
     if r.status_code != 200:
         return None, None
     soup = BeautifulSoup(r.text, 'html.parser')
@@ -275,6 +283,10 @@ def ensure_cache_for_date(target_date):
                     'sections': sections,
                 }
         if date_str in _cf1013_cache:
+            return
+        # Posts run newest → oldest. Once this page reaches days before the one we want,
+        # that day simply was not posted (1013 skips weekends) — stop turning pages.
+        if _cf1013_cache and min(_cf1013_cache) < date_str:
             return
         if not next_url or next_url == url:
             break
