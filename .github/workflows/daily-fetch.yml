@@ -1,14 +1,16 @@
-# Fetch יומי — 5 קרונים (כולל מיד אחרי חצות ישראל) + ~05:00 / 05:30 / 08:00 חורף. פירוט: docs/FETCH_SCHEDULE.md
+# Daily fetch — 5 runs, off the hour. A run with nothing new makes no commit. Details: docs/FETCH_SCHEDULE.md
 name: 🦆 Daily Workout Fetch
 
 on:
   schedule:
-    # מפחית חלון "אין אימונים להיום": זמן קצר אחרי שהתאריך בישראל מתחלף (~01:00 חורף / ~02:00 קיץ)
-    - cron: '0 23 * * *'   # ≈01:00 Israel (UTC+2 winter) — first fill for new calendar day
-    - cron: '0 1 * * *'    # ≈03:00 Israel winter — EU/UK sources; shrinks midnight→first-data gap vs old 05:00-only start
-    - cron: '0 3 * * *'    # 05:00 Israel (UTC+2 winter) — ~06:00 in summer
-    - cron: '30 3 * * *'   # 05:30 Israel – Europe/UK (MYLEO, Ton Bridge) after 00:01
-    - cron: '0 6 * * *'    # 08:00 Israel – US sources (1013, official site, Restoration)
+    # Minutes are deliberately off the hour: GitHub queues ":00" schedules behind everyone
+    # else's — in Nov 2026 the "01:00" run actually started at 05:30-06:30 Israel time.
+    # A run that finds nothing new changes no file, so it makes no commit and no deploy.
+    - cron: '13 23 * * *'  # ≈01:15 Israel winter — first fill for the new calendar day (myleo posts 00:01 CET)
+    - cron: '43 0 * * *'   # ≈02:45 Israel winter — US evening posts (Restoration, 1013, CrossFit.com)
+    - cron: '23 3 * * *'   # ≈05:25 Israel winter — UK morning (Ton Bridge) + retry of anything missing
+    - cron: '37 6 * * *'   # ≈08:40 Israel winter — late Ton Bridge posts
+    - cron: '7 12 * * *'   # ≈14:05 Israel winter — same-day edits to today's posts
   workflow_dispatch:
   push:
     branches: [ main, master ]
@@ -42,10 +44,14 @@ jobs:
     - name: Fetch workouts
       env: { TZ: Asia/Jerusalem }
       run: cd backend && python fetch_all.py
-    - name: Stash, pull main, pop, commit push
+    - name: Commit and push (only when a workout changed)
       run: |
+        if git diff --quiet -- data/workouts.json data/special_cache.json; then
+          echo "Nothing new — no commit, no deploy."
+          exit 0
+        fi
         git stash push -m "fetch" data/workouts.json data/special_cache.json
         git pull --rebase origin main && git stash pop
         git config user.name "DUCK-WOD Bot" && git config user.email "bot@duck-wod.app"
         git add data/workouts.json data/special_cache.json
-        git diff --quiet && git diff --staged --quiet || (git commit -m "🦆 Daily fetch $(date +'%Y-%m-%d')" && git push origin main)
+        git diff --staged --quiet || (git commit -m "🦆 Daily fetch $(date +'%Y-%m-%d')" && git push origin main)

@@ -161,7 +161,7 @@ Full list of env vars in `.env.example`. Secrets live in `.env.local` (gitignore
 
 ## Scheduled workflows
 
-`daily-fetch` (5×/day, automatic) · `weekly-analytics-report` (Fri, emails owner) ·
-`weekly-coach-patterns-digest` (Sun — brain sync to File Search is **gated off** behind
-`COACH_BRAIN_SYNC_ENABLED`; enabling it writes to production knowledge).
+`daily-fetch` (5×/day, off the hour, automatic — commits only when a workout changed) ·
+`weekly-analytics-report` (Fri, emails owner). The Sunday `weekly-coach-patterns-digest` was
+retired 2026-11-29: imported workouts never feed the coach's brain.
 `analytics-tests`, both Capacitor builds, and TestFlight are **manual dispatch only**.

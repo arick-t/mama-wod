@@ -10,6 +10,10 @@ import json
 import re
 import hashlib
 import requests
+try:
+    from ._polite import get as polite_get
+except ImportError:
+    from _polite import get as polite_get
 from bs4 import BeautifulSoup
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -110,7 +114,7 @@ def _scrape_year_2011_2016(year):
     """
     url = f'https://games.crossfit.com/workouts/open/{year}'
     print(f"    → Fetching Open year page {year}: {url}")
-    r = requests.get(url, timeout=20, headers=HEADERS)
+    r = polite_get(url, timeout=20, headers=HEADERS)
     if r.status_code != 200:
         print(f"    → HTTP {r.status_code} for year {year}")
         return []
@@ -161,7 +165,7 @@ def _scrape_year_2017_plus(year, count):
         title = f"Open {code}"
 
         print(f"    → Fetching Open {code}: {url}")
-        r = requests.get(url, timeout=20, headers=HEADERS)
+        r = polite_get(url, timeout=20, headers=HEADERS)
         if r.status_code != 200:
             print(f"      → HTTP {r.status_code} for {code}")
             continue
@@ -236,32 +240,29 @@ def fetch_all_open():
     data = _load_cache()
     workouts = data.get('open') or []
 
-    # בדיקה אם צריך לרענן (תחילת חודש חדש לעומת last_open_update)
+    # Open workouts are history: 3 a year, released Feb–Mar. The warehouse already holds
+    # every one through 26.3, so a refresh is tried only in Open season (Feb–Apr), only while
+    # this year's codes are missing, and at most once a month. A failed try is stamped too —
+    # games.crossfit.com became a browser-rendered app in 2026 and the old monthly retry
+    # re-requested ~45 pages on every run (5× a day) without ever saving anything.
     today = datetime.now().date()
-    last_str = data.get('last_open_update')
-    needs_refresh = False
-    if not workouts:
-        needs_refresh = True
-    elif last_str:
-        try:
-            last_dt = datetime.strptime(last_str, '%Y-%m-%d').date()
-            if last_dt.year != today.year or last_dt.month != today.month:
-                needs_refresh = True
-        except Exception:
-            needs_refresh = True
+    this_year = f"{str(today.year)[-2:]}."
+    has_this_year = any(str(w.get('code', '')).startswith(this_year) for w in workouts)
+    tried_this_month = (data.get('last_open_update') or '')[:7] == today.strftime('%Y-%m')
+    needs_refresh = (not workouts) or (
+        today.month in (2, 3, 4) and not has_this_year and not tried_this_month)
 
     if not needs_refresh:
         _OPEN_CACHE = workouts
         return _OPEN_CACHE
 
-    workouts = _scrape_all_open()
-    if workouts:
-        data['open'] = workouts
-        data['last_open_update'] = datetime.now().strftime('%Y-%m-%d')
-        _save_cache(data)
-        _OPEN_CACHE = workouts
-    else:
-        _OPEN_CACHE = []
+    scraped = _scrape_all_open()
+    data['last_open_update'] = today.strftime('%Y-%m-%d')
+    if len(scraped) >= len(workouts):
+        data['open'] = scraped
+        workouts = scraped
+    _save_cache(data)
+    _OPEN_CACHE = workouts
     return _OPEN_CACHE
 
 

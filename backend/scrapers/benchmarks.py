@@ -10,6 +10,10 @@ import json
 import re
 import hashlib
 import requests
+try:
+    from ._polite import get as polite_get
+except ImportError:
+    from _polite import get as polite_get
 from bs4 import BeautifulSoup
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -59,7 +63,7 @@ def _scrape_all_benchmarks():
                 url += f'?page={page}'
 
             print(f"    → Fetching page {page}: {url}")
-            r = requests.get(url, timeout=15, headers=HEADERS)
+            r = polite_get(url, timeout=15, headers=HEADERS)
             if r.status_code != 200:
                 print(f"    → Page {page} HTTP {r.status_code}")
                 continue
@@ -169,14 +173,15 @@ def fetch_all_benchmarks():
         _BENCHMARK_CACHE = benchmarks
         return _BENCHMARK_CACHE
 
-    benchmarks = _scrape_all_benchmarks()
-    if benchmarks:
+    scraped = _scrape_all_benchmarks()
+    # A failed refresh keeps the warehouse we have (it used to empty it for the run)
+    # and is stamped, so the next run does not try again until next month.
+    if scraped and len(scraped) >= len(benchmarks) // 2:
+        benchmarks = scraped
         data['benchmarks'] = benchmarks
-        data['last_benchmarks_update'] = datetime.now().strftime('%Y-%m-%d')
-        _save_cache(data)
-        _BENCHMARK_CACHE = benchmarks
-    else:
-        _BENCHMARK_CACHE = []
+    data['last_benchmarks_update'] = datetime.now().strftime('%Y-%m-%d')
+    _save_cache(data)
+    _BENCHMARK_CACHE = benchmarks
     return _BENCHMARK_CACHE
 
 

@@ -121,8 +121,6 @@ module.exports = async function handler(req, res) {
       "find_workout",
       "page_view",
       "timer_use",
-      "ai_generate_workout",
-      "ai_workout_explain",
       "personal_coach_opened",
       "personal_coach_message",
       "personal_coach_block",

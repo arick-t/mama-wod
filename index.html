@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DUCK-WOD · v24.0</title>
+<title>DUCK-WOD · v24.1</title>
 <meta name="theme-color" content="#111">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -555,6 +555,8 @@ html.pprog-finish-open,body.pprog-finish-open{overflow:hidden;overscroll-behavio
 .workout-card.ai-generated:hover{border-color:#FFD54F;box-shadow:0 4px 18px rgba(245,197,24,.22)}
 .card-header{border-bottom:2px solid #E8451A;padding-bottom:10px;margin-bottom:14px}
 .source-name{font-size:1.25em;font-weight:700;color:#F5C518}
+.source-link{color:inherit;text-decoration:none}
+.source-link:hover{text-decoration:underline}
 .wod-date{font-size:.75em;color:#555;margin-top:2px}
 .source-note{font-size:.8em;color:#ff9800;margin-top:3px}
 .section{margin-bottom:14px}
@@ -1069,7 +1071,7 @@ html.timer-fs-open,body.timer-fs-open{overflow:hidden;height:100%;overscroll-beh
 <div class="header">
 <img class="header-logo" src="assets/duck-wod-logo.png" alt="DUCK-WOD">
 <h1>DUCK-WOD</h1>
-<div class="header-sub">DAILY WORKOUTS · v24.0</div>
+<div class="header-sub">DAILY WORKOUTS · v24.1</div>
 </div>
 <div class="tabs">
 <button class="tab-btn active" id="tab-browse" onclick="showTab('browse')">Workouts</button>
@@ -1289,10 +1291,10 @@ html.timer-fs-open,body.timer-fs-open{overflow:hidden;height:100%;overscroll-beh
   <div class="sources-list" id="sourcesList"></div>
   <div class="sources-attribution" id="sources-attribution" aria-labelledby="sources-credits-heading">
     <h3 id="sources-credits-heading">Sources &amp; attribution</h3>
-    <p class="sources-attribution-note">Workout text comes from the sites below. DUCK-WOD aggregates for convenience; rights stay with each publisher. Full mission statement under <a href="#" onclick="showTab('about'); return false;" style="color:#E8451A">About</a>.</p>
-    <p class="sources-wodwell-credit" role="note"><strong>AI Coach — cardio &amp; engine conversions:</strong> When the Coach suggests run, row, ski, bike, or calorie swaps among gear you actually have, that thinking aligns with well-known coaching equivalencies. We’re glad to point athletes and coaches to <a href="https://wodwell.com/convert/" target="_blank" rel="noopener noreferrer">WODwell’s Workout Scaling &amp; Conversion Charts</a>—an exceptionally clear, generous public resource that makes smart scaling easier to understand. Thank you, WODwell, for publishing it.</p>
+    <p class="sources-attribution-note">Workout text comes from the sites below, each linked from its card. DUCK-WOD is free and non-commercial; rights stay with each publisher. Full mission statement under <a href="#" onclick="showTab('about'); return false;" style="color:#E8451A">About</a>.</p>
+    <p class="sources-wodwell-credit" role="note"><strong>Conversions:</strong> the converter in Workout Tools follows well-known coaching equivalencies. We’re glad to point athletes to <a href="https://wodwell.com/convert/" target="_blank" rel="noopener noreferrer">WODwell’s Workout Scaling &amp; Conversion Charts</a> — a clear, generous public resource. Thank you, WODwell.</p>
     <ul class="credits-list">
-      <li><a href="https://wodwell.com/convert/" target="_blank" rel="noopener noreferrer">WODwell</a> — scaling &amp; conversion charts (reference for aerobic/engine equivalents; not a daily WOD text source)</li>
+      <li><a href="https://wodwell.com/convert/" target="_blank" rel="noopener noreferrer">WODwell</a> — scaling &amp; conversion charts (reference for the converter; not a daily WOD source)</li>
       <li><a href="https://myleo.de" target="_blank" rel="noopener noreferrer">myleo</a> — myleo.de</li>
       <li><a href="https://www.crossfit.com" target="_blank" rel="noopener noreferrer">Official site</a></li>
       <li><a href="https://crossfitrestoration.com" target="_blank" rel="noopener noreferrer">Restoration</a></li>
@@ -1310,11 +1312,11 @@ html.timer-fs-open,body.timer-fs-open{overflow:hidden;height:100%;overscroll-beh
   <div class="about-panel">
     <p class="about-tagline">Built by functional fitness nomads for nomads tired of searching for today's WOD—finding your workout in seconds, with any equipment or none at all.</p>
     <h2>Sources &amp; credits</h2>
-    <p class="about-legal">Workout content belongs to the respective publishers. DUCK-WOD aggregates and displays it for personal use and does not claim ownership of third-party programming.</p>
-    <h2>AI Coach &amp; conditioning references</h2>
-    <p class="about-wodwell-credit">The <strong>Coach</strong> (AI workout builder) may offer run, row, ski, bike, or calorie options that match your checked equipment—using standard distance/time/calorie equivalency ideas, not anyone’s tables copied verbatim. For a beautifully organized take on those conversions, we’re happy to credit <a href="https://wodwell.com/convert/" target="_blank" rel="noopener noreferrer">WODwell</a> and their <strong>Workout Scaling &amp; Conversion Charts</strong>: practical, coach-minded, and a real service to the community. If you want to double-check swaps or learn the “why,” start there—we think it’s outstanding work.</p>
+    <p class="about-legal">Every workout belongs to the gym or coach who published it. DUCK-WOD shows the day’s workout as published, names its source, and links back to the original post — tap the source name on any card to visit them.</p>
+    <h2>Conversion reference</h2>
+    <p class="about-wodwell-credit">The converter in Workout Tools follows well-known distance/time/calorie equivalencies. For a beautifully organized take on those conversions, we’re happy to credit <a href="https://wodwell.com/convert/" target="_blank" rel="noopener noreferrer">WODwell</a> and their <strong>Workout Scaling &amp; Conversion Charts</strong> — practical, coach-minded, and a real service to the community.</p>
     <ul class="credits-list">
-      <li><a href="https://wodwell.com/convert/" target="_blank" rel="noopener noreferrer">WODwell</a> — scaling &amp; conversion charts (reference for aerobic/engine equivalents; not a daily WOD text source)</li>
+      <li><a href="https://wodwell.com/convert/" target="_blank" rel="noopener noreferrer">WODwell</a> — scaling &amp; conversion charts (reference for the converter; not a daily WOD source)</li>
       <li><a href="https://myleo.de" target="_blank" rel="noopener noreferrer">myleo</a> — myleo.de</li>
       <li><a href="https://www.crossfit.com" target="_blank" rel="noopener noreferrer">Official site</a></li>
       <li><a href="https://crossfitrestoration.com" target="_blank" rel="noopener noreferrer">Restoration</a></li>
@@ -1324,7 +1326,7 @@ html.timer-fs-open,body.timer-fs-open{overflow:hidden;height:100%;overscroll-beh
       <li><a href="https://www.wodconnect.com/workout_lists/benchmarks" target="_blank" rel="noopener noreferrer">Benchmark workouts</a> (WODconnect)</li>
       <li><a href="https://games.crossfit.com" target="_blank" rel="noopener noreferrer">The Open</a></li>
     </ul>
-    <p class="app-disclaimer" role="note">This is a non-commercial, personal project. All workouts remain the intellectual property of their respective creators. If you are a content owner and wish to have your source removed, please email <a href="mailto:contact.duckwod@gmail.com">contact.duckwod@gmail.com</a> or <a href="https://github.com/arick-t/mama-wod/issues/new" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</p>
+    <p class="app-disclaimer" id="about-disclaimer" role="note">DUCK-WOD is a free, non-commercial personal project — no ads, no subscriptions, nothing sold. It exists for people who train on their own, away from a regular box — at home, on the road, in a hotel gym — so they can find a good workout for today. All workouts remain the intellectual property of their creators; we simply point to them. If you publish one of these sources and would rather not be included, email <a href="mailto:contact.duckwod@gmail.com">contact.duckwod@gmail.com</a> and it will be removed.</p>
   </div>
 </div>
 
@@ -1396,7 +1398,7 @@ function sendAnalytics(eventName, props) {
   } catch (e) {}
 }
 
-/** Same Vercel project as ANALYTICS_ENDPOINT — for /api/generate-workout */
+/** Same Vercel project as ANALYTICS_ENDPOINT. */
 function getApiBase() {
   if (!ANALYTICS_ENDPOINT) return "";
   var ep = String(ANALYTICS_ENDPOINT).replace(/\/$/, "");
@@ -8469,12 +8471,6 @@ function getAdminWriteKey() {
   }
 }
 
-function pprogAdminSnapshotUrl() {
-  var base = typeof getApiBase === "function" ? getApiBase() : "";
-  var root = String(base || "").replace(/\/$/, "");
-  if (root) return root + "/api/admin-snapshot";
-  return "/api/admin-snapshot";
-}
 
 var pprogAdminSnapshotPushTimer = null;
 function pprogPushAdminSnapshotDebounced(store, reason) {
@@ -8495,92 +8491,9 @@ function pprogPushAdminSnapshotDebounced(store, reason) {
  * Push athlete snapshot to admin list — keeps the same athleteId (reclaim/resurrect on server).
  */
 function pushAdminSnapshot(store) {
-  if (!store || !store.intakeComplete) return Promise.resolve({ ok: false, skipped: true });
-  var athleteId = store.userId || store.athleteId;
-  if (!athleteId) return Promise.resolve({ ok: false, error: "missing_id" });
-  try {
-    if (!localStorage.dw_uid) localStorage.dw_uid = athleteId;
-    var skillsSummary = pprogSkillsSummaryForMail(store.skills);
-    var intakeSummary = String(store.profileNotes || "").replace(/\n+/g, " ").trim().slice(0, 400);
-    var intakeProfile = null;
-    try {
-      if (typeof CoachIntakeSync !== "undefined" && CoachIntakeSync.normalizeIntakeProfile) {
-        intakeProfile = CoachIntakeSync.normalizeIntakeProfile(store);
-      }
-    } catch (eSync) {}
-    var payload = {
-      athleteId: athleteId,
-      writeKey: getAdminWriteKey(),
-      displayName: store.displayName || "",
-      gender: store.gender || "",
-      preferredLanguage: store.preferredLanguage || "",
-      skillsSummary: skillsSummary,
-      intakeSummary: intakeSummary,
-      intakeProfile: intakeProfile,
-      age: store.age || "",
-      bodyweight: store.bodyweight || "",
-      experience: store.experience || "",
-      trainingDays: Array.isArray(store.trainingDays) ? store.trainingDays : [],
-      scheduleNotes: store.scheduleNotes || "",
-      activeRecoveryPref: store.activeRecoveryPref || "",
-      activeRecoveryDay: store.activeRecoveryDay || "",
-      trainingSetup: store.trainingSetup || "",
-      skills: store.skills || {},
-      lifts: store.lifts || {},
-      sessionLimits: store.sessionLimits || "",
-      injuries: store.injuries || "",
-      goals: store.goals || "",
-      fixedIntakePacket: store.fixedIntakePacket || "",
-      profileNotes: store.profileNotes || "",
-      currentBlock: store.currentBlock || null,
-      reclaimSameAthlete: true,
-      /* Admin declaration cycle + legal audit — always the latest on-device Agree date. */
-      declarationAcceptedAt: store.legalAcceptedAt || "",
-      legalAcceptedAt: store.legalAcceptedAt || "",
-      planCoachVersion:
-        store.planCoachVersion ||
-        (store.currentBlock && store.currentBlock.coachVersion) ||
-        "",
-      pastBlocks: (store.pastBlocks || []).map(function (b) {
-        return { blockStart: b.blockStart, summaryLine: b.summaryLine, archivedAt: b.archivedAt };
-      }),
-    };
-    return fetch(pprogAdminSnapshotUrl(), {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Write-Key": payload.writeKey },
-      body: JSON.stringify(payload),
-    })
-      .then(function (r) {
-        return r
-          .json()
-          .catch(function () {
-            return null;
-          })
-          .then(function (j) {
-            return { ok: r.ok, status: r.status, j: j };
-          });
-      })
-      .then(function (x) {
-        if (!x) return { ok: false, error: "empty" };
-        var err = (x.j && (x.j.code || x.j.error)) || "";
-        if (!x.ok) {
-          try {
-            console.warn("[duck-wod] admin snapshot push failed:", err || x.status);
-          } catch (eWarn) {}
-          return { ok: false, error: err || String(x.status) };
-        }
-        return {
-          ok: true,
-          athleteId: athleteId,
-          joinMailSent: !!(x.j && x.j.joinMailSent),
-        };
-      })
-      .catch(function () {
-        return { ok: false, error: "network" };
-      });
-  } catch (e) {
-    return Promise.resolve({ ok: false, error: "throw" });
-  }
+  /* 24.1: retired. The public app is free and self-contained: it never talks to the
+     admin or to the coach's brain. The in-app coach this served is off since 21.7. */
+  return Promise.resolve({ ok: false, skipped: true, retired: true });
 }
 
 /** Admin deleted this athlete — wipe local Personal Coach access. */
@@ -8627,47 +8540,9 @@ function pprogPushUpgradeCardHtml() {
 }
 
 function pprogMaybePullPushUpgradeOffer() {
-  var store = loadPprogStore();
-  if (!store || !store.intakeComplete) return;
-  var athleteId = store.userId || store.athleteId || pprogAthleteId();
-  if (!athleteId) return;
-  var now = Date.now();
-  if (pprogPushUpgradePullAt && now - pprogPushUpgradePullAt < 20000) return;
-  pprogPushUpgradePullAt = now;
-  var wk = getAdminWriteKey();
-  if (!wk) return;
-  fetch(pprogAdminSnapshotUrl(), {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-Write-Key": wk },
-    body: JSON.stringify({
-      action: "athlete_pull_push_offer",
-      athleteId: athleteId,
-      writeKey: wk,
-    }),
-  })
-    .then(function (r) {
-      return r.json();
-    })
-    .then(function (d) {
-      if (!d || !d.ok) return;
-      var next = d.pendingPushUpgrade || null;
-      var prevId = pprogPendingPushUpgrade && pprogPendingPushUpgrade.id;
-      var nextId = next && next.id;
-      pprogPendingPushUpgrade = next;
-      if (d.planCoachVersion && !store.planCoachVersion) {
-        store.planCoachVersion = String(d.planCoachVersion).slice(0, 20);
-        savePprogStore(store);
-      }
-      if (prevId !== nextId) {
-        try {
-          renderPprogChat();
-        } catch (eR) {}
-      }
-      if (d.pendingAdminDayEdit) {
-        pprogApplyPendingAdminDayEdit(d.pendingAdminDayEdit);
-      }
-    })
-    .catch(function () {});
+  /* 24.1: retired. The public app is free and self-contained: it never talks to the
+     admin or to the coach's brain. The in-app coach this served is off since 21.7. */
+  return Promise.resolve({ ok: false, skipped: true, retired: true });
 }
 
 /* POL-028 made this the product's main artery. With the athlete no longer able to
@@ -8693,33 +8568,9 @@ try {
 } catch (eResume) {}
 
 function pprogResolveAdminDayEdit(pending, resolution, reason, message) {
-  if (!pending || !pending.id) return Promise.resolve(false);
-  var store = loadPprogStore();
-  var athleteId = store.userId || store.athleteId || pprogAthleteId();
-  var wk = getAdminWriteKey();
-  if (!wk || !athleteId) return Promise.resolve(false);
-  return fetch(pprogAdminSnapshotUrl(), {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-Write-Key": wk },
-    body: JSON.stringify({
-      action: "athlete_resolve_admin_day_edit",
-      athleteId: athleteId,
-      writeKey: wk,
-      editId: pending.id,
-      resolution: resolution,
-      reason: reason || "",
-      message: message || "",
-    }),
-  })
-    .then(function (r) {
-      return r.json();
-    })
-    .then(function (d) {
-      return !!(d && d.ok);
-    })
-    .catch(function () {
-      return false;
-    });
+  /* 24.1: retired. The public app is free and self-contained: it never talks to the
+     admin or to the coach's brain. The in-app coach this served is off since 21.7. */
+  return Promise.resolve({ ok: false, skipped: true, retired: true });
 }
 
 function pprogApplyPendingAdminDayEdit(pending) {
@@ -8765,41 +8616,9 @@ function pprogApplyPendingAdminDayEdit(pending) {
 }
 
 function pprogResolvePushUpgradeOffer(resolution) {
-  var offer = pprogPendingPushUpgrade;
-  if (!offer || !offer.id) return Promise.resolve(false);
-  var store = loadPprogStore();
-  var athleteId = store.userId || store.athleteId || pprogAthleteId();
-  var wk = getAdminWriteKey();
-  return fetch(pprogAdminSnapshotUrl(), {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-Write-Key": wk },
-    body: JSON.stringify({
-      action: "athlete_resolve_push_offer",
-      athleteId: athleteId,
-      writeKey: wk,
-      offerId: offer.id,
-      resolution: resolution,
-    }),
-  })
-    .then(function (r) {
-      return r.json();
-    })
-    .then(function (d) {
-      if (!d || !d.ok) return false;
-      if (resolution === "accepted" && offer.targetCoachVersion) {
-        store.planCoachVersion = String(offer.targetCoachVersion).slice(0, 20);
-        if (store.currentBlock) store.currentBlock.coachVersion = store.planCoachVersion;
-        savePprogStore(store);
-        try {
-          pushAdminSnapshot(store);
-        } catch (eP) {}
-      }
-      pprogPendingPushUpgrade = null;
-      return true;
-    })
-    .catch(function () {
-      return false;
-    });
+  /* 24.1: retired. The public app is free and self-contained: it never talks to the
+     admin or to the coach's brain. The in-app coach this served is off since 21.7. */
+  return Promise.resolve({ ok: false, skipped: true, retired: true });
 }
 
 function pprogDismissPushUpgradeOffer() {
@@ -10162,41 +9981,9 @@ function submitPprogDayDebrief() {}
 function submitPprogDayDebriefAfterLegal() {}
 
 function silentAdminFeedback(payload) {
-  var base = getApiBase();
-  if (!base) return;
-  try {
-    var store = loadPprogStore();
-    var body = payload && typeof payload === "object" ? Object.assign({}, payload) : {};
-    var uid = store.userId || store.athleteId || pprogAthleteId();
-    if (!body.userId) body.userId = uid;
-    if (!body.athleteId) body.athleteId = uid;
-    if (!body.displayName && store.displayName) body.displayName = String(store.displayName).slice(0, 80);
-    fetch(base + "/api/coach-feedback", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    })
-      .then(function (r) {
-        return r.json().catch(function () {
-          return null;
-        });
-      })
-      .then(function (j) {
-        if (!j) return;
-        if (j.emailed) return;
-        var reason = (j.mail && j.mail.reason) || (j.resend && j.resend.reason) || "not_emailed";
-        var detail = (j.mail && j.mail.detail) || (j.resend && j.resend.detail) || "";
-        try {
-          console.warn(
-            "[duck-wod] admin feedback email skipped:",
-            reason,
-            detail ? String(detail).slice(0, 160) : "",
-            "| need BREVO_API_KEY in .env.local / Vercel (see .env.example)"
-          );
-        } catch (e1) {}
-      })
-      .catch(function () {});
-  } catch (e) {}
+  /* 24.1: retired. The public app is free and self-contained: it never talks to the
+     admin or to the coach's brain. The in-app coach this served is off since 21.7. */
+  return Promise.resolve({ ok: false, skipped: true, retired: true });
 }
 
 function addPprogCoachPref(text) {
@@ -11340,53 +11127,6 @@ function escapeHtmlAi(s) {
 }
 
 /** מניעת שגיאה כשהשרת מחזיר גוף ריק או HTML במקום JSON */
-function parseAiApiResponse(res) {
-  return res.text().then(function (text) {
-    var j = null;
-    var trimmed = (text || "").trim();
-    if (!trimmed) {
-      j = { error: "Empty response from server", httpStatus: res.status };
-    } else {
-      try {
-        j = JSON.parse(trimmed);
-      } catch (e) {
-        var lower = trimmed.toLowerCase();
-        var tunnelReminder =
-          lower.indexOf("tunnel website ahead") >= 0 ||
-          lower.indexOf("localtunnel") >= 0 ||
-          lower.indexOf("trycloudflare.com") >= 0;
-        var looksHtml =
-          lower.indexOf("<!doctype") === 0 ||
-          lower.indexOf("<html") >= 0 ||
-          lower.indexOf("<!--[if ie") >= 0;
-        j = {
-          error: tunnelReminder
-            ? "Localtunnel reminder page was returned instead of API JSON."
-            : looksHtml
-              ? "Server did not return JSON (HTTP " + res.status + ")"
-              : "Server did not return JSON (HTTP " + res.status + ")",
-          detail: tunnelReminder
-            ? "Phone tunnel blocked the coach API once. Wait 1s and Send again — or open this same tunnel URL in the phone browser first."
-            : looksHtml
-              ? "Proxy/tunnel returned an HTML page instead of the coach API. Retry the same message."
-              : trimmed.slice(0, 800),
-        };
-      }
-    }
-    var blob = String((j && (j.error || "")) + " " + (j && (j.detail || ""))).toLowerCase();
-    if (
-      res.status === 429 ||
-      res.status === 402 ||
-      blob.indexOf("quota") >= 0 ||
-      blob.indexOf("prepayment") >= 0 ||
-      blob.indexOf("credits are depleted") >= 0 ||
-      blob.indexOf("resource_exhausted") >= 0
-    ) {
-      rememberAiClientError(String((j && (j.detail || j.error)) || ("HTTP " + res.status)).slice(0, 600));
-    }
-    return { ok: res.ok, status: res.status, j: j };
-  });
-}
 
 var AI_TAG_LABELS = {
   demos: "Show exercise demos",
@@ -11400,44 +11140,10 @@ var AI_LOADING_VIDEO_BRANDED = "assets/coach-loading.mp4";
 /** Placeholder loop (MDN sample) used only if the branded file is missing or fails to load. */
 var AI_LOADING_VIDEO_FALLBACK = "assets/ai-generating-loop.mp4";
 
-function resolveAiLoadingVideoPrimary() {
-  var o = typeof window.DUCKWOD_AI_LOADING_VIDEO === "string" ? window.DUCKWOD_AI_LOADING_VIDEO.trim() : "";
-  if (o) return o;
-  return AI_LOADING_VIDEO_BRANDED;
-}
 
 /**
  * Try primary URL on <source>, then optional stock fallback; finally hide <video> and show emoji row.
  */
-function attachAiLoadingVideoErrorChain(videoEl, emojiFallbackEl) {
-  if (!videoEl) return;
-  var s = videoEl.querySelector("source");
-  if (!s) return;
-  var primary = resolveAiLoadingVideoPrimary();
-  var fallback = AI_LOADING_VIDEO_FALLBACK;
-  var stage = 0;
-  s.src = primary;
-  videoEl.addEventListener(
-    "error",
-    function onVErr() {
-      if (stage === 0 && fallback && primary !== fallback) {
-        stage = 1;
-        s.src = fallback;
-        try {
-          videoEl.load();
-        } catch (e1) {}
-        try {
-          videoEl.play();
-        } catch (e2) {}
-        return;
-      }
-      videoEl.removeEventListener("error", onVErr);
-      videoEl.style.display = "none";
-      if (emojiFallbackEl) emojiFallbackEl.style.display = "block";
-    },
-    false
-  );
-}
 var aiTagLocation = {
   demos: "bank",
   extended: "bank",
@@ -11453,847 +11159,62 @@ var aiPresetEditingId = null;
 var aiPresetDockedId = null;
 
 /** Remove tag chips no longer in AI_TAG_LABELS (e.g. legacy “Default coach mode”) so cached DOM cannot show them. */
-function removeOrphanAiTagChips() {
-  var allowed = {};
-  for (var k in AI_TAG_LABELS) {
-    if (AI_TAG_LABELS.hasOwnProperty(k)) allowed["aiChip_" + k] = true;
-  }
-  var nodes = document.querySelectorAll("[id^=\"aiChip_\"]");
-  for (var i = 0; i < nodes.length; i++) {
-    if (!allowed[nodes[i].id]) nodes[i].remove();
-  }
-}
 
-function renderAiTags() {
-  var dock = document.getElementById("aiTagDock");
-  var bank = document.getElementById("aiTagBank");
-  var ext = document.getElementById("aiExtendedFields");
-  if (!dock || !bank) return;
-  removeOrphanAiTagChips();
-  var order = ["demos", "extended", "warmup", "strengthBlock", "weightliftingBlock"];
-  for (var i = 0; i < order.length; i++) {
-    var key = order[i];
-    var el = document.getElementById("aiChip_" + key);
-    if (!el) continue;
-    el.classList.add("ai-chip-builtin");
-    var loc = aiTagLocation[key];
-    el.classList.remove("in-dock", "in-bank");
-    el.classList.add(loc === "dock" ? "in-dock" : "in-bank");
-    (loc === "dock" ? dock : bank).appendChild(el);
-    var lab = AI_TAG_LABELS[key] || key;
-    el.setAttribute("aria-label", loc === "dock" ? (lab + " — tap to remove") : (lab + " — tap to add"));
-  }
-  if (ext) ext.style.display = aiTagLocation.extended === "dock" ? "block" : "none";
-  reorderAiTagBankBuiltinsFirst();
-  reorderAiTagDockPresetAfterBuiltins();
-}
 
-function setEqGridAiCheckbox(value, on) {
-  var grid = document.getElementById("eqGridAi");
-  if (!grid) return;
-  var inputs = grid.querySelectorAll("input[type='checkbox']");
-  for (var i = 0; i < inputs.length; i++) {
-    if (inputs[i].value === value) {
-      inputs[i].checked = !!on;
-      break;
-    }
-  }
-  updateFullGymButtonStateAi();
-}
 
 /** Weightlifting block → barbell; RIG/RACK → barbell (rack is for bar work, not rig gymnastics). */
-function syncAiEquipmentDependencies() {
-  if (aiTagLocation.weightliftingBlock === "dock") {
-    setEqGridAiCheckbox("BARBELL", true);
-  }
-  var grid = document.getElementById("eqGridAi");
-  if (!grid) return;
-  var inputs = grid.querySelectorAll("input[type='checkbox']");
-  for (var j = 0; j < inputs.length; j++) {
-    if (inputs[j].value === "RIG RACK" && inputs[j].checked) {
-      setEqGridAiCheckbox("BARBELL", true);
-      break;
-    }
-  }
-}
 
-function moveAiTagToDock(key) {
-  if (!AI_TAG_LABELS[key]) return;
-  aiTagLocation[key] = "dock";
-  renderAiTags();
-  syncAiEquipmentDependencies();
-}
 
-function moveAiTagToBank(key) {
-  if (!AI_TAG_LABELS[key]) return;
-  aiTagLocation[key] = "bank";
-  renderAiTags();
-}
 
 /** Preset/API: single kg for input; ranges/lists pass through as-is. */
-function parseDballKgForInput(st) {
-  var s = String(st || "").trim();
-  if (!s) return "";
-  if (/[,\-]/.test(s)) return s;
-  var m = s.match(/^([\d.,]+)\s*kg\s*$/i);
-  if (m) return m[1].replace(",", ".");
-  m = s.match(/^([\d.,]+)\s*$/);
-  return m ? m[1].replace(",", ".") : s;
-}
 
 /** Raw D-BALL field for presets (checked + D-BALL). */
-function getAiDballWeightRawFromInput() {
-  var inp = document.getElementById("aiDballWeight");
-  if (!inp) return "";
-  return String(inp.value || "")
-    .trim()
-    .replace(/\s+/g, " ")
-    .slice(0, 80);
-}
 
 /**
  * For API: single number → "N kg"; range "20-70" or list "20,24,30" → normalized string (no forced "kg" on each).
  * Empty → "" (Coach uses default band on server).
  */
-function getAiDballWeightPayloadForApi() {
-  var raw = getAiDballWeightRawFromInput();
-  if (!raw) return "";
-  if (/[,\-]/.test(raw)) return raw;
-  var n = parseFloat(String(raw).replace(",", "."));
-  if (isNaN(n) || n < 0.5 || n > 200) return raw.slice(0, 64);
-  var out = Math.round(n * 10) / 10;
-  var s = out % 1 === 0 ? String(Math.round(out)) : String(out);
-  return s + " kg";
-}
 
-function updateAiDballWeightVisibility() {
-  var cb = document.getElementById("aiEqDball");
-  var wrap = document.getElementById("aiDballWeightWrap");
-  var inp = document.getElementById("aiDballWeight");
-  if (!cb || !wrap) return;
-  if (cb.checked) {
-    wrap.classList.add("ai-dball-popover-visible");
-    wrap.setAttribute("aria-hidden", "false");
-  } else {
-    wrap.classList.remove("ai-dball-popover-visible");
-    wrap.setAttribute("aria-hidden", "true");
-    if (inp) inp.value = "";
-  }
-}
 
-function ensureDballWeightForPresetSave(cap) {
-  return true;
-}
 
-function normalizeAiPresetObject(p) {
-  if (!p || typeof p !== "object") return p;
-  if (!Array.isArray(p.equipment)) p.equipment = [];
-  p.dballWeight =
-    p.dballWeight != null && p.dballWeight !== undefined ? String(p.dballWeight).trim().slice(0, 80) : "";
-  p.coachPrompt =
-    p.coachPrompt != null && p.coachPrompt !== undefined ? String(p.coachPrompt).trim().slice(0, 1600) : "";
-  return p;
-}
 
-function loadAiPresets() {
-  try {
-    var raw = localStorage.getItem(AI_PRESETS_STORAGE_KEY);
-    if (!raw) {
-      aiPresets = [];
-      return;
-    }
-    var j = JSON.parse(raw);
-    aiPresets = Array.isArray(j) ? j : [];
-    for (var i = 0; i < aiPresets.length; i++) {
-      normalizeAiPresetObject(aiPresets[i]);
-    }
-  } catch (e) {
-    aiPresets = [];
-  }
-}
 
-function saveAiPresetsToStorage() {
-  try {
-    localStorage.setItem(AI_PRESETS_STORAGE_KEY, JSON.stringify(aiPresets));
-  } catch (e) {}
-}
 
-function randomPresetId() {
-  return "p_" + Math.random().toString(36).slice(2, 14) + "_" + Date.now().toString(36);
-}
 
-function normalizeHexColor(c) {
-  var s = String(c || "#2a2a2a").trim();
-  if (!s) s = "#2a2a2a";
-  if (s[0] !== "#") s = "#" + s;
-  if (s.length === 4 && /^#[0-9a-fA-F]{3}$/.test(s)) {
-    s = "#" + s[1] + s[1] + s[2] + s[2] + s[3] + s[3];
-  }
-  if (/^#[0-9a-fA-F]{6}$/.test(s)) return s;
-  return "#2a2a2a";
-}
 
-function sanitizePresetColor(c) {
-  var s = normalizeHexColor(c);
-  return /^#[0-9A-Fa-f]{6}$/.test(s) ? s : "#2a2a2a";
-}
 
-function presetLabelTextColor(bg) {
-  var hex = sanitizePresetColor(bg).replace(/^#/, "");
-  var n = parseInt(hex, 16);
-  var r = (n >> 16) & 255;
-  var g = (n >> 8) & 255;
-  var b = n & 255;
-  var L = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  return L > 0.55 ? "#111" : "#fff";
-}
 
-function findAiPreset(id) {
-  if (!id) return null;
-  for (var i = 0; i < aiPresets.length; i++) {
-    if (aiPresets[i].id === id) return aiPresets[i];
-  }
-  return null;
-}
 
-function deleteAiPresetById(id) {
-  if (!id) return;
-  var p = findAiPreset(id);
-  var label = p && p.name ? String(p.name).trim() : "";
-  var msg = label
-    ? 'Are you sure you want to delete the preset "' + label + '"? This cannot be undone.'
-    : "Are you sure you want to delete this gym preset? This cannot be undone.";
-  if (!confirm(msg)) return;
-  var wasEditingDeleted = aiPresetEditingId === id;
-  if (aiPresetDockedId === id) aiPresetDockedId = null;
-  if (aiPresetActiveId === id) aiPresetActiveId = null;
-  if (wasEditingDeleted) aiPresetEditingId = null;
-  aiPresets = aiPresets.filter(function (x) {
-    return x.id !== id;
-  });
-  saveAiPresetsToStorage();
-  if (wasEditingDeleted) {
-    var bar = document.getElementById("aiPresetEditBar");
-    if (bar) {
-      bar.style.display = "none";
-      bar.setAttribute("aria-hidden", "true");
-    }
-    var pp = document.getElementById("aiPresetPromptPanel");
-    if (pp) {
-      pp.style.display = "none";
-      pp.setAttribute("aria-hidden", "true");
-      pp.classList.remove("ai-preset-edit-scope-active");
-    }
-    var gear = document.getElementById("aiPresetGearTimeBlock");
-    if (gear) gear.classList.remove("ai-preset-edit-scope-active");
-    var linked = document.getElementById("aiPresetLinkedPrompt");
-    if (linked) linked.value = "";
-  }
-  renderAiPresets();
-}
 
-function updateAiPresetEditHighlight() {
-  var on = !!aiPresetEditingId;
-  var gear = document.getElementById("aiPresetGearTimeBlock");
-  var panel = document.getElementById("aiPresetPromptPanel");
-  if (gear) gear.classList.toggle("ai-preset-edit-scope-active", on);
-  if (panel) {
-    panel.classList.toggle("ai-preset-edit-scope-active", on);
-    panel.style.display = on ? "block" : "none";
-    panel.setAttribute("aria-hidden", on ? "false" : "true");
-  }
-}
 
 /** Gray built-in chips stay left of colored preset tabs in #aiTagBank (after any DOM moves). */
-function reorderAiTagBankBuiltinsFirst() {
-  var bank = document.getElementById("aiTagBank");
-  if (!bank) return;
-  var anchor = bank.querySelector(".ai-preset-bank-chip");
-  if (!anchor) return;
-  var orderBuiltin = ["demos", "extended", "warmup", "strengthBlock", "weightliftingBlock"];
-  for (var bi = 0; bi < orderBuiltin.length; bi++) {
-    var bel = document.getElementById("aiChip_" + orderBuiltin[bi]);
-    if (bel && bel.classList.contains("in-bank")) bank.insertBefore(bel, anchor);
-  }
-}
 
 /** Keep docked preset chip after built-in tags in #aiTagDock (built-ins stay first). */
-function reorderAiTagDockPresetAfterBuiltins() {
-  var dock = document.getElementById("aiTagDock");
-  if (!dock) return;
-  var pc = dock.querySelector(".ai-preset-bank-chip.in-dock");
-  if (pc) dock.appendChild(pc);
-}
 
-function renderAiPresetTagsInBank() {
-  var bank = document.getElementById("aiTagBank");
-  var dock = document.getElementById("aiTagDock");
-  if (!bank || !dock) return;
-  var old = document.querySelectorAll(".ai-preset-bank-chip");
-  for (var oi = 0; oi < old.length; oi++) {
-    if (old[oi].parentNode) old[oi].parentNode.removeChild(old[oi]);
-  }
-  for (var i = 0; i < aiPresets.length; i++) {
-    var p = aiPresets[i];
-    var bg = sanitizePresetColor(p.color);
-    var tc = presetLabelTextColor(bg);
-    var active = p.id === aiPresetActiveId ? " active" : "";
-    var editing = p.id === aiPresetEditingId ? " editing" : "";
-    var docked = aiPresetDockedId === p.id && aiPresetEditingId !== p.id;
-    var span = document.createElement("span");
-    span.className =
-      "ai-preset-bank-chip" + (docked ? " in-dock" : " in-bank") + active + editing;
-    span.setAttribute("data-preset-id", p.id);
-    span.setAttribute("role", "group");
-    span.setAttribute(
-      "aria-label",
-      (p.name || "Preset") + " — tap to dock or undock in the coach row"
-    );
-    span.setAttribute("tabindex", "0");
-    span.style.background = bg;
-    span.style.color = tc;
-    var lab = document.createElement("span");
-    lab.className = "ai-preset-bank-chip-label";
-    lab.textContent = p.name || "Preset";
-    var promptRaw = p.coachPrompt != null ? String(p.coachPrompt).trim() : "";
-    var infoBtn = document.createElement("button");
-    infoBtn.type = "button";
-    infoBtn.className = "ai-preset-bank-chip-info-btn";
-    infoBtn.textContent = "i";
-    infoBtn.setAttribute("aria-label", "View preset-linked coach prompt");
-    infoBtn.setAttribute("title", "Preset prompt");
-    var pop = document.createElement("div");
-    pop.className = "eq-info-popover ai-preset-bank-prompt-popover";
-    if (!promptRaw) pop.classList.add("ai-preset-bank-prompt-empty");
-    pop.setAttribute("role", "dialog");
-    pop.setAttribute("aria-hidden", "true");
-    pop.style.display = "none";
-    pop.textContent = promptRaw
-      ? String(p.coachPrompt)
-      : "No preset-linked coach prompt saved for this tab.";
-    span.appendChild(lab);
-    span.appendChild(infoBtn);
-    span.appendChild(pop);
-    infoBtn.addEventListener("click", function (ev) {
-      toggleAiPresetBankPromptInfo(ev);
-    });
-    (function (pid) {
-      span.addEventListener("keydown", function (ev) {
-        if (ev.target !== span) return;
-        if (ev.key !== "Enter" && ev.key !== " ") return;
-        if (aiPresetEditingId) return;
-        ev.preventDefault();
-        applyAiPresetById(pid);
-      });
-      span.addEventListener("click", function (ev) {
-        if (ev.target.closest(".ai-preset-bank-chip-info-btn")) return;
-        if (ev.target.closest(".ai-preset-bank-prompt-popover")) return;
-        if (aiPresetEditingId) return;
-        ev.preventDefault();
-        applyAiPresetById(pid);
-      });
-    })(p.id);
-    (docked ? dock : bank).appendChild(span);
-  }
-  reorderAiTagBankBuiltinsFirst();
-  reorderAiTagDockPresetAfterBuiltins();
-}
 
-function captureCurrentAiPresetPayload() {
-  var eq = [];
-  var cbs = document.querySelectorAll("#eqGridAi .eq-item input:checked");
-  for (var i = 0; i < cbs.length; i++) eq.push(cbs[i].value);
-  var uEl = document.getElementById("aiUnlimitedTime");
-  var unlimited = !!(uEl && uEl.checked);
-  var minutes = Math.min(180, Math.max(1, parseInt(document.getElementById("aiFindTime") && document.getElementById("aiFindTime").value, 10) || 20));
-  var dballW = "";
-  var dballCb = document.getElementById("aiEqDball");
-  if (dballCb && dballCb.checked) dballW = getAiDballWeightRawFromInput();
-  return { equipment: eq, unlimited: unlimited, minutes: minutes, dballWeight: dballW };
-}
 
-function applyAiPresetData(p) {
-  if (!p) return;
-  var dballStored = p.dballWeight != null && p.dballWeight !== undefined ? p.dballWeight : "";
-  var setMap = {};
-  var eq = p.equipment || [];
-  for (var i = 0; i < eq.length; i++) setMap[eq[i]] = true;
-  var inputs = document.querySelectorAll("#eqGridAi .eq-item input[type='checkbox']");
-  for (var j = 0; j < inputs.length; j++) {
-    inputs[j].checked = !!setMap[inputs[j].value];
-  }
-  syncAiEquipmentDependencies();
-  updateFullGymButtonStateAi();
-  var u = document.getElementById("aiUnlimitedTime");
-  if (u) u.checked = !!p.unlimited;
-  syncAiUnlimitedTimeUi();
-  var te = document.getElementById("aiFindTime");
-  if (te) {
-    var m = Math.min(180, Math.max(1, parseInt(p.minutes, 10) || 20));
-    te.value = m;
-  }
-  var dw = document.getElementById("aiDballWeight");
-  if (dw) dw.value = dballStored ? String(dballStored) : "";
-  updateAiDballWeightVisibility();
-  /* Re-apply D-BALL after preset apply: some browsers fire checkbox `change` during the loop above. */
-  var snap = dballStored;
-  function reapplyDballFromPreset() {
-    var cb = document.getElementById("aiEqDball");
-    var inp = document.getElementById("aiDballWeight");
-    if (!cb || !inp || !cb.checked) return;
-    inp.value = snap ? String(snap) : "";
-    updateAiDballWeightVisibility();
-  }
-  if (typeof queueMicrotask === "function") queueMicrotask(reapplyDballFromPreset);
-  else setTimeout(reapplyDballFromPreset, 0);
-}
 
-function renderAiPresets() {
-  var host = document.getElementById("aiPresetChips");
-  if (!host) return;
-  var html = "";
-  if (!aiPresets.length) {
-    html =
-      "<span class=\"ai-presets-chips-hint\">No presets yet — tap <strong>+</strong>, name &amp; color, pick equipment &amp; time, use the <strong>preset prompt</strong> box below the grid, then <strong>Save preset</strong>. Tap a colored tab to dock it in the coach row (like warm-up).</span>";
-  } else {
-    for (var i = 0; i < aiPresets.length; i++) {
-      var p = aiPresets[i];
-      var bg = sanitizePresetColor(p.color);
-      var tc = presetLabelTextColor(bg);
-      var active = p.id === aiPresetActiveId ? " active" : "";
-      var editing = p.id === aiPresetEditingId ? " editing" : "";
-      var nm = escapeHtmlAi(p.name || "Preset");
-      var eid = escapeHtmlAi(p.id);
-      html +=
-        "<div class=\"ai-preset-chip" +
-        active +
-        editing +
-        "\" data-preset-id=\"" +
-        eid +
-        "\" style=\"background:" +
-        bg +
-        ";color:" +
-        tc +
-        "\">" +
-        "<span class=\"ai-preset-chip-actions\">" +
-        "<button type=\"button\" class=\"ai-preset-chip-x\" data-preset-id=\"" +
-        eid +
-        "\" aria-label=\"Delete preset\" title=\"Delete preset\">×</button>" +
-        "<button type=\"button\" class=\"ai-preset-chip-pen\" data-preset-pen=\"1\" data-preset-id=\"" +
-        eid +
-        "\" aria-label=\"Edit preset\" title=\"Edit\">✏️</button>" +
-        "</span>" +
-        "<span class=\"ai-preset-chip-label\">" +
-        nm +
-        "</span></div>";
-    }
-  }
-  host.innerHTML = html;
-  var emptyLine = document.getElementById("aiGymPresetsEmptyLine");
-  if (emptyLine) emptyLine.style.display = aiPresets.length ? "none" : "inline";
-  var bar = document.getElementById("aiPresetEditBar");
-  if (bar) {
-    var show = !!aiPresetEditingId;
-    bar.style.display = show ? "flex" : "none";
-    bar.setAttribute("aria-hidden", show ? "false" : "true");
-  }
-  renderAiPresetTagsInBank();
-  updateAiPresetEditHighlight();
-}
 
-function applyAiPresetById(id) {
-  if (aiPresetEditingId) return;
-  var p = findAiPreset(id);
-  if (!p) return;
-  if (aiPresetDockedId === id) {
-    aiPresetDockedId = null;
-    aiPresetActiveId = null;
-    renderAiPresets();
-    return;
-  }
-  aiPresetDockedId = id;
-  aiPresetActiveId = id;
-  applyAiPresetData(p);
-  renderAiPresets();
-}
 
 /** After + new preset: focus name field, select all (e.g. "New preset") so keyboard opens on mobile. */
-function focusAiPresetEditNameSelectAll() {
-  function run() {
-    var nameEl = document.getElementById("aiPresetEditName");
-    if (!nameEl || !aiPresetEditingId) return;
-    try {
-      nameEl.scrollIntoView({ block: "center", behavior: "smooth" });
-    } catch (e) {
-      try {
-        nameEl.scrollIntoView(true);
-      } catch (e2) {}
-    }
-    nameEl.focus();
-    try {
-      nameEl.select();
-    } catch (e3) {
-      var v = String(nameEl.value || "");
-      if (nameEl.setSelectionRange) nameEl.setSelectionRange(0, v.length);
-    }
-  }
-  if (typeof requestAnimationFrame === "function") {
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        setTimeout(run, 0);
-      });
-    });
-  } else {
-    setTimeout(run, 50);
-  }
-}
 
-function startAiPresetEdit(id) {
-  var p = findAiPreset(id);
-  if (!p) return;
-  if (aiPresetDockedId === id) aiPresetDockedId = null;
-  aiPresetEditingId = id;
-  aiPresetActiveId = id;
-  applyAiPresetData(p);
-  var nameEl = document.getElementById("aiPresetEditName");
-  var colEl = document.getElementById("aiPresetEditColor");
-  if (nameEl) nameEl.value = p.name || "";
-  if (colEl) colEl.value = sanitizePresetColor(p.color);
-  var linked = document.getElementById("aiPresetLinkedPrompt");
-  if (linked) linked.value = p.coachPrompt != null ? String(p.coachPrompt) : "";
-  var bar = document.getElementById("aiPresetEditBar");
-  if (bar) bar.style.display = "flex";
-  renderAiPresets();
-}
 
-function saveAiPresetEdit() {
-  if (!aiPresetEditingId) return;
-  var p = findAiPreset(aiPresetEditingId);
-  if (!p) return;
-  var cap = captureCurrentAiPresetPayload();
-  if (!cap.equipment.length) {
-    alert("Choose at least one equipment item in the dashed area (with time & prompt), then Save.");
-    return;
-  }
-  if (!ensureDballWeightForPresetSave(cap)) return;
-  p.equipment = cap.equipment.slice();
-  p.unlimited = cap.unlimited;
-  p.minutes = cap.minutes;
-  p.dballWeight = cap.dballWeight != null ? String(cap.dballWeight).trim() : "";
-  var nameEl = document.getElementById("aiPresetEditName");
-  p.name = (nameEl && nameEl.value.trim()) || p.name || "Preset";
-  var colEl = document.getElementById("aiPresetEditColor");
-  p.color = sanitizePresetColor(colEl && colEl.value);
-  var linked = document.getElementById("aiPresetLinkedPrompt");
-  p.coachPrompt = linked ? String(linked.value || "").trim().slice(0, 1600) : "";
-  saveAiPresetsToStorage();
-  aiPresetEditingId = null;
-  aiPresetDockedId = p.id;
-  aiPresetActiveId = p.id;
-  var bar = document.getElementById("aiPresetEditBar");
-  if (bar) bar.style.display = "none";
-  renderAiPresets();
-}
 
-function addAiPresetDraft() {
-  var cap = captureCurrentAiPresetPayload();
-  var p = {
-    id: randomPresetId(),
-    name: "New preset",
-    color: "#1a4d2e",
-    equipment: cap.equipment && cap.equipment.length ? cap.equipment.slice() : [],
-    unlimited: cap.unlimited,
-    minutes: cap.minutes,
-    dballWeight: cap.dballWeight != null ? String(cap.dballWeight).trim() : "",
-    coachPrompt: "",
-  };
-  aiPresets.push(p);
-  saveAiPresetsToStorage();
-  startAiPresetEdit(p.id);
-  focusAiPresetEditNameSelectAll();
-}
 
-function initAiPresetsUi() {
-  loadAiPresets();
-  var host = document.getElementById("aiPresetChips");
-  if (host && !host.dataset.bound) {
-    host.dataset.bound = "1";
-    host.addEventListener("click", function (e) {
-      if (e.target.closest(".ai-preset-chip-x")) {
-        e.preventDefault();
-        e.stopPropagation();
-        var chipX = e.target.closest(".ai-preset-chip");
-        if (chipX) deleteAiPresetById(chipX.getAttribute("data-preset-id"));
-        return;
-      }
-      if (e.target.closest(".ai-preset-chip-pen")) {
-        e.preventDefault();
-        e.stopPropagation();
-        var chip = e.target.closest(".ai-preset-chip");
-        if (chip) startAiPresetEdit(chip.getAttribute("data-preset-id"));
-        return;
-      }
-      var chip2 = e.target.closest(".ai-preset-chip");
-      if (chip2) applyAiPresetById(chip2.getAttribute("data-preset-id"));
-    });
-  }
-  renderAiPresets();
-  updateAiDballWeightVisibility();
-}
 
 /** Turn model plain text into section objects like browse workouts (title / sub_title / lines). */
-function stripAiSectionTitle(s) {
-  var t = String(s || "").trim();
-  t = t.replace(/^#{1,6}\s+/, "");
-  t = t.replace(/^\*\*([^*]+)\*\*$/, "$1");
-  return t.trim();
-}
 
-function isAiListLine(s) {
-  var t = String(s || "").trim();
-  if (!t) return false;
-  return /^[\-\•\*](\s|$)/.test(t) || /^\d+[.)]\s/.test(t);
-}
 
-function isAiMetaLeadLine(s) {
-  var t = String(s || "").trim();
-  if (!t) return false;
-  return /^alternatively,\s*to fit the time and ensure a consistent, high-intensity effort:?$/i.test(t);
-}
 
-function isLikelyWorkoutContentLine(s) {
-  var t = String(s || "").trim();
-  if (!t) return false;
-  if (isAiListLine(t)) return true;
-  if (/^\d+\s*(m|km|mi|cal|kcal|reps?|rounds?|mins?|minutes?|sec|seconds?)\b/i.test(t)) return true;
-  if (/^\d+\s*x\b/i.test(t)) return true;
-  if (/^(every|amrap|emom|tabata|for\s*time|cap\s*\d+)/i.test(t)) return true;
-  if (/^\d+\s+[A-Za-z]/.test(t)) return true;
-  return false;
-}
 
-function isAiSubtitleCandidate(s) {
-  var t = String(s || "").trim();
-  if (!t) return false;
-  if (isAiMetaLeadLine(t)) return false;
-  if (isLikelyWorkoutContentLine(t)) return false;
-  if (t.length >= 200) return false;
-  return /[A-Za-z\u0590-\u05FF]/.test(t);
-}
 
-function aiBlockToSection(blines) {
-  if (!blines || !blines.length) return null;
-  var title = stripAiSectionTitle(blines[0]);
-  var rest = blines.slice(1).filter(function (line) {
-    return !isAiMetaLeadLine(line);
-  });
-  var sub1 = "";
-  var sub2 = "";
-  while (rest.length && isAiSubtitleCandidate(rest[0])) {
-    if (!sub1) sub1 = rest.shift();
-    else if (!sub2) sub2 = rest.shift();
-    else break;
-  }
-  return { title: title, sub_title: sub1, sub_title2: sub2, lines: rest };
-}
 
-function parseAiWorkoutLinesFallback(text) {
-  var lines = String(text || "").split(/\r?\n/);
-  var sections = [];
-  var cur = { title: "", sub_title: "", sub_title2: "", lines: [] };
 
-  function flush() {
-    if (cur.title || cur.sub_title || cur.sub_title2 || (cur.lines && cur.lines.length)) {
-      if (!cur.title) cur.title = "Workout";
-      sections.push(cur);
-    }
-    cur = { title: "", sub_title: "", sub_title2: "", lines: [] };
-  }
 
-  for (var i = 0; i < lines.length; i++) {
-    var t = lines[i].trim();
-    if (t === "") continue;
-    if (isAiMetaLeadLine(t)) continue;
 
-    if (/^#{1,3}\s+/.test(t)) {
-      flush();
-      cur.title = stripAiSectionTitle(t);
-      continue;
-    }
 
-    var nextNE = "";
-    for (var k = i + 1; k < lines.length; k++) {
-      var u = lines[k].trim();
-      if (u) {
-        nextNE = u;
-        break;
-      }
-    }
 
-    if (!cur.title) {
-      if (nextNE && isAiListLine(nextNE)) {
-        cur.title = stripAiSectionTitle(t);
-        continue;
-      }
-      if (!nextNE) {
-        cur.title = stripAiSectionTitle(t);
-        continue;
-      }
-    } else if (!cur.lines.length && !cur.sub_title && isAiSubtitleCandidate(t)) {
-      cur.sub_title = t;
-      continue;
-    } else if (!cur.lines.length && cur.sub_title && !cur.sub_title2 && isAiSubtitleCandidate(t)) {
-      cur.sub_title2 = t;
-      continue;
-    }
 
-    if (cur.title && nextNE && isAiListLine(nextNE) && !isAiListLine(t) && t.length < 100 && /[A-Za-z\u0590-\u05FF]/.test(t)) {
-      flush();
-      cur.title = stripAiSectionTitle(t);
-      continue;
-    }
-
-    cur.lines.push(t);
-  }
-  flush();
-  if (!sections.length) {
-    var flat = String(text || "")
-      .split(/\r?\n/)
-      .map(function (x) {
-        return x.trim();
-      })
-      .filter(Boolean);
-    return [{ title: "Workout", sub_title: "", sub_title2: "", lines: flat }];
-  }
-  return sections;
-}
-
-function parseAiWorkoutTextToSections(raw) {
-  var text = String(raw || "").trim();
-  if (!text) return [{ title: "Workout", sub_title: "", sub_title2: "", lines: [] }];
-
-  var blocks = text
-    .split(/\n{2,}/)
-    .map(function (b) {
-      return b.trim();
-    })
-    .filter(Boolean);
-
-  if (blocks.length >= 2) {
-    var out = [];
-    for (var bi = 0; bi < blocks.length; bi++) {
-      var nonEmpty = blocks[bi]
-        .split(/\r?\n/)
-        .map(function (l) {
-          return l.trim();
-        })
-        .filter(Boolean);
-      var sec = aiBlockToSection(nonEmpty);
-      if (sec) out.push(sec);
-    }
-    if (out.length) return out;
-  }
-
-  return parseAiWorkoutLinesFallback(text);
-}
-
-function buildAiWorkoutObjectFromText(text) {
-  return {
-    source: "ai_generated",
-    date: new Date().toISOString().slice(0, 10),
-    note: "Generated session — verify before training.",
-    sections: parseAiWorkoutTextToSections(text),
-  };
-}
-
-function initAiTagChips() {
-  var dock = document.getElementById("aiTagDock");
-  var bank = document.getElementById("aiTagBank");
-  if (!dock || !bank) return;
-  removeOrphanAiTagChips();
-  var order = ["demos", "extended", "warmup", "strengthBlock", "weightliftingBlock"];
-  for (var i = 0; i < order.length; i++) {
-    var key = order[i];
-    if (document.getElementById("aiChip_" + key)) continue;
-    var span = document.createElement("span");
-    span.className = "ai-default-tag ai-chip ai-chip-builtin";
-    span.id = "aiChip_" + key;
-    span.setAttribute("role", "button");
-    span.setAttribute("tabindex", "0");
-    (function (k) {
-      function toggleChip() {
-        if (aiTagLocation[k] === "dock") moveAiTagToBank(k);
-        else moveAiTagToDock(k);
-      }
-      span.addEventListener("click", function (e) {
-        e.preventDefault();
-        toggleChip();
-      });
-      span.addEventListener("keydown", function (e) {
-        if (e.key !== "Enter" && e.key !== " ") return;
-        e.preventDefault();
-        toggleChip();
-      });
-    })(key);
-    var addGlyph = document.createElement("span");
-    addGlyph.className = "tag-add";
-    addGlyph.setAttribute("aria-hidden", "true");
-    addGlyph.textContent = "✓";
-    var closeGlyph = document.createElement("span");
-    closeGlyph.className = "tag-close";
-    closeGlyph.setAttribute("aria-hidden", "true");
-    closeGlyph.textContent = "✕";
-    var lab = document.createElement("span");
-    lab.className = "ai-chip-label";
-    lab.textContent = AI_TAG_LABELS[key];
-    span.appendChild(addGlyph);
-    span.appendChild(lab);
-    span.appendChild(closeGlyph);
-    bank.appendChild(span);
-  }
-  aiTagLocation = {
-    demos: "bank",
-    extended: "bank",
-    warmup: "bank",
-    strengthBlock: "bank",
-    weightliftingBlock: "bank"
-  };
-  renderAiTags();
-}
-
-function collectExtendedProfile() {
-  if (aiTagLocation.extended !== "dock") return null;
-  var ae = document.getElementById("aiAthletes");
-  var athletes = Math.max(1, Math.min(20, parseInt(ae && ae.value, 10) || 1));
-  return {
-    level: (document.getElementById("aiLevel") || {}).value || "",
-    athletes: athletes,
-    yearsTraining: String((document.getElementById("aiYearsTraining") || {}).value || "").trim(),
-    bodyweight: String((document.getElementById("aiBodyweight") || {}).value || "").trim(),
-    sex: String((document.getElementById("aiSex") || {}).value || "").trim(),
-    age: String((document.getElementById("aiAge") || {}).value || "").trim(),
-    healthLimits: String((document.getElementById("aiHealthLimits") || {}).value || "").trim(),
-  };
-}
-
-function adjustAiAthletes(delta) {
-  var el = document.getElementById("aiAthletes");
-  if (!el) return;
-  var cur = parseInt(el.value, 10);
-  if (!isFinite(cur)) cur = 1;
-  var next = Math.max(1, Math.min(20, cur + delta));
-  el.value = next;
-}
-
-function appendAiExplainToResult(text) {
-  var el = document.getElementById("aiGenResults");
-  var box = el ? el.querySelector(".ai-workout-out") : null;
-  if (!box) return;
-  var add = document.createElement("div");
-  add.style.cssText = "margin-top:16px;padding-top:12px;border-top:1px solid #444";
-  add.innerHTML = "<strong style=\"display:block;margin-bottom:8px\">Movement help</strong><pre style=\"white-space:pre-wrap;font-family:inherit;margin:0;font-size:0.9rem;line-height:1.4\">" + escapeHtmlAi(text || "") + "</pre>";
-  box.appendChild(add);
-}
 
 function isTransientAiError(x) {
   if (!x) return false;
@@ -12335,57 +11256,12 @@ function fetchPprogCoachWithRetry(url, options, timeoutMs, retriesLeft) {
   });
 }
 
-function withTunnelBypassHeaders(url, headers) {
-  var out = Object.assign({}, headers || {});
-  try {
-    var abs = new URL(url, location.origin);
-    var host = String(abs.hostname || "").toLowerCase();
-    if (
-      host.indexOf(".loca.lt") >= 0 ||
-      host.indexOf("localtunnel.me") >= 0 ||
-      host.indexOf(".trycloudflare.com") >= 0 ||
-      host.indexOf("trycloudflare.com") >= 0
-    ) {
-      out["bypass-tunnel-reminder"] = "true";
-      out["X-Tunnel-Skip-Browser-Warning"] = "true";
-    }
-  } catch (e) {}
-  return out;
-}
 
-function isTunnelReminderResponse(x) {
-  var j = (x && x.j) || {};
-  var blob = String((j.error || "") + " " + (j.detail || "")).toLowerCase();
-  return (
-    blob.indexOf("tunnel reminder") >= 0 ||
-    blob.indexOf("localtunnel reminder") >= 0 ||
-    blob.indexOf("tunnel website ahead") >= 0
-  );
-}
 
 function fetchAiWithTimeout(url, options, timeoutMs) {
-  var controller = new AbortController();
-  var timer = setTimeout(function () {
-    controller.abort();
-  }, Math.max(1000, timeoutMs || 18000));
-  var opts = Object.assign({}, options || {}, { signal: controller.signal });
-  opts.headers = withTunnelBypassHeaders(url, opts.headers);
-  return fetch(url, opts)
-    .then(parseAiApiResponse)
-    .then(function (x) {
-      if (isTunnelReminderResponse(x) && !(options && options.__tunnelRetried)) {
-        var retryOpts = Object.assign({}, options || {}, { __tunnelRetried: true });
-        return new Promise(function (resolve) {
-          setTimeout(resolve, 400);
-        }).then(function () {
-          return fetchAiWithTimeout(url, retryOpts, timeoutMs);
-        });
-      }
-      return x;
-    })
-    .finally(function () {
-      clearTimeout(timer);
-    });
+  /* 24.1: retired. The public app is free and self-contained: it never talks to the
+     admin or to the coach's brain. The in-app coach this served is off since 21.7. */
+  return Promise.reject(new Error("coach_retired"));
 }
 
 function requestAi(url, payload) {
@@ -12408,452 +11284,16 @@ function requestAi(url, payload) {
 }
 
 /** Gemini stream (SSE): POST with stream:true; falls back to requestAi on failure. */
-function requestAiGenerateStream(url, payload, onDelta, onDone, onFail) {
-  var body = JSON.stringify(Object.assign({}, payload || {}, { stream: true }));
-  var ctrl = new AbortController();
-  var timer = setTimeout(function () {
-    ctrl.abort();
-  }, 120000);
-  return fetch(url, {
-    method: "POST",
-    headers: withTunnelBypassHeaders(url, { "Content-Type": "application/json" }),
-    body: body,
-    signal: ctrl.signal,
-  })
-    .then(function (r) {
-      if (!r.ok) {
-        clearTimeout(timer);
-        return r.text().then(function (t) {
-          var j = null;
-          try {
-            j = JSON.parse(t);
-          } catch (e) {}
-          var detail =
-            j && j.detail
-              ? String(j.detail)
-              : j && j.error
-              ? String(j.error)
-              : (t || "").slice(0, 600);
-          onFail(detail || "HTTP " + r.status);
-        });
-      }
-      if (!r.body || typeof r.body.getReader !== "function") {
-        clearTimeout(timer);
-        onFail("Streaming not supported in this browser.");
-        return;
-      }
-      var reader = r.body.getReader();
-      var dec = new TextDecoder();
-      var buf = "";
-      var live = "";
-      function pump() {
-        return reader.read().then(function (result) {
-          if (result.done) {
-            clearTimeout(timer);
-            if (live) onDone(live, {});
-            else onFail("Stream ended with no content.");
-            return;
-          }
-          buf += dec.decode(result.value, { stream: true });
-          for (;;) {
-            var nl = buf.indexOf("\n");
-            if (nl === -1) break;
-            var line = buf.slice(0, nl).replace(/\r$/, "");
-            buf = buf.slice(nl + 1);
-            if (line.indexOf("data: ") !== 0) continue;
-            var raw = line.slice(6).trim();
-            if (!raw) continue;
-            var ev;
-            try {
-              ev = JSON.parse(raw);
-            } catch (e) {
-              continue;
-            }
-            if (ev.error) {
-              clearTimeout(timer);
-              onFail(String(ev.error));
-              return;
-            }
-            if (ev.delta) {
-              live += ev.delta;
-              onDelta(live, ev.delta);
-            }
-            if (ev.done) {
-              clearTimeout(timer);
-              onDone(ev.text != null && ev.text !== "" ? ev.text : live, ev);
-              return;
-            }
-          }
-          return pump();
-        });
-      }
-      return pump();
-    })
-    .catch(function (e) {
-      clearTimeout(timer);
-      if (e && e.name === "AbortError") onFail("Request timed out.");
-      else onFail(e && e.message ? e.message : String(e));
-    });
-}
 
-function finishAiGenerateSuccess(el, base, fullText, truncated) {
-  lastAiWorkoutText = fullText || "";
-  var wAi = buildAiWorkoutObjectFromText(lastAiWorkoutText);
-  cardStore = [];
-  var explainBtn =
-    aiTagLocation.demos === "dock"
-      ? "<div style=\"margin-top:14px;text-align:center\"><button type=\"button\" class=\"btn btn-find\" onclick=\"explainAiWorkout()\">Explain movements (YouTube)</button></div>"
-      : "";
-  var truncBanner = truncated
-    ? "<div style=\"color:#fa0;font-size:0.88rem;margin-bottom:10px\">Output may have hit the model token limit—try <strong>Generate</strong> again or use fewer session blocks.</div>"
-    : "";
-  el.innerHTML = "<div class=\"ai-workout-out\">" + truncBanner + buildCard(wAi, null) + explainBtn + "</div>";
-}
 
-function buildAiErrorMessage(x) {
-  var errStr = x && x.j && x.j.error ? String(x.j.error) : "";
-  var detail = x && x.j && x.j.detail ? String(x.j.detail) : "";
-  var blob = (errStr + " " + detail).toLowerCase();
-  if (
-    blob.indexOf("quota exceeded") >= 0 ||
-    blob.indexOf("exceeded your current quota") >= 0 ||
-    blob.indexOf("free_tier") >= 0 ||
-    blob.indexOf("generate_content_free") >= 0 ||
-    blob.indexOf("prepayment") >= 0 ||
-    blob.indexOf("credits are depleted") >= 0 ||
-    (blob.indexOf("quota") >= 0 && blob.indexOf("generativelanguage") >= 0)
-  ) {
-    rememberAiClientError(String(detail || errStr).slice(0, 600));
-    return (
-      "Google Gemini quota / billing (not Vercel): your API key hit a limit or free tier is exhausted. " +
-      "See https://ai.google.dev/gemini-api/docs/rate-limits and https://ai.dev/rate-limit — enable billing for the key’s Google Cloud project, wait for a reset, or try another model. " +
-      "Each Generate + automatic retries count toward the limit—wait for the suggested retry time or enable billing. In Vercel you can set GEMINI_MODEL to a tier with headroom.\n\n" +
-      "— API: " +
-      String(detail || errStr).slice(0, 600)
-    );
-  }
-  if (errStr.indexOf("Empty response from server") >= 0) {
-    var st = x.j && x.j.httpStatus != null ? x.j.httpStatus : x.status;
-    return (
-      "Empty response from server (HTTP " +
-      st +
-      "). Often Vercel Free cuts the function at ~10s before any JSON is sent. Try again with a simpler request, or check Vercel → Functions logs. If it persists, upgrade Vercel Pro or shorten prompts (we also cap the Gemini call on the server)."
-    );
-  }
-  var base = x && x.j && (x.j.error || x.j.detail)
-    ? (String(x.j.error || "") + (x.j.detail ? ": " + detail.slice(0, 500) : ""))
-    : (x ? ("HTTP " + x.status) : "Unknown error");
-  if (!x) return base;
-  if (x.status === 404) {
-    return "API route not found (404). Deploy branch that includes /api/generate-workout.";
-  }
-  if (x.status === 503) {
-    var h503 = x.j && x.j.hint ? String(x.j.hint) : "";
-    return (
-      "Service unavailable (503): no Gemini API key visible to the server when it runs. " +
-      (h503 ||
-        "Vercel → Environment Variables: add GEMINI_API_KEY (or GOOGLE_GENERATIVE_AI_API_KEY) for Production → Save → Redeploy. In the same project, open GET …/api/generate-workout in a tab — if geminiKeyConfigured is false, wrong project or Root Directory is not the repo root.") +
-      " Still stuck? Check Vercel → Settings → General → Root Directory = repository root (must include the api/ folder)."
-    );
-  }
-  if (x.status === 504) {
-    var h504 = x.j && x.j.hint ? String(x.j.hint) : "";
-    var e504 = String(x.j && x.j.error ? x.j.error : "");
-    return (e504 || "Gateway timeout (504).") + (h504 ? "\n\n" + h504 : "");
-  }
-  return base;
-}
 
 /** Short plain snippet from one workout card (titles + a few lines)—structure hints only, not for copying. */
-function workoutPlainTextSnippetForDigest(w, maxChars) {
-  try {
-    if (!w || !w.sections) return "";
-    var mc = maxChars || 240;
-    var parts = [];
-    var secs = w.sections;
-    for (var i = 0; i < secs.length; i++) {
-      var s = secs[i];
-      if (s.title) parts.push(String(s.title).slice(0, 96));
-      var ln = s.lines || [];
-      for (var j = 0; j < ln.length; j++) {
-        var line = String(ln[j] || "").replace(/\s+/g, " ").trim();
-        if (!line) continue;
-        parts.push("• " + line.slice(0, 108));
-        if (parts.length > 10) break;
-      }
-      if (parts.join("\n").length >= mc || parts.length > 10) break;
-    }
-    return parts.join("\n").slice(0, mc);
-  } catch (e) {
-    return "";
-  }
-}
 
 /** Random workouts from loaded calendar JSON—different draw each Generate for format diversity. */
-function collectRandomWorkoutsForDigest(targetCount, maxAttempts) {
-  var wmap = typeof allData !== "undefined" && allData.workouts ? allData.workouts : {};
-  var dates = Object.keys(wmap);
-  if (!dates.length) return [];
-  targetCount = Math.min(Math.max(1, targetCount), 12);
-  maxAttempts = maxAttempts || 100;
-  var out = [];
-  var seen = {};
-  var n = 0;
-  while (out.length < targetCount && n < maxAttempts) {
-    n++;
-    var ds = dates[Math.floor(Math.random() * dates.length)];
-    var arr = wmap[ds] || [];
-    if (!arr.length) continue;
-    var w = arr[Math.floor(Math.random() * arr.length)];
-    var t0 = (w.sections && w.sections[0] && w.sections[0].title) || "";
-    var key = (w.date || ds) + "|" + (w.source || "") + "|" + t0;
-    if (seen[key]) continue;
-    seen[key] = 1;
-    out.push(w);
-  }
-  return out;
-}
 
 /** Names + vignettes from app data so the model sees varied real-world formats—never mandatory bar/DB. */
-function buildWarehouseDigestForAi() {
-  try {
-    var sd = typeof specialData !== "undefined" ? specialData : null;
-    var maxNames = 40;
-    var maxLen = 3800;
-    var vignetteCount = 6;
-    var vignetteCap = 200;
-    var chunks = [];
-    if (sd && Array.isArray(sd.heroes) && sd.heroes.length) {
-      var hn = [];
-      for (var i = 0; i < sd.heroes.length && hn.length < maxNames; i++) {
-        var h = sd.heroes[i];
-        if (h && h.name) hn.push(String(h.name).slice(0, 80));
-      }
-      if (hn.length) chunks.push("HERO_NAMES sample: " + hn.join(" | "));
-    }
-    if (sd && Array.isArray(sd.benchmarks) && sd.benchmarks.length) {
-      var bn = [];
-      for (var bi = 0; bi < sd.benchmarks.length && bn.length < maxNames; bi++) {
-        var b = sd.benchmarks[bi];
-        if (b && b.name) bn.push(String(b.name).slice(0, 80));
-      }
-      if (bn.length) chunks.push("BENCHMARK_NAMES sample: " + bn.join(" | "));
-    }
-    if (sd && Array.isArray(sd.open) && sd.open.length) {
-      var on = [];
-      for (var j = 0; j < sd.open.length && on.length < maxNames; j++) {
-        var o = sd.open[j];
-        if (o && o.name) on.push(String(o.name).slice(0, 80));
-      }
-      if (on.length) chunks.push("OPEN_NAMES sample: " + on.join(" | "));
-    }
-    var sampleWs = collectRandomWorkoutsForDigest(vignetteCount, 120);
-    if (sampleWs.length === 0 && typeof cardStore !== "undefined" && cardStore.length) {
-      var need = vignetteCount;
-      var cs = cardStore.slice();
-      while (cs.length && sampleWs.length < need) {
-        var ri = Math.floor(Math.random() * cs.length);
-        sampleWs.push(cs.splice(ri, 1)[0]);
-      }
-    }
-    for (var v = 0; v < sampleWs.length; v++) {
-      var ww = sampleWs[v];
-      var snip = workoutPlainTextSnippetForDigest(ww, vignetteCap);
-      if (snip) {
-        var lab = (ww.source || "wod") + (ww.date ? " " + ww.date : "");
-        chunks.push("ARCHIVE_VIGNETTE (" + lab + "): " + snip);
-      }
-    }
-    var out = chunks.join("\n");
-    if (out.length > maxLen) out = out.slice(0, maxLen) + "\n…(truncated)";
-    return out;
-  } catch (e) {
-    return "";
-  }
-}
 
-function generateWorkoutAi() {
-  var btn = document.getElementById("btnGenerate");
-  if (btn && btn.disabled) return;
-  if (isAiWarehouseOnlyOn()) return;
-  var uEl = document.getElementById("aiUnlimitedTime");
-  var unlimited = uEl && uEl.checked;
-  var time = unlimited ? 999 : (parseInt(document.getElementById("aiFindTime").value, 10) || 20);
-  syncAiEquipmentDependencies();
-  var eq = [];
-  var cbs = document.querySelectorAll("#eqGridAi .eq-item input:checked");
-  for (var i = 0; i < cbs.length; i++) eq.push(cbs[i].value);
-  if (!eq.length) { alert("Select at least one equipment type"); return; }
-  var dballW = "";
-  var dballCb = document.getElementById("aiEqDball");
-  if (dballCb && dballCb.checked) {
-    dballW = getAiDballWeightPayloadForApi();
-  }
-  var athletes = 1;
-  if (aiTagLocation.extended === "dock") {
-    var ae = document.getElementById("aiAthletes");
-    athletes = Math.max(1, Math.min(20, parseInt(ae && ae.value, 10) || 1));
-  }
-  var userNotesEl = document.getElementById("aiUserNotes");
-  var userNotes = userNotesEl ? String(userNotesEl.value || "") : "";
-  var dockedP = aiPresetDockedId ? findAiPreset(aiPresetDockedId) : null;
-  var presetCoach =
-    dockedP && dockedP.coachPrompt != null && String(dockedP.coachPrompt).trim()
-      ? String(dockedP.coachPrompt).trim()
-      : "";
-  if (presetCoach && userNotes.trim()) {
-    userNotes = presetCoach + "\n\n---\n\n" + userNotes;
-  } else if (presetCoach) {
-    userNotes = presetCoach;
-  }
-  var base = getApiBase();
-  var el = document.getElementById("aiGenResults");
-  if (!base) {
-    el.innerHTML = "<div class=\"empty\"><div class=\"empty-icon\">⚠️</div>Set <code>ANALYTICS_ENDPOINT</code> to your Vercel API URL (e.g. <code>https://your-app.vercel.app/api/event</code>) so this tab can reach <code>/api/generate-workout</code>.</div>";
-    return;
-  }
-  el.innerHTML =
-    "<div class=\"ai-loading-overlay\"><div class=\"ai-loading-center\"><video id=\"aiLoadingVideo\" class=\"ai-loading-video\" autoplay muted loop playsinline><source src=\"\" type=\"video/mp4\"></video><div class=\"ai-loading-status\">Generating <span id=\"aiStreamStatus\" style=\"opacity:.85\">(live stream when available)…</span></div><div id=\"aiVideoFallback\" class=\"empty-icon\" style=\"display:none;margin:0\">⏳</div></div></div><pre id=\"aiStreamLive\" style=\"display:none;white-space:pre-wrap;text-align:left;font-size:0.88rem;margin-top:12px;max-height:42vh;overflow:auto;background:rgba(0,0,0,0.18);padding:10px;border-radius:6px\"></pre>";
-  setTimeout(function () {
-    var v = document.getElementById("aiLoadingVideo");
-    var fb = document.getElementById("aiVideoFallback");
-    if (!v || !fb) return;
-    attachAiLoadingVideoErrorChain(v, fb);
-    try {
-      v.load();
-    } catch (eL) {}
-    function tryPlayGen() {
-      try {
-        v.play();
-      } catch (eP) {}
-    }
-    if (v.readyState >= 2) tryPlayGen();
-    else
-      v.addEventListener(
-        "loadeddata",
-        function onceG() {
-          v.removeEventListener("loadeddata", onceG);
-          tryPlayGen();
-        },
-        false
-      );
-  }, 0);
-  if (btn) btn.disabled = true;
-  sendAnalytics("ai_generate_workout");
-  var genPayload = {
-    action: "generate",
-    equipment: eq,
-    timeMinutes: time,
-    unlimited: unlimited,
-    athletes: athletes,
-    userNotes: userNotes,
-    useDefaultSettings: true,
-    sessionParts: {
-      includeWarmup: aiTagLocation.warmup === "dock",
-      includeStrength: aiTagLocation.strengthBlock === "dock",
-      includeWeightlifting: aiTagLocation.weightliftingBlock === "dock"
-    }
-  };
-  if (dballW) genPayload.dballWeight = dballW;
-  if (aiTagLocation.extended === "dock") {
-    genPayload.extendedProfile = collectExtendedProfile();
-  }
-  var whDig = buildWarehouseDigestForAi();
-  if (whDig) genPayload.warehouseDigest = whDig;
-  genPayload.varietyRoll = String(Date.now()) + "-" + Math.random().toString(36).slice(2, 11);
-  function showAiGenerateHttpError(x) {
-    var msg = buildAiErrorMessage(x);
-    var msgL = msg.toLowerCase();
-    var foot =
-      msgL.indexOf("quota") >= 0 || msgL.indexOf("google gemini") >= 0
-        ? "This comes from <strong>Google</strong> (Gemini limits), not from Vercel. Fix billing/usage in Google AI Studio or Cloud Console, or change <code>GEMINI_MODEL</code>."
-        : x.status === 504 || msgL.indexOf("time budget") >= 0
-        ? "<strong>Free hosting limit (~10s).</strong> Retry <strong>Generate</strong> once; use fewer optional blocks and shorter notes if it keeps happening. Confirm deploy + <code>GEMINI_API_KEY</code>."
-        : "Still stuck? Confirm <code>/api/generate-workout</code> is deployed, <code>GEMINI_API_KEY</code> is set, and redeploy.";
-    el.innerHTML = "<div class=\"empty\" style=\"color:#e88\"><strong>Could not generate</strong><pre style=\"white-space:pre-wrap;text-align:left;font-size:0.85rem;margin-top:8px\">" + escapeHtmlAi(msg) + "</pre><p style=\"font-size:0.9rem;margin-top:8px;line-height:1.4\">" + foot + "</p></div>";
-  }
-  var streamRaf = null;
-  requestAiGenerateStream(
-    base + "/api/generate-workout",
-    genPayload,
-    function (liveFull) {
-      if (streamRaf != null) cancelAnimationFrame(streamRaf);
-      streamRaf = requestAnimationFrame(function () {
-        streamRaf = null;
-        var st = document.getElementById("aiStreamStatus");
-        if (st) st.textContent = "(receiving text…)";
-        var pre = document.getElementById("aiStreamLive");
-        if (pre) pre.textContent = liveFull;
-      });
-    },
-    function (text, ev) {
-      var p = finishAiGenerateSuccess(el, base, text, !!(ev && ev.truncated));
-      if (p && typeof p.finally === "function") {
-        p.finally(function () {
-          if (btn) btn.disabled = false;
-        });
-      } else if (btn) btn.disabled = false;
-    },
-    function (errStr) {
-      el.innerHTML =
-        "<div class=\"empty\"><div class=\"empty-icon\">⏳</div>Stream: " +
-        escapeHtmlAi(errStr) +
-        " — trying standard request…</div>";
-      requestAi(base + "/api/generate-workout", genPayload)
-        .then(function (x) {
-          if (!x.ok) {
-            showAiGenerateHttpError(x);
-            return;
-          }
-          return finishAiGenerateSuccess(el, base, (x.j && x.j.text) ? x.j.text : "", !!(x.j && x.j.truncated));
-        })
-        .catch(function (e) {
-          var m;
-          if (e && e.name === "AbortError") m = "Request timed out. Try again.";
-          else {
-            m = "<strong>Network error:</strong> " + escapeHtmlAi(e && e.message ? e.message : String(e));
-            m += "<p style=\"font-size:0.88rem;margin-top:10px;line-height:1.4;opacity:.95\">Often this means the browser blocked the request after a failed CORS preflight — e.g. <code>/api/generate-workout</code> is <strong>404 on Vercel</strong> (not deployed yet). Fix: Vercel dashboard → redeploy latest <code>main</code> (must include <code>api/generate-workout.js</code>). Quick check: open <a href=\"https://mama-wod.vercel.app/api/generate-workout\" target=\"_blank\" rel=\"noopener\">mama-wod.vercel.app/api/generate-workout</a> in the browser — you should see JSON (even an error), not a 404 page.</p>";
-          }
-          el.innerHTML = "<div class=\"empty\" style=\"color:#e88\">" + m + "</div>";
-        })
-        .finally(function () {
-          if (btn) btn.disabled = false;
-        });
-    }
-  ).catch(function (e) {
-    var m;
-    if (e && e.name === "AbortError") m = "Request timed out. Try again.";
-    else m = "<strong>Network error:</strong> " + escapeHtmlAi(e && e.message ? e.message : String(e));
-    el.innerHTML = "<div class=\"empty\" style=\"color:#e88\">" + m + "</div>";
-    if (btn) btn.disabled = false;
-  });
-}
 
-function explainAiWorkout() {
-  if (!lastAiWorkoutText) return;
-  var base = getApiBase();
-  if (!base) return;
-  var el = document.getElementById("aiGenResults");
-  var box = el.querySelector(".ai-workout-out");
-  sendAnalytics("ai_workout_explain");
-  requestAi(base + "/api/generate-workout", { action: "explain", workoutText: lastAiWorkoutText })
-    .then(function (x) {
-      if (!x.ok) {
-        var err = document.createElement("div");
-        err.style.cssText = "margin-top:12px;color:#e88;font-size:0.9rem";
-        err.textContent = buildAiErrorMessage(x);
-        if (box) box.appendChild(err);
-        return;
-      }
-      appendAiExplainToResult((x.j && x.j.text) ? x.j.text : "");
-    })
-    .catch(function (e) {
-      var err = document.createElement("div");
-      err.style.cssText = "margin-top:12px;color:#e88;font-size:0.9rem";
-      err.textContent = e.message || String(e);
-      if (box) box.appendChild(err);
-    });
-}
 
 var SOURCES = {
   myleo:        {name:"myleo",                    archive:true,  en:true},
@@ -13069,53 +11509,6 @@ document.addEventListener("DOMContentLoaded", function() {
       else if (deltaX < -55 && idx < dates.length - 1) { goDate(dates[idx + 1]); e.preventDefault(); }
     }, { passive: false });
   })();
-  initAiTagChips();
-  initAiPresetsUi();
-  var aiUnlCb = document.getElementById("aiUnlimitedTime");
-  if (aiUnlCb && !aiUnlCb.dataset.syncBound) {
-    aiUnlCb.dataset.syncBound = "1";
-    aiUnlCb.addEventListener("change", function () {
-      syncAiUnlimitedTimeUi();
-      if (!this.checked) {
-        var ti = document.getElementById("aiFindTime");
-        if (ti && !ti.disabled) {
-          setTimeout(function () {
-            ti.focus();
-            try {
-              ti.select();
-            } catch (e) {}
-          }, 0);
-        }
-      }
-    });
-  }
-  syncAiUnlimitedTimeUi();
-  syncAiWarehouseOnlyUi();
-  var eqGridAi = document.getElementById("eqGridAi");
-  if (eqGridAi) {
-    eqGridAi.addEventListener("change", function (e) {
-      updateFullGymButtonStateAi();
-      if (!e.target || e.target.type !== "checkbox") return;
-      if (e.target.value === "RIG RACK" && e.target.checked) {
-        setEqGridAiCheckbox("BARBELL", true);
-      }
-      syncAiEquipmentDependencies();
-      updateAiDballWeightVisibility();
-      if (e.target.value === "D-BALL" && e.target.checked) {
-        var dw = document.getElementById("aiDballWeight");
-        if (dw) {
-          setTimeout(function () {
-            dw.focus();
-            try {
-              dw.select();
-            } catch (err) {}
-          }, 0);
-        }
-      }
-    });
-  }
-  updateAiDballWeightVisibility();
-  updateFullGymButtonStateAi();
   document.querySelectorAll(".timer-inp, .timer-inp-num, #stopwatchInput, #stopwatchCountDownSec, #intCountDown, #intWork, #intRest, #intRounds, #intSets, #intRestSets").forEach(function(inp) {
     if (!inp || !inp.addEventListener) return;
     inp.addEventListener("focus", function() { this.select(); });
@@ -13209,10 +11602,6 @@ function loadData() {
     });
 }
 
-function pickDay(ago) {
-  var dates = getDaysList();
-  if (ago >= 0 && ago < dates.length) goDate(dates[ago]);
-}
 
 /** Same ordered list of date strings as in the days bar (newest first), based on Israel today. */
 function getDaysList() {
@@ -13298,6 +11687,14 @@ function displayWorkouts() {
   grid.innerHTML = html;
 }
 
+/** The source name, linked to the original post when we have its address. */
+function sourceNameHtml(w) {
+  var name = esc(getWorkoutSourceDisplayName(w));
+  var u = w && typeof w.url === "string" ? w.url : "";
+  if (!/^https:\/\//.test(u)) return name;
+  return "<a class=\"source-link\" href=\"" + esc(u) + "\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Open the original post\">" + name + "</a>";
+}
+
 function buildCard(w, score) {
   var idx = cardStore.length;
   cardStore.push(w);
@@ -13337,7 +11734,7 @@ function buildCard(w, score) {
   if (w.source === "benchmark") cardClass += " benchmark";
   if (w.source === "open") cardClass += " open";
   if (w.source === "ai_generated") cardClass += " ai-generated";
-  return "<div class=\"" + cardClass + "\"><div class=\"card-header\"><div class=\"source-name\">" + esc(getWorkoutSourceDisplayName(w)) + sc + labelHtml + "</div>" +
+  return "<div class=\"" + cardClass + "\"><div class=\"card-header\"><div class=\"source-name\">" + sourceNameHtml(w) + sc + labelHtml + "</div>" +
     (w.date ? "<div class=\"wod-date\">" + w.date + "</div>" : "") +
     (w.note ? "<div class=\"source-note\">" + esc(w.note) + "</div>" : "") +
     "</div>" + body +
@@ -13360,254 +11757,23 @@ function wa(idx) {
   window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank");
 }
 
-function isAiWarehouseOnlyOn() {
-  var el = document.getElementById("aiWarehouseToggle");
-  return !!(el && el.classList.contains("on"));
-}
 
-function toggleAiWarehouseMode() {
-  var el = document.getElementById("aiWarehouseToggle");
-  if (!el) return;
-  el.classList.toggle("on");
-  el.setAttribute("aria-checked", el.classList.contains("on") ? "true" : "false");
-  syncAiWarehouseOnlyUi();
-}
 
-function syncAiWarehouseOnlyUi() {
-  var on = isAiWarehouseOnlyOn();
-  var lower = document.getElementById("aiEngineLower");
-  var whOpt = document.getElementById("aiWarehouseOptions");
-  var whAct = document.getElementById("aiWarehouseActions");
-  if (lower) lower.classList.toggle("ai-engine-disabled", on);
-  if (whOpt) whOpt.style.display = on ? "block" : "none";
-  if (whAct) whAct.style.display = on ? "block" : "none";
-}
 
-function toggleAiWarehouseInfo(e) {
-  if (e) e.stopPropagation();
-  var pop = document.getElementById("aiWarehouseInfoPopover");
-  var btn = document.getElementById("aiWarehouseInfoBtn");
-  if (!pop) return;
-  var isOpen = pop.getAttribute("aria-hidden") !== "true";
-  pop.setAttribute("aria-hidden", isOpen ? "true" : "false");
-  pop.style.display = isOpen ? "none" : "block";
-  if (!isOpen) {
-    var close = function (ev) {
-      if (ev && (pop.contains(ev.target) || (btn && btn.contains(ev.target)))) return;
-      pop.setAttribute("aria-hidden", "true");
-      pop.style.display = "none";
-      document.removeEventListener("click", close);
-    };
-    setTimeout(function () {
-      document.addEventListener("click", close);
-    }, 0);
-  }
-}
 
-function toggleAiGymPresetsInfo(e) {
-  if (e) e.stopPropagation();
-  var pop = document.getElementById("aiGymPresetsInfoPopover");
-  var btn = document.getElementById("aiGymPresetsInfoBtn");
-  if (!pop) return;
-  var isOpen = pop.getAttribute("aria-hidden") !== "true";
-  pop.setAttribute("aria-hidden", isOpen ? "true" : "false");
-  pop.style.display = isOpen ? "none" : "block";
-  if (!isOpen) {
-    var close = function (ev) {
-      if (ev && (pop.contains(ev.target) || (btn && btn.contains(ev.target)))) return;
-      pop.setAttribute("aria-hidden", "true");
-      pop.style.display = "none";
-      document.removeEventListener("click", close);
-    };
-    setTimeout(function () {
-      document.addEventListener("click", close);
-    }, 0);
-  }
-}
 
-function findWorkoutFromGenerateTab() {
-  findWorkout();
-}
 
-function clearAiWarehouseResults() {
-  var el = document.getElementById("aiGenResults");
-  if (el) el.innerHTML = "";
-}
 
-function adjustAiFindTime(delta) {
-  var unlimited = document.getElementById("aiUnlimitedTime");
-  if (unlimited && unlimited.checked) return;
-  var el = document.getElementById("aiFindTime");
-  if (!el) return;
-  var cur = parseInt(el.value, 10) || 20;
-  var next = cur + delta;
-  if (next < 1) next = 1;
-  if (next > 180) next = 180;
-  el.value = next;
-}
 
-function syncAiUnlimitedTimeUi() {
-  var cb = document.getElementById("aiUnlimitedTime");
-  var wrap = document.querySelector(".ai-time-row-wrap");
-  if (!cb || !wrap) return;
-  var on = cb.checked;
-  wrap.classList.toggle("unlimited-on", on);
-  var ti = document.getElementById("aiFindTime");
-  var row = wrap.querySelector(".ai-time-row-compact");
-  var btns = row ? row.querySelectorAll(".time-btn") : [];
-  if (ti) ti.disabled = on;
-  for (var i = 0; i < btns.length; i++) btns[i].disabled = on;
-}
 
 /**
  * איתור אימון (Find Workout). נקודות שרגילות לרדת במיזוגים – לא למחוק:
  * - time = unlimited ? 999 (מסמנים UNLIMITED TIME)
  * - תצוגה: תמיד מעבירים r.sc ל-buildCard – UNLIMITED TIME לא מבטל את האחוז; 0% מוצג כ-"—".
  */
-function findWorkout() {
-  var uEl = document.getElementById("aiUnlimitedTime");
-  var unlimited = uEl && uEl.checked;
-  var time = unlimited ? 999 : (parseInt(document.getElementById("aiFindTime").value, 10) || 20);
-  var eq = [];
-  var cbs = document.querySelectorAll("#eqGridAi .eq-item input:checked");
-  for (var i = 0; i < cbs.length; i++) eq.push(cbs[i].value);
-  if (!eq.length) {
-    alert("Select at least one equipment type");
-    return;
-  }
 
-  var results = [];
-  var days = allData.workouts || {};
-  var outEl = document.getElementById("aiGenResults");
-  if (!outEl) return;
-  if (Object.keys(days).length === 0) {
-    outEl.innerHTML =
-      "<div class=\"empty\"><div class=\"empty-icon\">📂</div>No workout data yet. Open the Browse tab and wait for workouts to load, then try again.</div>";
-    return;
-  }
-  for (var ds in days) {
-    var wods = days[ds];
-    if (!Array.isArray(wods)) continue;
-    for (var i = 0; i < wods.length; i++) {
-      var w = wods[i];
-      if (!w || !SOURCES[w.source] || !SOURCES[w.source].en) continue;
-      try {
-        var res = scoreWod(w, time, eq);
-        if (res && typeof res.sc === "number" && res.sc > 0) results.push({ w: w, sc: res.sc, extra: res.extra, label: res.label });
-      } catch (err) { /* skip bad workout */ }
-    }
-  }
-  var regular = results.filter(function(r) {
-    return r.w.source !== "hero" && r.w.source !== "benchmark" && r.w.source !== "open";
-  });
-  function bestFromWarehouse(key, sourceId, sourceName) {
-    var arr = (specialData && specialData[key]) ? specialData[key] : [];
-    var best = null;
-    for (var i = 0; i < arr.length; i++) {
-      var it = arr[i];
-      if (!it || !it.lines || !it.lines.length) continue;
-      var lines = it.lines || [];
-      var subTitle = (sourceId === "hero" && lines.length > 0) ? lines[0] : "";
-      var sectionLines = (sourceId === "hero" && lines.length > 1) ? lines.slice(1) : lines;
-      var ww = {
-        source: sourceId,
-        source_name: sourceName,
-        date: "",
-        sections: [{ title: it.name || "WORKOUT", sub_title: subTitle, lines: sectionLines }]
-      };
-      if (sourceId === "hero") ww.hero_story = it.hero_story || "";
-      var res = scoreWod(ww, time, eq);
-      if (res.sc <= 0) continue;
-      var r = { w: ww, sc: res.sc, extra: res.extra, label: res.label };
-      if (!best || r.sc > best.sc) best = r;
-    }
-    return best;
-  }
-  regular.sort(function(a, b) { return b.sc - a.sc; });
-  var topRegular = regular.slice(0, 3).map(function(r) {
-    if (r.extra > 1) return { w: r.w, sc: Math.max(0, r.sc - 15 * r.extra), extra: r.extra, label: r.label };
-    return r;
-  });
 
-  var warehouseResults = [];
-  var includeHero = document.getElementById("aiIncludeHero");
-  if (includeHero && includeHero.checked) {
-    var heroBest = bestFromWarehouse("heroes", "hero", "Hero workouts");
-    if (heroBest) warehouseResults.push(heroBest);
-  }
-  var includeBenchmark = document.getElementById("aiIncludeBenchmark");
-  if (includeBenchmark && includeBenchmark.checked) {
-    var benchBest = bestFromWarehouse("benchmarks", "benchmark", "Benchmark workouts");
-    if (benchBest) warehouseResults.push(benchBest);
-  }
-  var includeOpen = document.getElementById("aiIncludeOpen");
-  if (includeOpen && includeOpen.checked) {
-    var openBest = bestFromWarehouse("open", "open", "Open workouts");
-    if (openBest) warehouseResults.push(openBest);
-  }
-  var whPhase1 = warehouseResults.filter(function(r) { return r.extra <= 1; });
-  var whPhase2 = warehouseResults.filter(function(r) { return r.extra > 1; });
-  var topWarehouse = whPhase1.slice();
-  var whNeed = 3 - topWarehouse.length;
-  if (whNeed > 0 && whPhase2.length) {
-    for (var k = 0; k < whPhase2.length && whNeed > 0; k++) {
-      var rw = whPhase2[k];
-      topWarehouse.push({ w: rw.w, sc: Math.max(0, rw.sc - 15 * rw.extra), extra: rw.extra, label: rw.label });
-      whNeed--;
-    }
-  }
-  var display = topRegular.concat(topWarehouse);
-  sendAnalytics("find_workout");
-  var el = outEl;
-  if (!display.length) {
-    el.innerHTML = "<div class=\"empty\"><div class=\"empty-icon\">🔍</div>No matches found</div>";
-    return;
-  }
-  cardStore = [];
-  /* KEEP איתור אימון: always pass r.sc so percentage is shown; buildCard shows "—" when score is 0 */
-  el.innerHTML = display.map(function (r) {
-    return buildCard(r.w, r.sc, r.label);
-  }).join("");
-}
 
-function toggleFullGymAi() {
-  var cbs = document.querySelectorAll("#eqGridAi .eq-item input[type='checkbox']");
-  if (!cbs.length) return;
-  var allChecked = true;
-  for (var i = 0; i < cbs.length; i++) { if (!cbs[i].checked) { allChecked = false; break; } }
-  for (var j = 0; j < cbs.length; j++) cbs[j].checked = !allChecked;
-  var btn = document.getElementById("eqFullGymBtnAi");
-  if (btn) btn.classList.toggle("active", !allChecked);
-  syncAiEquipmentDependencies();
-  updateAiDballWeightVisibility();
-  updateFullGymButtonStateAi();
-}
-
-function updateFullGymButtonStateAi() {
-  var cbs = document.querySelectorAll("#eqGridAi .eq-item input[type='checkbox']");
-  var btn = document.getElementById("eqFullGymBtnAi");
-  if (!btn || !cbs.length) return;
-  var allChecked = true;
-  for (var i = 0; i < cbs.length; i++) { if (!cbs[i].checked) { allChecked = false; break; } }
-  btn.classList.toggle("active", allChecked);
-}
-
-function toggleEqInfoAi(e) {
-  if (e) e.stopPropagation();
-  var pop = document.getElementById("eqInfoPopoverAi");
-  var btn = document.getElementById("eqInfoBtnAi");
-  if (!pop) return;
-  var isOpen = pop.getAttribute("aria-hidden") !== "true";
-  pop.setAttribute("aria-hidden", isOpen ? "true" : "false");
-  pop.style.display = isOpen ? "none" : "block";
-  if (!isOpen) {
-    var close = function(ev) {
-      if (ev && (pop.contains(ev.target) || (btn && btn.contains(ev.target)))) return;
-      pop.setAttribute("aria-hidden", "true"); pop.style.display = "none"; document.removeEventListener("click", close);
-    };
-    setTimeout(function() { document.addEventListener("click", close); }, 0);
-  }
-}
 
 function toggleConvDisclaimer(e) {
   if (e) e.stopPropagation();
@@ -13628,49 +11794,7 @@ function toggleConvDisclaimer(e) {
   }
 }
 
-function toggleAiInfo(e) {
-  if (e) e.stopPropagation();
-  var pop = document.getElementById("aiInfoPopover");
-  var btn = document.getElementById("aiInfoBtn");
-  if (!pop) return;
-  var isOpen = pop.getAttribute("aria-hidden") !== "true";
-  pop.setAttribute("aria-hidden", isOpen ? "true" : "false");
-  pop.style.display = isOpen ? "none" : "block";
-  if (!isOpen) {
-    var close = function(ev) {
-      if (ev && (pop.contains(ev.target) || (btn && btn.contains(ev.target)))) return;
-      pop.setAttribute("aria-hidden", "true");
-      pop.style.display = "none";
-      document.removeEventListener("click", close);
-    };
-    setTimeout(function() { document.addEventListener("click", close); }, 0);
-  }
-}
 
-function toggleAiPresetBankPromptInfo(e) {
-  if (e) e.stopPropagation();
-  var btn = e && e.target && e.target.closest ? e.target.closest(".ai-preset-bank-chip-info-btn") : null;
-  if (!btn) return;
-  var pop = btn.nextElementSibling;
-  if (!pop || !pop.classList.contains("ai-preset-bank-prompt-popover")) return;
-  var isOpen = pop.getAttribute("aria-hidden") !== "true";
-  document.querySelectorAll(".ai-preset-bank-prompt-popover").forEach(function (p) {
-    p.setAttribute("aria-hidden", "true");
-    p.style.display = "none";
-  });
-  if (isOpen) return;
-  pop.setAttribute("aria-hidden", "false");
-  pop.style.display = "block";
-  var close = function (ev) {
-    if (ev && (pop.contains(ev.target) || btn.contains(ev.target))) return;
-    pop.setAttribute("aria-hidden", "true");
-    pop.style.display = "none";
-    document.removeEventListener("click", close);
-  };
-  setTimeout(function () {
-    document.addEventListener("click", close);
-  }, 0);
-}
 
 function toggleHeroInfo(e) {
   if (e) e.stopPropagation();
@@ -13693,71 +11817,6 @@ function toggleHeroInfo(e) {
   setTimeout(function() { document.addEventListener("click", close); }, 0);
 }
 
-function resetAiBetaForm() {
-  var whT = document.getElementById("aiWarehouseToggle");
-  if (whT) {
-    whT.classList.remove("on");
-    whT.setAttribute("aria-checked", "false");
-  }
-  syncAiWarehouseOnlyUi();
-  var ih = document.getElementById("aiIncludeHero");
-  var ib = document.getElementById("aiIncludeBenchmark");
-  var io = document.getElementById("aiIncludeOpen");
-  if (ih) ih.checked = false;
-  if (ib) ib.checked = false;
-  if (io) io.checked = false;
-  var t = document.getElementById("aiFindTime");
-  if (t) t.value = 20;
-  var u = document.getElementById("aiUnlimitedTime");
-  if (u) u.checked = false;
-  syncAiUnlimitedTimeUi();
-  var cbs = document.querySelectorAll("#eqGridAi .eq-item input[type='checkbox']");
-  for (var i = 0; i < cbs.length; i++) cbs[i].checked = false;
-  var dballInp = document.getElementById("aiDballWeight");
-  if (dballInp) dballInp.value = "";
-  updateAiDballWeightVisibility();
-  var ath = document.getElementById("aiAthletes");
-  if (ath) ath.value = 1;
-  var notes = document.getElementById("aiUserNotes");
-  if (notes) notes.value = "";
-  var lv = document.getElementById("aiLevel");
-  if (lv) lv.value = "";
-  var f = ["aiYearsTraining", "aiBodyweight", "aiSex", "aiAge", "aiHealthLimits"];
-  for (var j = 0; j < f.length; j++) {
-    var node = document.getElementById(f[j]);
-    if (node) node.value = "";
-  }
-  lastAiWorkoutText = "";
-  aiTagLocation = {
-    demos: "bank",
-    extended: "bank",
-    warmup: "bank",
-    strengthBlock: "bank",
-    weightliftingBlock: "bank"
-  };
-  renderAiTags();
-  document.getElementById("aiGenResults").innerHTML = "";
-  updateFullGymButtonStateAi();
-  aiPresetActiveId = null;
-  aiPresetEditingId = null;
-  aiPresetDockedId = null;
-  var linkedR = document.getElementById("aiPresetLinkedPrompt");
-  if (linkedR) linkedR.value = "";
-  var pbar = document.getElementById("aiPresetEditBar");
-  if (pbar) {
-    pbar.style.display = "none";
-    pbar.setAttribute("aria-hidden", "true");
-  }
-  var ppR = document.getElementById("aiPresetPromptPanel");
-  if (ppR) {
-    ppR.style.display = "none";
-    ppR.setAttribute("aria-hidden", "true");
-    ppR.classList.remove("ai-preset-edit-scope-active");
-  }
-  var gearR = document.getElementById("aiPresetGearTimeBlock");
-  if (gearR) gearR.classList.remove("ai-preset-edit-scope-active");
-  renderAiPresets();
-}
 
 function scoreWod(w, t, eq) {
   if (!w || !eq || !eq.length) return { sc: 0, extra: 0, matched: 0, label: "" };
@@ -14627,7 +12686,7 @@ function buildCardHtmlOnly(w) {
   if (w.source === "benchmark") cardClass += " benchmark";
   if (w.source === "open") cardClass += " open";
   if (w.source === "ai_generated") cardClass += " ai-generated";
-  return "<div class=\"" + cardClass + "\"><div class=\"card-header\"><div class=\"source-name\">" + esc(getWorkoutSourceDisplayName(w)) + "</div>" +
+  return "<div class=\"" + cardClass + "\"><div class=\"card-header\"><div class=\"source-name\">" + sourceNameHtml(w) + "</div>" +
     (w.date ? "<div class=\"wod-date\">" + w.date + "</div>" : "") +
     (w.note ? "<div class=\"source-note\">" + esc(w.note) + "</div>" : "") +
     "</div>" + body + "<div class=\"card-footer\" style=\"border-top:1px solid #2a2a2a;padding-top:10px;margin-top:12px\"><small style=\"color:#888\">Your chosen workout — configure timer below</small></div></div>";
