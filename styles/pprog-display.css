@@ -12,6 +12,13 @@
    they exist to make the athlete intake fit inside the admin overlay and mean nothing
    on a page that has no such overlay. */
 
+.brain-hourglass,.pprog-pending-glass{display:inline-block;animation:brainGlassTurn 2.4s ease-in-out infinite;
+  transform-origin:50% 55%;flex:0 0 auto}
+.pprog-pending-glass{position:absolute;top:-6px;inset-inline-end:-6px;font-size:11px;line-height:1;pointer-events:none}
+.pprog-cal-cell.is-pending{position:relative;opacity:.75}
+@media (prefers-reduced-motion: reduce){
+.brain-hourglass,.pprog-pending-glass{animation:none}
+}
 /* Personal coach workout format — match index.html day cards */
 .pprog-summary{color:var(--text);font-size:.95em;line-height:1.5;margin:0 0 12px;padding:12px;background:var(--bg-elev);border-radius:8px;border:1px solid var(--line)}
 .pprog-logged-extra-flag{

@@ -124,11 +124,13 @@ ok("a questionnaire starts it", /function brainAutoStart\(why\)/.test(screen) &&
 ok("and so does צור לבנה חדשה", /brainAutoStart\("next-block"\)/.test(screen));
 ok("both go through the one place that builds", screen.indexOf("function brainStep()") >= 0);
 ok("never on a timer", /setInterval\([^)]{0,80}brainStep/.test(screen) === false);
-ok("and never over a month that is already written", /if \(plan\.done\) return false;/.test(screen));
+ok("and never over a month that is already written", /if \(L\.plan\.planFor\(\{ weeks: win\.weeks \}\)\.done\) return false;/.test(screen));
 ok("a blank client is still refused", /if \(!L\.brief\.canBrainWrite\(S\.program\)\.ok\) return false;/.test(screen));
 /* His own answers are still readable while it builds — that was the panel's worth. */
 ok("what was sent stays readable", screen.indexOf("מה נשלח למאמן") >= 0 && /function brainBriefDetailsHtml\(\)/.test(screen));
-ok("with the price and the fact that it lands unapproved", screen.indexOf("לא מאושר") >= 0 && screen.indexOf("₪0.35") >= 0);
+/* 24.2: no price until it is measured — the ₪0.35 came from an estimator Google's bill showed
+   to be about eight times low. The time is said instead. */
+ok("with the time and the fact that it lands unapproved", screen.indexOf("לא מאושר") >= 0 && /BRAIN_TIME_NOTE/.test(screen));
 
 const clientPage = fs.readFileSync(path.join(root, "client.html"), "utf8");
 const appPage = fs.readFileSync(path.join(root, "index.html"), "utf8");
@@ -1415,8 +1417,9 @@ ok("THE BRAIN PANEL SHOWS WHAT THE CHECK FOUND", /function brainCheckHtml/.test(
 ok("gathered across every week of the block", /function brainNoteCheck/.test(page) &&
   /c\.brickBlocking\.indexOf\(found\[i\]\) < 0/.test(page));
 ok("shown when the build stops", /brainCheckHtml\(\) \+\s*'<div class="brain-panel is-bad"/.test(page));
-ok("and when it finishes", /host\.innerHTML = brainCheckHtml\(\);/.test(page));
-ok("a new build answers for itself", /cvBrain\.checks = null;[\s\S]{0,40}brainStep\(\);/.test(page));
+/* 24.2: the findings belong to the client they are about — shown when that client is on screen. */
+ok("and when it finishes", /host\.innerHTML = cvBrain\.checksPid === pid \? brainCheckHtml\(\) : "";/.test(page));
+ok("a new build answers for itself", /if \(why !== "resume"\) \{ cvBrain\.checks = null; cvBrain\.checksPid = ""; \}\s*brainStep\(\);/.test(page));
 ok("but resuming a stopped one does not clear it",
   !/data-brainresume[\s\S]{0,200}cvBrain\.checks = null/.test(page));
 ok("the intake modal shows it too, above the notes",

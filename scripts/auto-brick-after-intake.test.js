@@ -50,28 +50,44 @@ ok("the confirmation screen is gone", admin.indexOf("זה מה שנשלח למא
 ok("a build that stopped can be carried on", admin.indexOf('data-brainresume="1"') >= 0);
 ok("and its message can be put away", admin.indexOf('data-brainclose="1"') >= 0);
 ok("what was sent is still readable while it builds", admin.indexOf("מה נשלח למאמן") >= 0);
-ok("the price and the unapproved landing are said in the progress line", /₪0\.35/.test(admin) && /לא מאושר/.test(admin));
+/* 24.2: the "₪0.35" the line promised came from the estimator, which Google's own bill showed
+   to be about eight times low (2026-11-30). No price is promised until it is measured; the
+   honest time is said instead. */
+ok("the unapproved landing and the honest time are said in the progress line",
+  /לא מאושר/.test(admin) && /var BRAIN_TIME_NOTE = "/.test(admin) && /BRAIN_TIME_NOTE \+/.test(admin));
+ok("and no unmeasured price is promised", !/₪0\.35/.test(admin));
 
 /* ── the decision to build, run for real ────────────────────────────────── */
 
-const autoSrc = lift("function brainAutoStart(why)", "return true;\n  }");
-function makeAuto(program, running) {
+const autoSrc =
+  lift("function brainQueuedThis()", "return false;\n  }") + "\n" +
+  lift("function brainAutoStart(why)", "return brainBegin(S.program, blockIndex, why);\n  }") + "\n" +
+  lift("function brainBegin(program, blockIndex, why)", "brainStep();\n    return true;\n  }");
+/* runningPid: another client's build is under way (24.2: one at a time, the rest queue). */
+function makeAuto(program, runningPid) {
   let started = 0;
   const S = { program: program };
-  const cvBrain = { running: !!running, error: "x", why: "" };
+  const cvBrain = {
+    running: !!runningPid, pid: runningPid || "", name: "אחר", why: "", checks: null,
+    queue: [], errors: program ? { [program.programId]: "x" } : {},
+  };
   const fn = new Function(
     "S",
     "cvBrain",
     "brainLibs",
     "currentBlockIndex",
     "brainStep",
+    "banner",
+    "renderBrainPanel",
     autoSrc + "\nreturn brainAutoStart;"
   )(
     S,
     cvBrain,
     function () { return { brief: Brief, plan: Plan }; },
     function () { return 1; },
-    function () { started += 1; }
+    function () { started += 1; },
+    function () {},
+    function () {}
   );
   return { run: fn, started: () => started, cvBrain: cvBrain };
 }
@@ -109,7 +125,8 @@ function writtenWeek(i) {
 
 const fresh = makeAuto(emptyStudio());
 ok("an empty month is built", fresh.run("intake") === true && fresh.started() === 1);
-ok("and the last error is cleared first", fresh.cvBrain.error === "");
+ok("and the last error is cleared first", !fresh.cvBrain.errors.p1);
+ok("the build belongs to that client, not to the screen", fresh.cvBrain.pid === "p1" && !!fresh.cvBrain.prog);
 ok("the reason is kept, for the record", fresh.cvBrain.why === "intake");
 
 const blank = makeAuto(Object.assign(emptyStudio(), { clientKind: "blank", intake: undefined }));
@@ -126,15 +143,21 @@ ok("a month already written is left alone", done.run("intake") === false && done
 const half = makeAuto(Object.assign(emptyStudio(), { weeks: [writtenWeek(1), { weekIndex: 2, days: {} }, { weekIndex: 3, days: {} }, { weekIndex: 4, days: {} }] }));
 ok("a half-written month is finished", half.run("next-block") === true && half.started() === 1);
 
-const busy = makeAuto(emptyStudio(), true);
-ok("and it never runs twice at once", busy.run("intake") === false && busy.started() === 0);
+/* 24.2 (owner, 2026-11-30: "לעבוד בצורה טורית"): a second client never starts alongside —
+   it waits in the queue, once. */
+const busy = makeAuto(emptyStudio(), "p-other");
+ok("it never runs twice at once: the second client waits in the queue",
+  busy.run("intake") === true && busy.started() === 0 && busy.cvBrain.queue.length === 1 && busy.cvBrain.queue[0].pid === "p1");
+ok("and is queued only once", busy.run("intake") === false && busy.cvBrain.queue.length === 1);
+const same = makeAuto(emptyStudio(), "p1");
+ok("the client already being built is not queued behind itself", same.run("intake") === false && same.cvBrain.queue.length === 0);
 
 const nothing = makeAuto(null);
 ok("with no client open it does nothing", nothing.run("intake") === false && nothing.started() === 0);
 
 /* ── what the next block is told about the last one, run for real ───────── */
 
-const handoffSrc = lift("function clientBlockHandoff(blockIndex)", 'return "";\n    }\n  }');
+const handoffSrc = lift("function clientBlockHandoff(blockIndex, program)", 'return "";\n    }\n  }');
 function makeHandoff(program) {
   return new Function(
     "S",
@@ -180,7 +203,8 @@ ok("with the library missing it is simply empty", noLib(2) === "");
 
 /* And it builds the block it just made, not whichever the calendar happened to show. */
 ok("the new block is stood on before it is built", /if \(madeBlock\) S\.wi = Math\.max\(0, \(parseInt\(madeBlock\.startWeek, 10\) \|\| 1\) - 1\);/.test(admin));
-ok("the block request carries it", /handoff: clientBlockHandoff\(blockIndex\)/.test(admin));
+ok("the block request carries it", /handoff: clientBlockHandoff\(blockIndex, P\)/.test(admin));
+ok("from the build's own programme", handoffFor.length === 2);
 ok("the brain reads it as blockHandoff", /body\.blockHandoff = String\(src\.handoff\)/.test(fs.readFileSync(path.join(root, "lib", "coach-client-brief.js"), "utf8")));
 
 console.log("\nAll auto-brick checks passed (" + passed + " assertions).");
