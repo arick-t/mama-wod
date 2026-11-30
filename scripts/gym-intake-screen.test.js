@@ -80,7 +80,7 @@ const pane = fs.readFileSync(path.join(root, "admin-schedule-pane.js"), "utf8");
 ok("the schedule is drawn by the shared tab", /window\.SchedulePane\.html\(state, \{\s*kind: "gym"/.test(js));
 ok("closing the deload branch erases the cadence", /st\.deloadEveryWeeks = st\.deloadWeek && g\("DeloadEvery"\) \? g\("DeloadEvery"\)\.value : "";/.test(pane));
 ok("closing fixed days erases the days and recovery", /if \(id === "Fixed" && !st\.fixedDays\) \{[\s\S]{0,200}st\.trainingDays = \[\];[\s\S]{0,200}st\.activeRecoveryDays = \[\];/.test(pane));
-ok("a gym client is never offered rest days or a date", /\(gym \? "" : chk\(p \+ "Rest"/.test(pane) && /\(gym\s*\? ""\s*: chk\(p \+ "Pin"/.test(pane));
+ok("a gym client is never offered rest days or a date", /\(gym\s*\?\s*""\s*:\s*chk\(p \+ "Rest"/.test(pane) && /\(gym\s*\? ""\s*: chk\(p \+ "Pin"/.test(pane));
 ok("and changing the sessions erases a split that no longer exists", /still\.indexOf\(state\.split\) < 0\) state\.split = ""/.test(js));
 
 /* ── the wall, at the screen layer too ─────────────────────────────────────── */

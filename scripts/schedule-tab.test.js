@@ -58,6 +58,10 @@ const lockedDays = ["sun", "tue", "wed", "fri"].every((d) => new RegExp('id="aDa
 ok("THREE SESSIONS, THREE TICKS: the other days lock once three are ticked", lockedDays);
 ok("the ticked ones stay free to untick", /id="aDay-mon" type="checkbox" checked>/.test(three));
 ok("a date needs fixed days first", /id="aPin" type="checkbox" disabled/.test(athleteHtml));
+/* Its own row, outside the fixed-days box (owner, 2026-11-30), and waiting for fixed days. */
+ok("VIEW REST DAYS STANDS OUTSIDE THE FIXED-DAYS BOX",
+  three.indexOf('id="aRest"') > three.indexOf("</div>", three.indexOf('id="aFixedWrap"')));
+ok("and waits for fixed days, like the date", /id="aRest" type="checkbox" disabled/.test(athleteHtml));
 
 /* What a change erases — one copy of the rules, for both cards. */
 function fakeDoc(values) {
@@ -80,6 +84,10 @@ ok("in the popup, recovery can only go on a day that is not a training day",
   ["mon", "thu", "sat"].every((d) => new RegExp('id="aPopAr-' + d + '" type="checkbox" disabled').test(pop)) &&
   /id="aPopAr-wed" type="checkbox">/.test(pop));
 ok("and it says recovery is on top of the sessions", /on top of the training days/.test(pop));
+ok("TWO BOXES, NOT ONE LIST: training days and recovery days apart",
+  (pop.match(/class="sched-box(?: is-recovery)?"/g) || []).length === 2 &&
+    pop.indexOf("aPopDay-") < pop.indexOf("sched-box is-recovery") &&
+    pop.indexOf("sched-box is-recovery") < pop.indexOf("aPopAr-"));
 const norm = Pane.normalize({ sessionsPerWeek: 3, fixedDays: true, trainingDays: ["mon", "thu", "sat"], activeRecovery: "yes", activeRecoveryDays: ["thu", "wed"] }, "athlete");
 ok("A RECOVERY DAY NEVER SITS ON A TRAINING DAY", norm.activeRecoveryDays.join(",") === "wed");
 ok("and never takes a session's place: three sessions stay three", norm.sessionsPerWeek === 3 && norm.trainingDays.length === 3);

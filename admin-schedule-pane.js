@@ -166,8 +166,17 @@
       dayRow("Day-", v.trainingDays, function (d, on) {
         return !on && (!v.sessionsPerWeek || full);
       }) +
-      (gym ? "" : chk(p + "Rest", "View rest days", v.showRestDays)) +
       "</div>" +
+      /* ITS OWN ROW, outside the fixed-days box (owner, 2026-11-30) — still meaningless without
+         fixed days, so it waits for them the way the date does. */
+      (gym
+        ? ""
+        : chk(p + "Rest", "View rest days", v.showRestDays, v.fixedDays ? "" : " disabled") +
+          '<p class="meta" style="margin:-4px 0 12px 30px">' +
+          (v.fixedDays
+            ? "Every day that is not a training day shows as a rest day."
+            : "Needs fixed training days.") +
+          "</p>") +
       '<label class="fld"><span>Session length (minutes)</span>' +
       '<input id="' + p + 'Minutes" type="number" min="20" max="180" value="' + esc(v.sessionMinutes) + '"></label>' +
       chk(p + "Deload", "Include a deload week", v.deloadWeek) +
@@ -227,14 +236,20 @@
       '<div class="sched-popup-card">' +
       '<p class="pprog-fixed-title">Active recovery — set the week</p>' +
       '<p class="meta">Recovery days come on top of the training days, on days that are not training days.</p>' +
-      '<p class="pprog-fixed-note">Training days — tick ' + (v.sessionsPerWeek || "the number of sessions") + "</p>" +
+      /* TWO BOXES, not one list (owner, 2026-11-30): the training days and the recovery days
+         are two different answers and must not read as one row of ticks. */
+      '<div class="sched-box">' +
+      '<p class="sched-box-title">Training days <span>— tick ' + (v.sessionsPerWeek || "the number of sessions") + "</span></p>" +
       row("PopDay-", v.trainingDays, function (d, on) {
         return !on && (!v.sessionsPerWeek || full);
       }) +
-      '<p class="pprog-fixed-note">Active recovery days</p>' +
+      "</div>" +
+      '<div class="sched-box is-recovery">' +
+      '<p class="sched-box-title">Active recovery days <span>— on days that are not training days</span></p>' +
       row("PopAr-", v.activeRecoveryDays, function (d) {
         return v.trainingDays.indexOf(d) >= 0;
       }) +
+      "</div>" +
       '<div class="row" style="justify-content:flex-end;gap:8px">' +
       '<button type="button" class="ghost" id="' + p + 'PopCancel">Cancel</button>' +
       '<button type="button" id="' + p + 'PopDone">Done</button>' +

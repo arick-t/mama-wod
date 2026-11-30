@@ -1904,6 +1904,12 @@ body:has(#intake-modal.open) #adminChatFloat{
 .sched-popup .row button{min-height:38px;padding:0 16px;border-radius:9px;border:none;background:var(--brand);
   color:#fff;font:inherit;font-weight:800;cursor:pointer}
 .sched-popup .row button.ghost{background:transparent;border:1px solid var(--line);color:var(--text-muted)}
+/* The popup's two answers in two boxes — training days, then recovery days. */
+.sched-box{border:1px solid #444;border-radius:10px;padding:12px 12px 2px;margin:0 0 12px;background:rgba(255,255,255,.02)}
+.sched-box.is-recovery{border-color:var(--part,#1fb6a6)}
+.sched-box-title{font-weight:700;font-size:.9rem;margin:0 0 10px;color:var(--text)}
+.sched-box-title span{font-weight:400;color:var(--text-meta);font-size:.8rem}
+.sched-box.is-recovery .sched-box-title{color:var(--part,#1fb6a6)}
 .gaps-list{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
 .gap-row{display:flex;gap:12px;align-items:baseline;text-align:left;padding:10px 12px;background:#222;
   border:1px solid #444;border-radius:8px;color:var(--text);font:inherit;cursor:pointer}
