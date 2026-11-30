@@ -52,6 +52,7 @@
 
   function reset() {
     reached = 0;
+    schedPopup = false;
     continuing = null;
     state = {
       clientName: "",
@@ -70,7 +71,10 @@
       extras: {},
       sessionsPerWeek: 0,
       split: "",
+      fixedDays: false,
       trainingDays: [],
+      activeRecovery: "no",
+      activeRecoveryDays: [],
       /* Sixty unless he changes it — the length an ordinary gym session actually runs. */
       sessionMinutes: 60,
       deloadWeek: false,
@@ -164,20 +168,13 @@
     );
   }
 
-  function paneSchedule() {
+  /* THE SCHEDULE TAB IS SHARED with the individual's questionnaire (admin-schedule-pane.js,
+     owner 2026-11-30). This card adds only what is its own: the split for that number. */
+  var schedPopup = false;
+  function splitHtml() {
     var lib = L();
     var splits = state.sessionsPerWeek ? lib.splitsFor(state.sessionsPerWeek) : [];
     return (
-      '<p class="pprog-fixed-title">How often, and in what shape?</p>' +
-      '<label class="chk-row" style="cursor:default"><span>Sessions a week</span>' +
-      '<select id="gxSessions" class="inline-num">' +
-      opt("", "—", String(state.sessionsPerWeek || "")) +
-      [2, 3, 4, 5, 6]
-        .map(function (n) {
-          return opt(String(n), String(n), String(state.sessionsPerWeek || ""));
-        })
-        .join("") +
-      "</select></label>" +
       '<div id="gxSplitWrap" class="sub-branch"' +
       (splits.length ? "" : " hidden") +
       ">" +
@@ -192,36 +189,21 @@
           );
         })
         .join("") +
-      "</div>" +
-      '<p class="pprog-fixed-note">Which days they train</p>' +
-      '<div class="pick-row">' +
-      (lib ? lib.DAY_KEYS : [])
-        .map(function (d) {
-          return chk("gxDay-" + d, lib.DAY_LABELS[d], state.trainingDays.indexOf(d) >= 0);
-        })
-        .join("") +
-      "</div>" +
-      fld("Session length (minutes)", '<input id="gxMinutes" type="number" min="20" max="120" value="' + esc(state.sessionMinutes || 60) + '">') +
-      '<p class="meta">This decides how many exercises fit. It is not what makes a session good.</p>' +
-      '<label class="chk-row"><input id="gxDeload" type="checkbox"' +
-      (state.deloadWeek ? " checked" : "") +
-      "><span>Include a deload week</span></label>" +
-      '<div id="gxDeloadWrap" class="sub-branch"' +
-      (state.deloadWeek ? "" : " hidden") +
-      ">" +
-      '<label class="chk-row" style="cursor:default"><span>One deload week every</span>' +
-      '<input id="gxDeloadEvery" type="number" class="inline-num" min="' +
-      (lib ? lib.MIN_DELOAD_EVERY : 6) +
-      '" max="' +
-      (lib ? lib.MAX_DELOAD_EVERY : 12) +
-      '" value="' +
-      esc(state.deloadEveryWeeks) +
-      '"><span>weeks</span></label>' +
-      '<p class="meta">Counted continuously across blocks. A gym block is ' +
-      (lib ? lib.BLOCK_WEEKS : 6) +
-      " weeks.</p>" +
       "</div>"
     );
+  }
+  function paneSchedule() {
+    var lib = L();
+    return window.SchedulePane.html(state, {
+      kind: "gym",
+      prefix: "gxs",
+      sessionsOptions: [2, 3, 4, 5, 6],
+      splitHtml: splitHtml(),
+      deloadMin: lib ? lib.MIN_DELOAD_EVERY : 6,
+      deloadMax: lib ? lib.MAX_DELOAD_EVERY : 12,
+      blockWeeks: lib ? lib.BLOCK_WEEKS : 6,
+      popupOpen: schedPopup,
+    });
   }
 
   function paneInjuries() {
@@ -321,10 +303,9 @@
     if (step < 0) step = 0;
     if (step > steps.length - 1) step = steps.length - 1;
 
-    /* A STEP YOU HAVE REACHED IS CLICKABLE; ONE YOU HAVE NOT IS DRAWN AND DEAD — the rule
-       23.1 set for all three questionnaires. The strip is a map of where you are, not a way
-       to skip to the end: jumping to a step whose earlier answers are still empty would have
-       the coach filling the last tab of a questionnaire that cannot be sent. */
+    /* EVERY TAB IS OPEN, ALWAYS (owner, 2026-11-30: "אני יכול לעבור חופשי בין הלשוניות
+       השונות גם אם לא סיימתי למלא"). What is unfinished is caught once, at the end, by the
+       popup that says what is missing and where — see gapsPopup(). */
     if (step > reached) reached = step;
     el("gymIntakeTabs").innerHTML = steps
       .map(function (s, i) {
@@ -332,7 +313,6 @@
         return (
           '<button type="button" data-gxstep="' + i + '"' +
           (cls ? ' class="' + cls + '"' : "") +
-          (i > reached ? " disabled" : "") +
           ">" + esc(s.label) + "</button>"
         );
       })
@@ -348,6 +328,39 @@
     el("gxNext").hidden = last;
     el("gxCreate").hidden = !last;
     setErr("");
+  }
+
+  /**
+   * What is missing, tab by tab — the whole list at once, never the first line alone.
+   * The library's own check stays the final word (lib/gym-intake.js missing()); this only
+   * says WHERE each answer is asked, so a click takes him there.
+   */
+  function gapRows() {
+    var lib = L();
+    var tabOf = {};
+    lib.STEPS.forEach(function (s, i) { tabOf[s.id] = i; });
+    var where = function (msg) {
+      if (/name/i.test(msg)) return "gym_profile";
+      if (/equipment|equipped/i.test(msg)) return "gym_equipment";
+      if (/goal/i.test(msg)) return "gym_goals";
+      if (/program around|nothing to report/i.test(msg)) return "gym_injuries";
+      return "gym_schedule";
+    };
+    return lib.missing(state).map(function (msg) {
+      var id = where(msg);
+      var i = tabOf[id] || 0;
+      return { step: i, tab: lib.STEPS[i].label, msg: msg };
+    });
+  }
+
+  /** The popup over the card. null closes it. */
+  function gapsPopup(rows) {
+    var host = el("gymIntakeBody");
+    if (!host) return;
+    var old = host.querySelector(".sched-popup.gaps");
+    if (old) old.parentNode.removeChild(old);
+    if (!rows) return;
+    host.insertAdjacentHTML("beforeend", window.SchedulePane.gapsHtml(rows, "gxGapsClose"));
   }
 
   /** One row, always in the DOM so the card cannot jump when it fills. */
@@ -387,19 +400,14 @@
         if (el("gxEx-" + r.id)) state.extras[r.id] = c("gxEx-" + r.id);
       });
     }
-    if (el("gxSessions")) {
-      state.sessionsPerWeek = parseInt(v("gxSessions"), 10) || 0;
+    if (el("gxsSessions")) {
+      var sched = window.SchedulePane.read(document, "gxs", state, "gym");
+      Object.assign(state, sched);
       var picked = "";
       lib.splitsFor(state.sessionsPerWeek).forEach(function (s) {
         if (c("gxSplit-" + s)) picked = s;
       });
       state.split = picked;
-      state.trainingDays = lib.DAY_KEYS.filter(function (d) {
-        return c("gxDay-" + d);
-      });
-      state.sessionMinutes = v("gxMinutes");
-      state.deloadWeek = c("gxDeload");
-      state.deloadEveryWeeks = state.deloadWeek ? v("gxDeloadEvery") : "";
     }
     if (el("gxNoLimits")) {
       state.noLimits = c("gxNoLimits");
@@ -475,17 +483,14 @@
       if (t.checked) render();
       return;
     }
-    if (t.id === "gxDeload") {
+    /* THE SHARED SCHEDULE TAB. Every rule about what a change erases lives in the pane. */
+    if (/^gxs/.test(t.id)) {
       readPane();
-      if (!t.checked) state.deloadEveryWeeks = "";
-      var dw = el("gxDeloadWrap");
-      if (dw) dw.hidden = !t.checked;
-      return;
-    }
-    /* The tree. A different number of sessions means the split that was chosen may no
-       longer exist — and a split nobody chose must never survive into the packet. */
-    if (t.id === "gxSessions") {
-      readPane();
+      var res = window.SchedulePane.change(document, "gxs", state, "gym", t.id, schedPopup);
+      Object.assign(state, res.state);
+      schedPopup = res.popup;
+      /* The tree. A different number of sessions means the split that was chosen may no
+         longer exist — and a split nobody chose must never survive into the packet. */
       var still = L().splitsFor(state.sessionsPerWeek);
       if (still.indexOf(state.split) < 0) state.split = "";
       render();
@@ -498,6 +503,14 @@
     if (!t) return;
     if (!isOpen()) return;
 
+    if (t.id && /^gxs(ArEdit|PopDone|PopCancel)$/.test(t.id)) {
+      readPane();
+      var resC = window.SchedulePane.change(document, "gxs", state, "gym", t.id, schedPopup);
+      Object.assign(state, resC.state);
+      schedPopup = resC.popup;
+      render();
+      return;
+    }
     var tab = t.closest ? t.closest("[data-gxstep]") : null;
     if (tab) {
       readPane();
@@ -519,13 +532,24 @@
     }
     if (t.id === "gxCreate") {
       readPane();
-      var gaps = L().missing(state);
-      if (gaps.length) {
-        setErr(gaps[0]);
+      var rows = gapRows();
+      if (rows.length) {
+        gapsPopup(rows);
         return;
       }
       setErr("");
       submit(L().normalize(state));
+      return;
+    }
+    var go = t.closest ? t.closest("[data-gapgo]") : null;
+    if (go) {
+      gapsPopup(null);
+      step = parseInt(go.getAttribute("data-gapgo"), 10) || 0;
+      render();
+      return;
+    }
+    if (t.id === "gxGapsClose") {
+      gapsPopup(null);
       return;
     }
   });

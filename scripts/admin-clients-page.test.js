@@ -229,6 +229,9 @@ const ACTIONS_ALLOWED = [
   "block_shelf_rename",
   /* The answers, corrected and nothing else — no block, no build (owner, 2026-09-15). */
   "save_intake",
+  /* "הצג / הסתר ימי מנוחה" on a plan with fixed weekdays — rest cards on or off, never a
+     session touched (owner, 2026-11-30). */
+  "set_rest_view",
 ];
 const actionsUsed = Array.from(
   new Set((screen.match(/action:\s*"([a-z_]+)"/g) || []).map(function (s) {
@@ -936,14 +939,13 @@ ok("a studio still gets population", /return t\.id === "population";/.test(page)
 ok("a studio keeps its own schedule tab", /var keep = individual \? \["equipment"\] : \["equipment", "schedule"\]/.test(page));
 ok("an individual gets theirs", /if \(individual\) mid = mid\.concat\(\[\{ id: "athlete_schedule", label: "Schedule" \}\]\)/.test(page));
 ok("there is a pane for it", /data-pane="athlete_schedule"/.test(page));
-ok("it asks which days they train", /id="inADays"/.test(page));
-ok("how long each session is", /id="inASessionMinutes"/.test(page) && /id="inADiffer"/.test(page) && /id="inAPerDay"/.test(page));
-/* THE OTHER WAY ROUND SINCE 2026-09-22 (POL-032): a tick that is off unless they ask
-   for a deload, and only then the cadence. It used to be a number standing open with a
-   "No deload" box beside it, and a fallback to four when neither was touched - the third
-   of three questionnaires carrying that shape, and the last one found. */
-ok("the deload is a tick, off unless asked for", /id="inADeloadOn"/.test(page) && !/id="inANoDeload"/.test(page));
-ok("and the cadence opens only underneath it", /id="inADeloadWrap"/.test(page) && /id="inADeload"/.test(page));
+/* 2026-11-30: the individual's next-block schedule IS the shared schedule tab — the same
+   questions, drawn by the same code (admin-schedule-pane.js), as their first questionnaire
+   and the gym client's. Sessions, fixed days, rest days, a date, recovery, and the deload as
+   a tick that is off unless asked for (POL-032) all live there and are tested there. */
+ok("it is drawn by the shared schedule tab", /id="inASchedHost"/.test(page) && /window\.SchedulePane\.html\(aSched/.test(page));
+ok("\"Different times on different days\" is gone (owner, 2026-11-30)", !/id="inADiffer"/.test(page) && !/id="inAPerDay"/.test(page));
+ok("and its gaps join the end-of-card popup", /athleteSchedProblems\(\)/.test(page));
 ok("opened on the answers already on file", /function fillAthleteScheduleTab/.test(page));
 /* Their kit joined the patch on 2026-09-16 — see below for why. */
 ok("and read back with the rest of the patch",
@@ -1119,7 +1121,8 @@ ok("and it leaves the same way Cancel does", /\["iCancel", "iClose"\]\.forEach/.
 
 /* Validation runs before anything is created */
 ok("the form validates before creating", /validateIntake\(form\)/.test(page));
-ok("problems are shown to the owner", /problems\.join\(" "\)/.test(page));
+/* All of them at once, each naming its tab, in the popup every questionnaire ends on (2026-11-30). */
+ok("problems are shown to the owner", /intakeGapsPopup\(intakeGapRows\(problems\)\)/.test(page));
 ok("create sends the intake, not a week count", /clientKind: "coach", intake: form/.test(page));
 
 /* --- index rebuild is available (0.5) ----------------------------- */
@@ -1515,20 +1518,19 @@ ok("a step he has not reached is drawn but dead", /(^|,)#intake-modal \.itabs bu
 
 ok("the steps are named in English", /profile: "Profile"/.test(fixedIntake) && /goals: "Goals"/.test(fixedIntake));
 ok("pressing one goes there", /window\.adminFixedGoto = function adminFixedGoto\(step\)/.test(fixedIntake));
-ok(
-  "a step beyond the furthest reached cannot be jumped to",
-  /if \(want > furthestReached\(\)\) return;/.test(fixedIntake)
-);
-ok(
-  "and going forward is the ordinary validated Next",
-  /if \(want > here\) \{\s*window\.adminFixedNext\(\);/.test(fixedIntake)
-);
+/* EVERY TAB IS OPEN (owner, 2026-11-30): "אני יכול לעבור חופשי בין הלשוניות השונות גם אם לא
+   סיימתי למלא". A jump keeps what is on screen and blocks nothing; what is missing is listed
+   once, at the end, with the tab each answer lives on. */
+ok("any step can be jumped to", !/if \(want > furthestReached\(\)\) return;/.test(fixedIntake));
+ok("and the step being left is kept, never refused", /readStep\(steps\(\)\[here\]\);\s*intakeState\.fixedStep = want;/.test(fixedIntake));
 ok("the furthest step resets with the questionnaire", /intakeState\.fixedMax = 0;/.test(fixedIntake));
 /* On the last step "Next" is not a step — it is "Build my plan". A tab press must
    never send the questionnaire to the coach's brain (owner, 2026-09-22). */
 ok(
   "a tab pressed on the last step does not build a plan",
-  /if \(here < C\(\)\.FIXED_STEPS\.length - 1\) window\.adminFixedNext\(\);/.test(fixedIntake)
+  !/adminFixedGoto[\s\S]{0,600}finishAdminFixedIntakeAndBuild/.test(
+    fixedIntake.slice(fixedIntake.indexOf("window.adminFixedGoto"), fixedIntake.indexOf("window.adminFixedSkillAllChange"))
+  )
 );
 ok("the strip disappears with the questionnaire", /if \(strip\) strip\.hidden = true;/.test(fixedIntake));
 ok(

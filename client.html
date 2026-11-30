@@ -271,6 +271,7 @@ button.ghost:hover{color:var(--text)}
 <script src="lib/normalize-pprog-block.js"></script>
 <script src="lib/movement-he.js"></script>
 <script src="lib/pprog-display.js"></script>
+<script src="lib/schedule-display.js"></script>
 <script src="lib/pprog-clipboard.js"></script>
 <!-- Rest day ⇄ session, both directions. A day is REST by its overview focus first,
      so this has to move the focus and the parts together. -->
@@ -688,6 +689,10 @@ button.ghost:hover{color:var(--text)}
       /* Three sessions a week is three circles here too. The number is derived and sent
          by the server; the questionnaire it comes from never leaves it. */
       sessionColumns: (state.program && state.program.sessionColumns) || 0,
+      /* Their days, named, without dates — or with rest days, or pinned to dates
+         (lib/schedule-display.js, owner 2026-11-30). Nothing for older programmes. */
+      dayColumns: displayOpts().dayColumns || null,
+      noDates: displayOpts().noDates === true,
       dateLabelOverride: sessionCardLabel,
       /* The client sees the same block boundaries the owner does — a month is a month
          on both screens (owner, 2026-09-02). */
@@ -767,8 +772,19 @@ button.ghost:hover{color:var(--text)}
 /* Asked BY THE CARD, for the card's own week and slot. It used to read the page's
      current selection, which labelled every card on screen with the day picked last —
      four cards all reading the same session and week (owner, 2026-09-09). */
+  function displayOpts() {
+    return window.ScheduleDisplay && state.program ? window.ScheduleDisplay.calendarOpts(state.program) : {};
+  }
+
   function sessionCardLabel(wi, dayKey) {
     var cols = (state.program && state.program.sessionColumns) || 0;
+    if (!cols && displayOpts().noDates) {
+      /* A plan on their own weekdays reads "Monday · Week 1", never a date. */
+      var NAMES = { sun: "Sunday", mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday" };
+      var key = String(dayKey == null ? state.day || "sun" : dayKey);
+      var wk = wi === undefined || wi === null ? state.wi | 0 : wi | 0;
+      return (NAMES[key] || "") + " · Week " + (wk + 1);
+    }
     if (!cols) return "";
     var i = DAY_KEYS_LOCAL.indexOf(String(dayKey == null ? state.day || "sun" : dayKey));
     if (i < 0 || i >= cols) return "";

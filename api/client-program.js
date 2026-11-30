@@ -43,6 +43,7 @@ const Payload = require("../lib/client-view-payload.js");
 const Terms = require("../lib/client-terms.js");
 const EndUserTerms = require("../lib/end-user-terms.js");
 const Intake = require("../lib/client-intake.js");
+const ScheduleDisplay = require("../lib/schedule-display");
 /* A gym block is SIX weeks. See lib/gym-layers/base.js for why, and POL-032 for the
    four-week functional brick this deliberately is not. */
 const GYM_BLOCK_WEEKS = 6;
@@ -406,6 +407,7 @@ async function ownerHandler(req, res, body) {
        train, and the deload cadence. So their answers are folded into the same shape
        rather than growing a second way to lay out a month. */
     let athleteIntake = null;
+    let display = null;
     if (!wantsIntake && isPlainObject(body.athleteIntake)) {
       athleteIntake = body.athleteIntake;
       const trains = isPlainObject(athleteIntake.trainingDaysMap)
@@ -414,14 +416,19 @@ async function ownerHandler(req, res, body) {
       const rest = {};
       for (const k of Intake.DAY_KEYS) rest[k] = trains[k] !== true;
       const trainingCount = Intake.DAY_KEYS.filter((k) => !rest[k]).length;
+      /* THE SHARED SCHEDULE TAB (owner, 2026-11-30): sessions, fixed days, fixed days with
+         rest days, or pinned to dates. Answers from before it keep the old reading: every
+         day they did not tick is a rest day. */
+      display = ScheduleDisplay.fromAthlete(athleteIntake);
+      const shaped = display ? ScheduleDisplay.intakeSchedule(display) : null;
       intake = Intake.normalizeIntake({
         clientName: body.clientName,
-        scheduleMode: "weekly_schedule",
+        scheduleMode: shaped ? shaped.scheduleMode : "weekly_schedule",
         /* Every day they did not tick IS a rest day — that is what the eight-step
            intake means by picking training days. */
-        includeRestDays: trainingCount > 0,
-        restDays: rest,
-        sessionsPerWeek: trainingCount,
+        includeRestDays: shaped ? shaped.includeRestDays : trainingCount > 0,
+        restDays: shaped ? shaped.restDays : rest,
+        sessionsPerWeek: shaped ? shaped.sessionsPerWeek : trainingCount,
         sessionMinutes: athleteIntake.sessionMinutes,
         /* His own answer, not ours. Every individual used to get "no deload week falls
            inside this block" because the question did not exist; hard-coding four instead
@@ -449,12 +456,15 @@ async function ownerHandler(req, res, body) {
       const trains = Array.isArray(gymAnswers.trainingDays) ? gymAnswers.trainingDays : [];
       const rest = {};
       for (const k of Intake.DAY_KEYS) rest[k] = trains.indexOf(k) < 0;
+      /* The gym never has rest days or dates (owner, 2026-11-30): sessions, or its own days. */
+      display = gymAnswers.fixedDays !== undefined ? ScheduleDisplay.fromGym(gymAnswers) : null;
+      const gShaped = display ? ScheduleDisplay.intakeSchedule(display) : null;
       intake = Intake.normalizeIntake({
         clientName: body.clientName || gymAnswers.clientName,
-        scheduleMode: "weekly_schedule",
-        includeRestDays: trains.length > 0,
-        restDays: rest,
-        sessionsPerWeek: trains.length,
+        scheduleMode: gShaped ? gShaped.scheduleMode : "weekly_schedule",
+        includeRestDays: gShaped ? gShaped.includeRestDays : trains.length > 0,
+        restDays: gShaped ? gShaped.restDays : rest,
+        sessionsPerWeek: gShaped ? gShaped.sessionsPerWeek : trains.length,
         sessionMinutes: gymAnswers.sessionMinutes,
         /* Their own answer. A gym cadence is counted in six-week blocks, so a number below
            six is not a cadence at all - lib/gym-intake.js refuses it before it reaches here. */
@@ -513,6 +523,7 @@ async function ownerHandler(req, res, body) {
       /* Kept whole for a gym client, so his next block opens on his own answers rather than
          on an empty form. The derived `intake` cannot carry a split or a room. */
       gymIntake: isGym && isPlainObject(body.gymIntake) ? body.gymIntake : null,
+      display: display,
     });
     if (!created.ok) return bad(res, 400, created.code, created.error);
     /* The eight-step answers, kept whole. Nothing reads them today — the coach is
@@ -827,6 +838,36 @@ async function ownerHandler(req, res, body) {
    * programme's id, name, kind, start, version and its APPROVED weeks, and nothing here
    * is any of those — so a correction is invisible from their side by construction.
    */
+  /* THE OWNER'S "הצג / הסתר ימי מנוחה" (2026-11-30). A plan on fixed weekdays only — the
+   * sessions shape has no weekday to put a rest day on, and a dated plan always has them. */
+  if (action === "set_rest_view") {
+    const show = body.show === true;
+    let refused = null;
+    const result = await store.updateProgram(
+      programId,
+      Number(body.expectedVersion),
+      function (draft) {
+        const next = ProgramStore.restView(draft, show);
+        if (!next) {
+          refused = "This plan has no fixed training days to show rest days on.";
+          return draft;
+        }
+        draft.display = next.display;
+        draft.intake = next.intake;
+        draft.weeks = next.weeks;
+        if (isPlainObject(draft.athleteIntake)) draft.athleteIntake.showRestDays = show;
+        return draft;
+      },
+      { actor: "owner" }
+    );
+    if (refused) return bad(res, 400, "NO_FIXED_DAYS", refused);
+    if (!result.ok) {
+      const status = result.code === "VERSION_CONFLICT" ? 409 : result.code === "NOT_FOUND" ? 404 : 400;
+      return res.status(status).json(Object.assign({ ok: false }, result));
+    }
+    return res.status(200).json({ ok: true, program: result.program, version: result.version });
+  }
+
   if (action === "save_intake") {
     const studio = isPlainObject(body.intake) ? Intake.normalizeIntake(body.intake) : null;
     const athlete = isPlainObject(body.athleteIntake) ? body.athleteIntake : null;
@@ -844,6 +885,8 @@ async function ownerHandler(req, res, body) {
             isPlainObject(draft.athleteIntake) ? draft.athleteIntake : {},
             athlete
           );
+          const corrected = ScheduleDisplay.fromAthlete(draft.athleteIntake);
+          if (corrected) draft.display = corrected;
         }
         return draft;
       },
@@ -909,6 +952,21 @@ async function ownerHandler(req, res, body) {
           );
         }
       }
+      /* THE SHARED SCHEDULE TAB (owner, 2026-11-30): when the answers say sessions, fixed
+         days, rest days shown or a date, the next block is laid out that way. */
+      const mergedAthlete = Object.assign(
+        {},
+        read.ok && isPlainObject(read.program.athleteIntake) ? read.program.athleteIntake : {},
+        isPlainObject(body.athleteIntake) ? body.athleteIntake : {}
+      );
+      const nextDisplay = read.ok && read.program.clientKind === "athlete"
+        ? ScheduleDisplay.fromAthlete(mergedAthlete)
+        : null;
+      if (nextDisplay) {
+        blockIntake = Intake.normalizeIntake(
+          Object.assign({}, blockIntake, ScheduleDisplay.intakeSchedule(nextDisplay))
+        );
+      }
     }
     /* A GYM CLIENT'S NEXT MONTH. Six weeks, shaped by HIS questionnaire — the same answers
        the gym brain was given, never the studio form that cannot describe him. The shape of
@@ -923,12 +981,15 @@ async function ownerHandler(req, res, body) {
         const rest = {};
         for (const k of Intake.DAY_KEYS) rest[k] = trains.indexOf(k) < 0;
         const every = parseInt(g.deloadEveryWeeks, 10) > 0 ? parseInt(g.deloadEveryWeeks, 10) : 0;
+        /* No rest days and no dates for a gym client (owner, 2026-11-30). */
+        const gDisplay = g.fixedDays !== undefined ? ScheduleDisplay.fromGym(g) : null;
+        const gShape = gDisplay ? ScheduleDisplay.intakeSchedule(gDisplay) : null;
         blockIntake = Intake.normalizeIntake({
           clientName: gymRead.program.clientName,
-          scheduleMode: "weekly_schedule",
-          includeRestDays: trains.length > 0,
-          restDays: rest,
-          sessionsPerWeek: trains.length,
+          scheduleMode: gShape ? gShape.scheduleMode : "weekly_schedule",
+          includeRestDays: gShape ? gShape.includeRestDays : trains.length > 0,
+          restDays: gShape ? gShape.restDays : rest,
+          sessionsPerWeek: gShape ? gShape.sessionsPerWeek : trains.length,
           sessionMinutes: g.sessionMinutes,
           deloadWeek: every > 0,
           deloadEveryWeeks: every,

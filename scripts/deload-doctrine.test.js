@@ -131,8 +131,10 @@ ok("Thursday is never filled in silently", !/on Thu\b/.test(recoveryUnnamed));
 
 /* ── 5. the questionnaire asks it the right way round ────────────────────────── */
 
-ok("the deload is a tick, off unless asked for", /id="adm-fx-deload-on"/.test(INTAKE_JS));
-ok("the cadence question opens only under it", /admFxDeloadWrap/.test(INTAKE_JS) && /adminFixedDeloadToggled/.test(INTAKE_JS));
+/* Since 2026-11-30 the individual's schedule is the shared tab (admin-schedule-pane.js). */
+const PANE_JS = fs.readFileSync(path.join(root, "admin-schedule-pane.js"), "utf8");
+ok("the deload is a tick, off unless asked for", /"Include a deload week", v\.deloadWeek/.test(PANE_JS) && /deloadWeek: deloadOn/.test(PANE_JS));
+ok("the cadence question opens only under it", /DeloadWrap" class="sub-branch"' \+ \(v\.deloadWeek \? "" : " hidden"\)/.test(PANE_JS));
 ok("nothing falls back to a deload every four weeks", !/: 4;[\s\S]{0,40}deloadEveryWeeks|deloadEveryWeeks:\s*4,/.test(INTAKE_JS));
 ok("the five-week preset text is gone from the screen", !/5-week brick/.test(INTAKE_JS));
 ok("and the recovery day is no longer called a daily deload", !/active recovery \/ daily deload/.test(INTAKE_JS));
@@ -150,7 +152,8 @@ ok("with no deload anywhere in it", blank.weeks.every((w) => w.phase !== "deload
 
 const ADMIN = fs.readFileSync(path.join(root, "admin.html"), "utf8");
 ok("the studio form: a tick, then the cadence", /id="inDeload"/.test(ADMIN) && /id="inDeloadWrap"/.test(ADMIN));
-ok("the individual's schedule tab: the same", /id="inADeloadOn"/.test(ADMIN) && /id="inADeloadWrap"/.test(ADMIN));
+/* The individual's next-block schedule is the shared tab too (2026-11-30) — the same tick. */
+ok("the individual's schedule tab: the same", /id="inASchedHost"/.test(ADMIN) && /window\.SchedulePane\.html\(aSched/.test(ADMIN));
 ok("no 'No deload' switch survives anywhere", !/id="inANoDeload"/.test(ADMIN) && !/id="adm-fx-nodeload"/.test(INTAKE_JS));
 ok("and neither falls back to a quiet four", !ADMIN.includes("deloadEveryWeeks: noDeload ? 0 :"));
 

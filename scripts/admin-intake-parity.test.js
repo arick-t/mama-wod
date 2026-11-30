@@ -456,15 +456,16 @@ ok("with its own ceilings", /data-fx-eq2-cap/.test(fixedJs) || /esc\(attr\) \+$/
 ok("the paragraph and the single number are gone", !/id="adm-fx-second-kit"/.test(fixedJs) && !/id="adm-fx-second-heaviest"/.test(fixedJs));
 ok("and the free-text box beside the first list went with them", !/id="adm-fx-location-other"/.test(fixedJs));
 ok("nothing is kept from a second place he unticked", /intakeState\.secondaryLocationDays = intakeState\.trainsMultipleLocations \? secondDays : \[\]/.test(fixedJs));
-/* Only when he says the days differ - a uniform week stays one number. */
-ok("minutes per day appear only behind that tick", /id="adm-fx-perday-wrap"/.test(fixedJs) && /perDay\.hidden = !box\.checked/.test(fixedJs));
-ok("and each day opens on the main number", /parseInt\(byDay\[dk\], 10\) > 0 \? parseInt\(byDay\[dk\], 10\) : mins > 0 \? mins : ""/.test(fixedJs));
-/* THE OTHER WAY ROUND SINCE 2026-09-22. It used to be a number field standing open at four
-   with a "No deload" box beside it to switch off - so an athlete nobody asked still got one.
-   Now the tick is the question and the cadence follows it (POL-032). */
-ok("the deload is a tick, off unless asked for", /id="adm-fx-deload-on"/.test(fixedJs));
-ok("and the cadence opens only underneath it", /id="admFxDeloadWrap"/.test(fixedJs) && /adminFixedDeloadToggled/.test(fixedJs));
-ok("not asked for is zero, never a quiet four", /deloadOnEl && deloadOnEl\.checked && deloadN >= 4 && deloadN <= 12 \? deloadN : 0/.test(fixedJs));
+/* 2026-11-30: "Different times on different days" is gone (owner: "ספציפית מידי ולא
+   רלוונטית ומסבכת אותנו"), and the schedule is the shared tab (admin-schedule-pane.js). */
+ok("the individual's schedule is the shared tab", /window\.SchedulePane\.html\(schedState\(\)/.test(fixedJs));
+ok("minutes per day are gone with \"different times\"", !/id="adm-fx-perday-wrap"/.test(fixedJs) && !/id="adm-fx-times-differ"/.test(fixedJs));
+/* THE OTHER WAY ROUND SINCE 2026-09-22, kept in the shared tab: the tick is the question and
+   the cadence follows it (POL-032). */
+const pane = fs.readFileSync(path.join(root, "admin-schedule-pane.js"), "utf8");
+ok("the deload is a tick, off unless asked for", /"Include a deload week", v\.deloadWeek/.test(pane));
+ok("and the cadence opens only underneath it", /DeloadWrap" class="sub-branch"' \+ \(v\.deloadWeek \? "" : " hidden"\)/.test(pane));
+ok("not asked for is zero, never a quiet four", /st\.deloadEveryWeeks = n\.deloadWeek && every >= 4 && every <= 12 \? every : 0/.test(fixedJs));
 ok("all of it travels with the client", /trainsMultipleLocations: prof\.trainsMultipleLocations === true/.test(fixedJs) && /deloadEveryWeeks: prof\.deloadEveryWeeks/.test(fixedJs));
 
 ok("admin loads fixed intake", /admin-fixed-intake\.js/.test(adminHtml));
@@ -548,7 +549,10 @@ ok("admin fixed intake uses adminApiUrl", /adminApiUrl\("\/api\/personal-coach"\
 /* The claim page builds its URL before fetching it — it may carry a code now. */
 ok("claim uses adminApiUrl", /function adminApiUrl/.test(claimHtml) && /adminApiUrl\("\/api\/admin-handoff/.test(claimHtml));
 ok("admin hides FAB during intake", /admin-intake-open/.test(adminHtml) && /setAdminIntakeModalOpen/.test(adminHtml) && /adminChatFabWrap[\s\S]*hidden/.test(adminHtml));
-ok("admin recovery nested under Yes", /pprog-fixed-recovery-branch/.test(fixedJs) && /Under Yes/.test(fixedJs));
+/* 2026-11-30: recovery is asked at the foot of the shared schedule tab, and Yes opens a popup
+   that sets the week — training days first, recovery only on the days left over. */
+const schedPane = fs.readFileSync(path.join(root, "admin-schedule-pane.js"), "utf8");
+ok("admin recovery nested under Yes", /Active recovery day\?/.test(schedPane) && /if \(id === "ArYes"\) \{[\s\S]{0,160}popup = true;/.test(schedPane));
 ok("admin recovery no Thu default", /activeRecoveryDay:\s*""/.test(fixedJs));
 /* 24.2: the in-app coach was deleted from index.html. */
 ok("the app has no intake questionnaire of its own", !/pprog-fixed-recovery-branch/.test(index));
@@ -660,16 +664,15 @@ ok("the contract has eight steps, not nine", /"skills",\s*\n\s*"injuries",/.test
 ok("there is no limits step left", !/"limits",/.test(contractSrc));
 ok("the admin's copy has no limits step", !/key === "limits"/.test(fixedJs));
 
-/* The number, asked identically on both sides. */
-ok("the admin asks how long a session is", /id="adm-fx-minutes" type="number" min="20" max="120"/.test(fixedJs));
-ok("the admin has the different-times box", /id="adm-fx-times-differ"/.test(fixedJs));
-ok("ticking it reveals the text", /function adminFixedToggleTimes/.test(fixedJs));
-
-/* An answer nobody gave must not be kept: text under an unticked box is discarded. */
-ok("the admin drops text when the box is unticked", /intakeState\.sessionTimesDiffer && limEl/.test(fixedJs));
-
-/* And it is refused rather than guessed, exactly as the studio intake refuses it. */
-ok("the admin refuses a session with no length", /How long is a session\?/.test(fixedJs));
+/* The number, asked in the shared schedule tab (2026-11-30): sixty unless he changes it, and
+   one number for the week — "Different times on different days" is gone (owner: "ספציפית
+   מידי ולא רלוונטית ומסבכת אותנו"). */
+const sp = fs.readFileSync(path.join(root, "admin-schedule-pane.js"), "utf8");
+ok("the admin asks how long a session is", /Session length \(minutes\)/.test(sp) && /Minutes" type="number" min="20" max="180"/.test(sp));
+ok("sixty unless he changes it", /: 60,/.test(sp) && /sessionMinutes: 60,/.test(fixedJs));
+ok("the different-times box is gone", !/id="adm-fx-times-differ"/.test(fixedJs) && !/function adminFixedToggleTimes\(\) \{[\s\S]{0,40}adm-fx-times-differ/.test(fixedJs));
+/* Nothing is kept from the box that went: no per-day minutes, no free text. */
+ok("nothing is kept from it", /st\.sessionTimesDiffer = false;/.test(fixedJs) && /st\.sessionMinutesByDay = \{\};/.test(fixedJs));
 ok("and the athlete's old copy is gone from the app (24.2)", !/pprog-fx-minutes|pprogFixedToggleTimes/.test(index));
 
 /* The point of asking: the coach has to be told. */

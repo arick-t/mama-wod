@@ -159,6 +159,7 @@ function harness() {
     parseBlockFromText: (t, j) => j.block, showBrickFlags: () => {}, friendlyCoachError: (j) => j.error || "err",
     brainNoteCheck: () => {}, brainCheckHtml: () => "", currentBlockIndex: () => 1,
     clientBlockHandoff: () => "", brainLibs: () => ({ brief: Brief, plan: Plan }),
+    window: { ScheduleDisplay: require("../lib/schedule-display.js") },
   };
   const names = Object.keys(deps);
   const make = new Function(

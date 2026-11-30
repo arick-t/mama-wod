@@ -408,3 +408,7 @@
 #gymIntakeModal .pprog-fixed-title{font-family:var(--font-display);font-size:1.02rem;margin:0 0 4px}
 #gymIntakeModal .pprog-fixed-note,#gymIntakeModal .meta{color:var(--text-meta);font-size:.82rem;margin:0 0 10px}
 #gymIntakeModal .pprog-skills-all span{color:var(--brand-gold);font-weight:600}
+#intake-modal .sched-pane .pprog-fixed-title{font-family:var(--font-display);font-size:1.02rem;margin:0 0 4px}
+#intake-modal .sched-pane .pprog-fixed-note,#intake-modal .sched-pane .meta{color:var(--text-meta);font-size:.82rem;margin:0 0 10px}
+.sched-popup .pprog-fixed-title{font-family:var(--font-display);font-size:1.02rem;margin:0 0 4px}
+.sched-popup .meta,.sched-popup .pprog-fixed-note{color:var(--text-meta);font-size:.82rem;margin:0 0 10px}

@@ -1867,6 +1867,49 @@ body:has(#intake-modal.open) #adminChatFloat{
   align-items:center;margin:0 0 8px}
 #intakeCard .chk-row span,#gymIntakeModal .chk-row span{font-size:.88rem;line-height:1.35}
 #intakeCard .pick-row .chk-row,#gymIntakeModal .pick-row .chk-row{margin:0}
+/* THE SHARED SCHEDULE TAB (admin-schedule-pane.js, owner 2026-11-30). The gym card's own look,
+   carried into the individual's card too — the same rules, scoped to the pane, so nothing the
+   two cards already draw moves. */
+#intake-modal .sched-pane{direction:ltr;text-align:left}
+#intake-modal .sched-pane label.fld{display:block;margin:0 0 10px}
+#intake-modal .sched-pane label.fld span{display:block;font-size:.82rem;color:#aaa;margin:0 0 4px;line-height:1.4}
+#intake-modal .sched-pane input[type=number]:not([class]){width:100%;box-sizing:border-box;padding:10px 12px;
+  background:var(--bg-panel);color:var(--text);border:1px solid var(--line);border-radius:8px;font:inherit}
+#intake-modal .sched-pane .chk-row{display:flex;gap:10px;cursor:pointer;padding:10px 12px;background:#222;
+  border:1px solid #444;border-radius:8px;align-items:center;margin:0 0 8px}
+#intake-modal .sched-pane .chk-row input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--brand)}
+#intake-modal .sched-pane .chk-row span{color:var(--text);font-size:.88rem;line-height:1.35}
+#intake-modal .sched-pane .chk-row .inline-num{width:82px;margin-inline-start:14px;padding:8px 10px;text-align:center;
+  font-size:19px;font-weight:700;font-family:var(--font-display);letter-spacing:1px;color:var(--brand-gold);
+  background:var(--bg-panel);border:1px solid var(--coach-deep);border-radius:8px}
+#intake-modal .sched-pane .sub-branch{margin:2px 0 12px 6px;padding-inline-start:16px;border-inline-start:2px solid var(--line)}
+#intake-modal .sched-pane .pick-row{display:flex;gap:26px;flex-wrap:wrap;margin:0 0 12px}
+#intake-modal .sched-pane .pick-row .chk-row{margin:0}
+#intake-modal .sched-pane .pprog-fixed-title{font-family:var(--font-display);font-size:1.02rem;margin:0 0 4px}
+#intake-modal .sched-pane .pprog-fixed-note,#intake-modal .sched-pane .meta{color:var(--text-meta);font-size:.82rem;margin:0 0 10px}
+/* A day that cannot be ticked any more — the number of sessions is reached — reads as unavailable. */
+.sched-pane .chk-row:has(input:disabled),.sched-popup .chk-row:has(input:disabled){opacity:.4;cursor:not-allowed}
+/* The popups: active recovery, and "what is still missing". Over the card, inside it. */
+.sched-popup{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.55);padding:16px;direction:ltr;text-align:left}
+.sched-popup-card{width:min(560px,100%);max-height:88vh;overflow-y:auto;background:var(--bg-card,#1a1a1a);
+  border:1px solid var(--coach-deep);border-radius:14px;padding:18px 18px 14px;box-shadow:0 20px 56px rgba(0,0,0,.5)}
+.sched-popup .chk-row{display:flex;gap:10px;cursor:pointer;padding:10px 12px;background:#222;border:1px solid #444;
+  border-radius:8px;align-items:center}
+.sched-popup .chk-row input{width:20px;height:20px;accent-color:var(--brand)}
+.sched-popup .pick-row{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.sched-popup .pprog-fixed-title{font-family:var(--font-display);font-size:1.02rem;margin:0 0 4px}
+.sched-popup .meta,.sched-popup .pprog-fixed-note{color:var(--text-meta);font-size:.82rem;margin:0 0 10px}
+.sched-popup .row{display:flex;gap:8px}
+.sched-popup .row button{min-height:38px;padding:0 16px;border-radius:9px;border:none;background:var(--brand);
+  color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.sched-popup .row button.ghost{background:transparent;border:1px solid var(--line);color:var(--text-muted)}
+.gaps-list{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.gap-row{display:flex;gap:12px;align-items:baseline;text-align:left;padding:10px 12px;background:#222;
+  border:1px solid #444;border-radius:8px;color:var(--text);font:inherit;cursor:pointer}
+.gap-row:hover{border-color:var(--coach)}
+.gap-tab{flex:0 0 auto;min-width:84px;color:var(--brand-gold);font-weight:700;font-size:.82rem}
+.gap-msg{font-size:.88rem;line-height:1.35}
 #intakeCard .sub-branch,#gymIntakeModal .sub-branch{border-inline-start:2px solid var(--line);margin-inline-start:6px}
 #intakeCard label.fld span,#gymIntakeModal label.fld span{font-size:.82rem;color:#aaa;line-height:1.4}
 #intakeCard .ipane textarea,#intakeCard .ipane input[type="text"],#intakeCard .ipane input[type="number"],
@@ -2371,37 +2414,9 @@ header{flex-wrap:wrap;row-gap:8px}
            the studio tab asked questions they had never been asked and hid the ones they
            had (owner, 2026-09-03). -->
       <div class="ipane" data-pane="athlete_schedule" hidden>
-        <p class="meta" style="margin:0 0 8px">Which days do they train?</p>
-        <div class="emph-days" id="inADays"></div>
-        <label class="chk-row" style="cursor:default">
-          <span>Session length (minutes, warm-up included)</span>
-          <input id="inASessionMinutes" type="number" min="20" max="180" value=""
-                 class="inline-num" aria-label="Session length" placeholder="—">
-        </label>
-        <label class="chk-row">
-          <input id="inADiffer" type="checkbox">
-          <span>Different times on different days</span>
-        </label>
-        <div id="inAPerDayWrap" hidden>
-          <p class="meta" style="margin:0 0 6px">How long is each day?</p>
-          <div class="emph-days" id="inAPerDay"></div>
-        </div>
-        <!-- The third place this question is asked, and the last one still asking it
-             the wrong way round: a number standing open at four with a box to switch it
-             off. Off unless they ask, then the cadence — the same shape as the studio
-             form above and the individual intake (owner, 2026-09-22, POL-032). -->
-        <label class="chk-row">
-          <input id="inADeloadOn" type="checkbox">
-          <span>Include a deload week</span>
-        </label>
-        <div id="inADeloadWrap" class="sub-branch" hidden>
-          <label class="chk-row" style="cursor:default">
-            <span>Put the deload on week</span>
-            <input id="inADeload" type="number" min="4" max="12" value=""
-                   class="inline-num" aria-label="Deload cadence" placeholder="—">
-          </label>
-          <p class="meta" style="margin:0">Counted continuously, month after month. A month is four weeks, so 5 means next month opens on the deload.</p>
-        </div>
+        <!-- THE SHARED SCHEDULE TAB (admin-schedule-pane.js, owner 2026-11-30): the same
+             questions the individual's first questionnaire asks, drawn by the same code. -->
+        <div id="inASchedHost"></div>
       </div>
       <div class="ipane" data-pane="athlete_goals" hidden>
         <label class="chk-row" style="cursor:default">
@@ -8388,6 +8403,8 @@ tryRestoreAdminSession();
 <script src="lib/gym-intake.js"></script>
 <!-- What one gym block leaves for the next: measured off the block that was delivered. -->
 <script src="lib/gym-handoff.js"></script>
+<script src="lib/schedule-display.js"></script>
+<script src="admin-schedule-pane.js"></script>
 <script src="admin-gym-intake.js"></script>
 <script src="admin-fixed-intake.js"></script>
 <script src="lib/day-rest-toggle.js"></script>
@@ -9198,6 +9215,8 @@ tryRestoreAdminSession();
          own page have no AI at all, which is the rule he set (owner, 2026-09-08). */
       '<button class="ghost sm" type="button" data-nextblock="1" ' +
       'title="תחקור קצר, ואז ארבעה שבועות חדשים בהמשך לקיים">צור לבנת המשך</button>' +
+      /* "הצג ימי מנוחה" — a plan on fixed weekdays only, his module only (owner, 2026-11-30). */
+      restViewButtonHtml(p) +
       /* THE BRICK AS A SPREADSHEET. His module only: the client's own page has no such
          button and never will. What goes out is what the client would see, in the
          language it was written in — a date in a cell and the whole session beneath it,
@@ -9708,8 +9727,14 @@ tryRestoreAdminSession();
         }
       : null;
     var activeIndex = DAY_KEYS_LOCAL.indexOf(S.day || "sun");
+    /* HOW THIS PROGRAMME IS DRAWN (lib/schedule-display.js, owner 2026-11-30): sessions, its
+       own weekdays, its weekdays with rest days, or dates. Empty for every older client. */
+    var disp = window.ScheduleDisplay ? window.ScheduleDisplay.calendarOpts(p) : {};
+    var HE_DAY = { sun: "ראשון", mon: "שני", tue: "שלישי", wed: "רביעי", thu: "חמישי", fri: "שישי", sat: "שבת" };
     return {
       sessionColumns: sessions || 0,
+      dayColumns: disp.dayColumns || null,
+      noDates: disp.noDates === true,
       /* The heading of the open day is a field: he can name it "אימון תחנות" and the
          automatic "אימון 1 · שבוע 1" stays beside it, small (owner, 2026-09-05). */
       allowTitleEdit: true,
@@ -9723,6 +9748,11 @@ tryRestoreAdminSession();
             var i = DAY_KEYS_LOCAL.indexOf(String(dayKey || ""));
             if (i < 0 || i >= sessions) return "";
             return "אימון " + (i + 1) + " · שבוע " + ((wi | 0) + 1);
+          }
+        : disp.noDates
+        ? function (wi, dayKey) {
+            /* "יום שני", not a date: the plan is not pinned to one (owner, 2026-11-30). */
+            return "יום " + (HE_DAY[String(dayKey || "")] || "") + " · שבוע " + ((wi | 0) + 1);
           }
         : "",
       block: block,
@@ -11191,6 +11221,14 @@ tryRestoreAdminSession();
        copy that lived here did, which reloaded the whole page on every athlete click. */
 
     if (g("data-istep")) { iStep = parseInt(g("data-istep"),10)||0; renderIntakeTabs(); return; }
+    /* The end-of-questionnaire popup: a line takes him to its tab (owner, 2026-11-30). */
+    if (t.closest && t.closest("#intakeCard") && g("data-gapgo") !== null && g("data-gapgo") !== undefined) {
+      intakeGapsPopup(null);
+      iStep = parseInt(g("data-gapgo"), 10) || 0;
+      renderIntakeTabs();
+      return;
+    }
+    if (t.id === "siGapsClose") { intakeGapsPopup(null); return; }
     /* The program's own clicks (week, day, pencil, save, cancel) are the brick view's
        hooks — cvSetDay / cvStartEdit / cvEditSave and friends. Only the rest-day
        button is ours, because the shared day card has no such control. */
@@ -11505,6 +11543,7 @@ tryRestoreAdminSession();
     }
     if (g("data-nextblock")) { startNextBlock(); return; }
     if (g("data-brick-copy")) { copyBrickToSheet(); return; }
+    if (g("data-restview")) { setRestView(g("data-restview") === "show"); return; }
     if (g("data-brick-csv")) { downloadBrickCsv(); return; }
     /* Read and dismissed. The findings are a report, not a state of the client. */
     if (g("data-gym-findings-close")) { S.gymFindings = null; renderDetail(); return; }
@@ -12319,6 +12358,9 @@ tryRestoreAdminSession();
     var here = weeks[S.wi | 0];
     var n = parseInt(here && here.sessions, 10);
     if (n >= 1 && n <= 7) return n;
+    /* The number they asked for, on a programme drawn by the shared schedule tab. */
+    var dn = p && p.display ? parseInt(p.display.sessions, 10) : 0;
+    if (dn >= 1 && dn <= 7) return dn;
     var intake = (p && p.intake) || {};
     if (intake.scheduleMode === "session_count") {
       var sold = parseInt(intake.sessionsPerWeek, 10);
@@ -12332,6 +12374,41 @@ tryRestoreAdminSession();
       if (trains >= 1 && trains <= 6) return trains;
     }
     return 7;
+  }
+
+  /**
+   * SHOW / HIDE REST DAYS (owner, 2026-11-30). Only where the plan has fixed weekdays and no
+   * dates: a sessions plan has no weekday to put a rest day on, and a dated plan always has
+   * them. Never touches a session — see restView() in lib/client-program-store.js.
+   */
+  function restViewButtonHtml(p) {
+    var d = p && p.display;
+    if (!d || (d.mode !== "days" && d.mode !== "days_rest")) return "";
+    var showing = d.mode === "days_rest";
+    return (
+      '<button class="ghost sm" type="button" data-restview="' + (showing ? "hide" : "show") + '" ' +
+      'title="' + (showing ? "מוריד את ימי המנוחה ומציג רק את ימי האימון" : "משבץ יום מנוחה בכל יום שאין בו אימון") + '">' +
+      (showing ? "הסתר ימי מנוחה" : "הצג ימי מנוחה") + "</button>"
+    );
+  }
+
+  function setRestView(show) {
+    if (!S.program) return;
+    api({
+      action: "set_rest_view",
+      programId: S.program.programId,
+      expectedVersion: S.program.version,
+      show: show === true,
+    }).then(function (r) {
+      if (r.status === 409) { banner("warn", "מישהו שמר בינתיים. פותח מחדש."); openClient(S.program.programId); return; }
+      if (r.status !== 200 || !r.body.ok) {
+        banner("bad", (r.body && r.body.error) || "לא הצלחתי לשנות את ימי המנוחה.");
+        return;
+      }
+      S.program = r.body.program;
+      banner("good", show ? "ימי המנוחה מוצגים." : "ימי המנוחה הוסתרו — מוצגים רק ימי האימון.");
+      renderDetail();
+    });
   }
 
   function sessionsLineHtml(p) {
@@ -12569,17 +12646,32 @@ tryRestoreAdminSession();
     var L = brainLibs();
     if (!brainIsBuildingThis() || !L.brief || !L.plan) return null;
     var win = L.brief.blockWeekWindow(cvBrain.prog, cvBrain.blockIndex);
-    var rest = L.plan.restDayKeysFor(cvBrain.prog.intake);
+    var plan = brainSchedulePlan(cvBrain.prog);
     var out = {};
     for (var i = 0; i < win.weeks.length; i++) {
       if (L.plan.weekIsWritten(win.weeks[i])) continue;
       for (var d = 0; d < L.plan.DAY_KEYS.length; d++) {
         var k = L.plan.DAY_KEYS[d];
-        if (rest.indexOf(k) >= 0) continue;
+        if (plan.allowed.indexOf(k) < 0) continue;
         out["w" + (win.fromIndex + i + 1) + ":" + k] = true;
       }
     }
     return out;
+  }
+
+  /**
+   * Where this programme's sessions may stand. The display decides for every programme drawn
+   * by the shared schedule tab; an older one keeps the old rule — its rest weekdays.
+   */
+  function brainSchedulePlan(prog) {
+    var L = brainLibs();
+    var fromDisplay = window.ScheduleDisplay ? window.ScheduleDisplay.allowedFor(prog) : null;
+    if (fromDisplay) return fromDisplay;
+    var rest = L.plan.restDayKeysFor(prog && prog.intake);
+    return {
+      allowed: L.plan.DAY_KEYS.filter(function (k) { return rest.indexOf(k) < 0; }),
+      restCards: rest.length > 0,
+    };
   }
 
   /** What the empty day says while the coach is writing it. */
@@ -12852,10 +12944,11 @@ tryRestoreAdminSession();
       brainFail("השבוע הזה לא קיים בתוכנית");
       return;
     }
-    /* THE SCHEDULE IS THE SOFTWARE'S (owner, 2026-11-30): a weekday the questionnaire made
-       a rest day IS one, whatever the brain wrote there. */
-    var restKeys = L.plan.restDayKeysFor(P.intake);
-    var enforced = L.plan.enforceRestDays(week, restKeys);
+    /* THE SCHEDULE IS THE SOFTWARE'S (owner, 2026-11-30): a session stands only where the
+       questionnaire put one — its training and recovery days, or its first N slots — and
+       every other day is emptied, or carries the rest card where rest days are shown. */
+    var plan = brainSchedulePlan(P);
+    var enforced = L.plan.enforceSchedule(week, plan);
     if (enforced.removed.length) {
       cvBrain.restFixes = (cvBrain.restFixes || 0) + enforced.removed.length;
     }
@@ -12870,7 +12963,7 @@ tryRestoreAdminSession();
     for (var h = 0; h < (headers || []).length; h++) {
       var idx = win.fromIndex + localWeek + h;
       if (!weeks[idx] || !headers[h]) continue;
-      var head = L.plan.enforceRestDays({ overview: headers[h].overview }, restKeys).week;
+      var head = L.plan.enforceSchedule({ overview: headers[h].overview }, plan).week;
       weeks[idx] = Object.assign({}, weeks[idx], {
         phase: String(headers[h].phase || weeks[idx].phase || ""),
         theme: String(headers[h].theme || weeks[idx].theme || ""),
@@ -12948,98 +13041,112 @@ tryRestoreAdminSession();
    * asks about sessions per week and standing emphases, which is a different product
    * (owner, 2026-09-03).
    */
-  function fillAthleteScheduleTab(p) {
-    var a = (p && p.athleteIntake) || {};
-    var trains = {};
-    var listed = Array.isArray(a.trainingDays) ? a.trainingDays : [];
+  /* The continuation's schedule answers, while the card is open. */
+  var aSched = null;
+  var aSchedPopup = false;
+
+  /**
+   * The schedule as the individual answered it last time — in the shape the shared tab holds.
+   * A client from before 2026-11-30 named weekdays and got a dated month with rest days: that
+   * is "fixed days, rest days shown, pinned to a date", so it opens exactly as it was.
+   */
+  function athleteSchedFrom(a) {
+    a = a || {};
+    var listed = Array.isArray(a.trainingDays) ? a.trainingDays.slice() : [];
     if (!listed.length && a.trainingDaysMap && typeof a.trainingDaysMap === "object") {
-      listed = Object.keys(a.trainingDaysMap).filter(function (k) {
-        return a.trainingDaysMap[k] === true;
-      });
+      listed = Object.keys(a.trainingDaysMap).filter(function (k) { return a.trainingDaysMap[k] === true; });
     }
-    listed.forEach(function (d) { trains[String(d)] = true; });
-    var mins = parseInt(a.sessionMinutes, 10) > 0 ? parseInt(a.sessionMinutes, 10) : 0;
-    var byDay = a.sessionMinutesByDay && typeof a.sessionMinutesByDay === "object" ? a.sessionMinutesByDay : {};
-    var differs = a.sessionTimesDiffer === true || Object.keys(byDay).length > 0;
-    if (el("inADays")) {
-      el("inADays").innerHTML = DAY_KEYS_LOCAL.map(function (k) {
-        return '<label class="emph-day"><input type="checkbox" data-a-day="' + esc(k) + '"' +
-          (trains[k] ? " checked" : "") + "><span>" + esc(dayLabel(k)) + "</span></label>";
-      }).join("");
-    }
-    if (el("inASessionMinutes")) el("inASessionMinutes").value = mins || "";
-    if (el("inADiffer")) el("inADiffer").checked = differs;
-    var deloadOn = parseInt(a.deloadEveryWeeks, 10) > 0;
-    if (el("inADeload")) el("inADeload").value = deloadOn ? parseInt(a.deloadEveryWeeks, 10) : "";
-    if (el("inADeloadOn")) el("inADeloadOn").checked = deloadOn;
-    if (el("inADeloadWrap")) el("inADeloadWrap").hidden = !deloadOn;
-    renderAthletePerDayMinutes(trains, byDay, mins);
-  }
-
-  /* One box per training day, prefilled with the main number so only the odd day is
-     edited. Shown only when he says the days differ. */
-  function renderAthletePerDayMinutes(trains, byDay, mins) {
-    var host = el("inAPerDay");
-    var wrap = el("inAPerDayWrap");
-    var differs = !!(el("inADiffer") && el("inADiffer").checked);
-    if (wrap) wrap.hidden = !differs;
-    if (!host) return;
-    var picked = trains || readAthleteDayTicks();
-    var minutes = byDay || {};
-    var fallback = mins || parseInt(el("inASessionMinutes") ? el("inASessionMinutes").value : 0, 10) || 0;
-    host.innerHTML = DAY_KEYS_LOCAL.filter(function (k) {
-      return picked[k] === true;
-    })
-      .map(function (k) {
-        var v = parseInt(minutes[k], 10) > 0 ? parseInt(minutes[k], 10) : fallback || "";
-        return '<label class="emph-day"><span>' + esc(dayLabel(k)) + "</span>" +
-          '<input type="number" min="20" max="180" class="inline-num" data-a-day-mins="' +
-          esc(k) + '" value="' + esc(v) + '"></label>';
-      })
-      .join("");
-  }
-
-  function readAthleteDayTicks() {
-    var out = {};
-    var boxes = document.querySelectorAll("#inADays input[data-a-day]");
-    for (var i = 0; i < boxes.length; i++) {
-      if (boxes[i].checked) out[boxes[i].getAttribute("data-a-day")] = true;
-    }
-    return out;
-  }
-
-  /** What the individual's schedule tab now says. */
-  function readAthleteScheduleTab() {
-    var trains = readAthleteDayTicks();
-    var days = DAY_KEYS_LOCAL.filter(function (k) {
-      return trains[k] === true;
-    });
-    var differs = !!(el("inADiffer") && el("inADiffer").checked);
-    var byDay = {};
-    if (differs) {
-      var boxes = document.querySelectorAll("#inAPerDay input[data-a-day-mins]");
-      for (var i = 0; i < boxes.length; i++) {
-        var k = boxes[i].getAttribute("data-a-day-mins");
-        var v = parseInt(boxes[i].value, 10);
-        if (trains[k] === true && v >= 20 && v <= 180) byDay[k] = v;
-      }
-    }
-    var mainMins = parseInt(el("inASessionMinutes") ? el("inASessionMinutes").value : 0, 10) || 0;
-    var deloadOn = !!(el("inADeloadOn") && el("inADeloadOn").checked);
-    var every = parseInt(el("inADeload") ? el("inADeload").value : 0, 10) || 0;
-    var map = {};
-    days.forEach(function (d) { map[d] = true; });
+    var legacy = a.fixedDays === undefined && a.sessionsPerWeek === undefined;
+    var n = parseInt(a.sessionsPerWeek, 10) || listed.length || 0;
     return {
-      trainingDays: days,
+      sessionsPerWeek: n,
+      fixedDays: legacy ? listed.length > 0 : a.fixedDays === true,
+      trainingDays: listed,
+      showRestDays: legacy ? listed.length > 0 : a.showRestDays === true,
+      pinToDate: legacy ? listed.length > 0 : a.pinToDate === true,
+      sessionMinutes: parseInt(a.sessionMinutes, 10) > 0 ? parseInt(a.sessionMinutes, 10) : 60,
+      deloadWeek: parseInt(a.deloadEveryWeeks, 10) > 0,
+      deloadEveryWeeks: parseInt(a.deloadEveryWeeks, 10) || "",
+      activeRecovery: a.activeRecoveryPref === "yes" ? "yes" : "no",
+      activeRecoveryDays: Array.isArray(a.activeRecoveryDays)
+        ? a.activeRecoveryDays
+        : a.activeRecoveryDay ? [a.activeRecoveryDay] : [],
+    };
+  }
+
+  function drawAthleteSched() {
+    var host = el("inASchedHost");
+    if (!host || !window.SchedulePane) return;
+    host.innerHTML = window.SchedulePane.html(aSched || {}, {
+      kind: "athlete",
+      prefix: "ias",
+      sessionsOptions: [2, 3, 4, 5, 6, 7],
+      deloadMin: 4,
+      deloadMax: 12,
+      blockWeeks: 4,
+      popupOpen: aSchedPopup,
+    });
+    if (host._bound) return;
+    host._bound = true;
+    var onEvent = function (ev) {
+      var t = ev.target;
+      if (!t || !t.id || !/^ias/.test(t.id)) return;
+      if (ev.type === "click" && !/^ias(ArEdit|PopDone|PopCancel)$/.test(t.id)) return;
+      var res = window.SchedulePane.change(document, "ias", aSched || {}, "athlete", t.id, aSchedPopup);
+      aSched = res.state;
+      aSchedPopup = res.popup;
+      drawAthleteSched();
+    };
+    host.addEventListener("change", onEvent);
+    host.addEventListener("click", onEvent);
+  }
+
+  /**
+   * The individual's week, opened on the week they are already on — in the same tab their
+   * first questionnaire asks it in (owner, 2026-11-30).
+   */
+  function fillAthleteScheduleTab(p) {
+    aSched = athleteSchedFrom((p && p.athleteIntake) || {});
+    aSchedPopup = false;
+    drawAthleteSched();
+  }
+
+  /** What the individual's schedule tab now says, as a patch on their answers. */
+  function readAthleteScheduleTab() {
+    if (window.SchedulePane && el("iasSessions")) {
+      aSched = window.SchedulePane.read(document, "ias", aSched || {}, "athlete");
+    }
+    var v = window.SchedulePane ? window.SchedulePane.normalize(aSched || {}, "athlete") : {};
+    var map = {};
+    (v.trainingDays || []).forEach(function (d) { map[d] = true; });
+    var every = parseInt((aSched || {}).deloadEveryWeeks, 10) || 0;
+    return {
+      sessionsPerWeek: v.sessionsPerWeek || 0,
+      fixedDays: v.fixedDays === true,
+      trainingDays: v.trainingDays || [],
       /* The server shapes the month from this map, so it travels with the block. */
       trainingDaysMap: map,
-      sessionTimesDiffer: differs,
-      /* One number and "they all differ" cannot both be the answer. */
-      sessionMinutes: differs ? 0 : mainMins >= 20 && mainMins <= 180 ? mainMins : 0,
-      sessionMinutesByDay: byDay,
+      showRestDays: v.showRestDays === true,
+      pinToDate: v.pinToDate === true,
+      sessionMinutes: v.sessionMinutes || 60,
+      /* Gone with "Different times on different days" (owner, 2026-11-30). */
+      sessionTimesDiffer: false,
+      sessionMinutesByDay: {},
       /* NOT ASKED FOR IS ZERO. It used to land on four whenever the box was empty. */
-      deloadEveryWeeks: deloadOn && every >= 4 && every <= 12 ? every : 0,
+      deloadEveryWeeks: v.deloadWeek && every >= 4 && every <= 12 ? every : 0,
+      activeRecoveryPref: v.activeRecovery,
+      activeRecoveryDays: v.activeRecoveryDays || [],
+      activeRecoveryDay: (v.activeRecoveryDays || [])[0] || "",
     };
+  }
+
+  /** The schedule tab's own gaps, for the end-of-card popup. */
+  function athleteSchedProblems() {
+    if (!isIndividualClient() || !window.SchedulePane) return [];
+    if (el("iasSessions")) aSched = window.SchedulePane.read(document, "ias", aSched || {}, "athlete");
+    return window.SchedulePane.problems(aSched || {}, { kind: "athlete", deloadMin: 4, deloadMax: 12 }).map(function (p) {
+      return p.msg;
+    });
   }
 
   /** Sun…Sat, in the owner's own words. */
@@ -13745,8 +13852,8 @@ tryRestoreAdminSession();
       form.monthlyAmount = S.program.monthlyAmount || 0;
       form.paymentMethod = S.program.paymentMethod || "";
     }
-    var problems = CI ? CI.validateIntake(form) : [];
-    if (problems.length) { el("createErr").textContent = problems.join(" "); return; }
+    var problems = (CI ? CI.validateIntake(form) : []).concat(S.blockMode ? athleteSchedProblems() : []);
+    if (problems.length) { intakeGapsPopup(intakeGapRows(problems)); return; }
     var btn = el("saveIntakeBtn");
     btn.disabled = true;
     api({
@@ -13792,6 +13899,37 @@ tryRestoreAdminSession();
     return { equipmentList: list };
   }
 
+  /**
+   * WHAT IS MISSING, AND WHERE — the same popup every questionnaire ends on (owner,
+   * 2026-11-30). The library's messages are the rules; this only says which tab asks each.
+   */
+  function intakeGapRows(problems) {
+    var tabs = intakeDefs();
+    var idx = function (id) {
+      for (var i = 0; i < tabs.length; i++) if (tabs[i].id === id) return i;
+      return -1;
+    };
+    var where = function (msg) {
+      if (/name is required|payment/i.test(msg)) return "profile";
+      if (/equipment|running route|metres|station/i.test(msg)) return "equipment";
+      if (/age range|ability|group|population|kind of group/i.test(msg)) return "population";
+      return "schedule";
+    };
+    return problems.map(function (msg) {
+      var i = idx(where(msg));
+      if (i < 0) i = iStep;
+      return { step: i, tab: (tabs[i] && tabs[i].label) || "", msg: msg };
+    });
+  }
+  function intakeGapsPopup(rows) {
+    var card = el("intakeCard");
+    if (!card) return;
+    var old = card.querySelector(".sched-popup.gaps");
+    if (old) old.parentNode.removeChild(old);
+    if (!rows || !window.SchedulePane) return;
+    card.insertAdjacentHTML("beforeend", window.SchedulePane.gapsHtml(rows, "siGapsClose"));
+  }
+
   function submitIntake() {
     el("createErr").textContent = "";
     var CI = window.CLIENT_INTAKE;
@@ -13803,8 +13941,8 @@ tryRestoreAdminSession();
       form.monthlyAmount = S.program.monthlyAmount || 0;
       form.paymentMethod = S.program.paymentMethod || "";
     }
-    var problems = CI ? CI.validateIntake(form) : [];
-    if (problems.length) { el("createErr").textContent = problems.join(" "); return; }
+    var problems = (CI ? CI.validateIntake(form) : []).concat(S.blockMode ? athleteSchedProblems() : []);
+    if (problems.length) { intakeGapsPopup(intakeGapRows(problems)); return; }
     var btn = el("createBtn");
     btn.disabled = true;
     if (S.blockMode) {
@@ -13950,16 +14088,7 @@ tryRestoreAdminSession();
     if (el("inACompetitor")) {
       el("inACompetitor").addEventListener("change", syncAthleteImproveVisibility);
     }
-    if (el("inADiffer")) {
-      el("inADiffer").addEventListener("change", function () {
-        renderAthletePerDayMinutes(null, null, 0);
-      });
-    }
-    if (el("inADays")) {
-      el("inADays").addEventListener("change", function () {
-        renderAthletePerDayMinutes(null, null, 0);
-      });
-    }
+
     el("inSessions").addEventListener("input", function () {
       if (el("inSessionsDiffer").checked) buildSessionBoxes();
     });
