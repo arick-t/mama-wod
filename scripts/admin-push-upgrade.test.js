@@ -71,10 +71,9 @@ ok("admin action API", snap.includes('action === "admin_push_upgrade_offer"'));
 ok("athlete pull API", snap.includes('action === "athlete_pull_push_offer"'));
 ok("athlete resolve API", snap.includes('action === "athlete_resolve_push_offer"'));
 ok("preserve pending on snapshot write", snap.includes("pendingPushUpgrade: existing.pendingPushUpgrade"));
-ok("client pull helper", index.includes("pprogMaybePullPushUpgradeOffer"));
-ok("client accept helper", index.includes("pprogAcceptPushUpgradeOffer"));
-ok("client card html", index.includes("pprog-push-upgrade-card"));
-ok("client sends offer id", index.includes("pushUpgradeOfferId"));
+/* 24.2: the client half of the push offer lived in the in-app coach, deleted from index.html.
+   The public app never talks to the admin (24.1), so it must not come back. */
+ok("the public app carries no push-offer client", !/pprogMaybePullPushUpgradeOffer|pprogAcceptPushUpgradeOffer|pprog-push-upgrade-card|pushUpgradeOfferId/.test(index));
 ok("personal-coach verifies offer", pc.includes("adminPushOfferVerified"));
 ok("personal-coach push prompt", pc.includes("pushUpgradeMode"));
 ok("cost caps respect admin push", caps.includes("adminPushOfferVerified"));

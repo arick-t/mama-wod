@@ -57,26 +57,27 @@ ok("every tab button has a pane", JSON.stringify(btnIds) === JSON.stringify(pane
 ok("there are exactly four tabs", btnIds.length === 4);
 ok("the four are browse/workout/sources/about", JSON.stringify(btnIds) === JSON.stringify(["about", "browse", "sources", "workout"]));
 
-/* --- no coach code can run at boot ------------------------------------- */
-
-ok("the gate flag is off", /var PPROG_TAB_ENABLED = false;/.test(index));
-ok("the coach boot returns immediately", /function initPprogUi\(\) \{\s*\/\*[\s\S]*?\*\/\s*if \(!PPROG_TAB_ENABLED\) return;/.test(index));
-ok("the resume pull is gated too", /pprogPullAdminChangesOnResume[\s\S]{0,300}if \(!PPROG_TAB_ENABLED\) return;/.test(index));
-/* showTab rewrites the name but the caller's variable stays "pprog" — the follow-up
-   that relied on that would have run against a deleted pane. */
-ok("the landing block no longer runs coach follow-up", !/if \(tab === "pprog"\)/.test(index));
-ok("the landing block explains why", /stays "pprog"/.test(index));
+/* --- no coach code is left at all (24.2) ---------------------------------
+ * 21.7 hid the coach behind a flag; 24.1 shut its doors to the admin and the brain; 24.2
+ * deleted it, about 9,000 lines. The guard is no longer "the boot returns early" but "there is
+ * nothing to boot": no gate flag, no boot function, no coach library loaded. */
+ok("the gate flag is gone with what it guarded", !/PPROG_TAB_ENABLED/.test(index));
+ok("there is no coach boot", !/function initPprogUi\(/.test(index));
+ok("no coach function is left", !/function \w*[Pp]prog\w*\(/.test(index));
+ok("the app loads no coach library",
+  !/lib\/(pprog-display|normalize-pprog-block|coach-intake-sync-contract|admin-day-edit)\.js/.test(index));
+ok("the old day arrows and finish sheet are gone", !/id="pprogDayNavPrev"|id="pprogFinishOverlay"/.test(index));
 
 /* --- the aggregator is the app now ------------------------------------ */
 
 ok("browse is the active pane", /<div class="tab-content active" id="browse-tab">/.test(index));
 ok("browse is the active button", /<button class="tab-btn active" id="tab-browse"/.test(index));
-ok("the default landing is browse", /\? "pprog" : "browse"/.test(index) === false || /PPROG_TAB_ENABLED \? "pprog" : "browse"/.test(index));
 
 /* --- old links must redirect, not dead-end (g.3) --------------------- */
 
-ok("an old ?tab=pprog link is still accepted", /allowed = \{ pprog: 1/.test(index));
-ok("showTab redirects it to browse", /if \(name === "pprog" && !PPROG_TAB_ENABLED\) \{\s*name = "browse";/.test(index));
+ok("an unknown tab, an old ?tab=pprog included, lands on the workouts",
+  /var allowed = \{ browse: 1, workout: 1, sources: 1, about: 1 \};/.test(index) &&
+    /if \(!tab \|\| !allowed\[tab\]\) tab = "browse";/.test(index));
 ok("the reason is written down", /must redirect, not dead-end/.test(index));
 
 /* --- minimum version check (g.4) ------------------------------------ */

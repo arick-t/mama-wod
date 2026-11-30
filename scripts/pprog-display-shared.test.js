@@ -97,9 +97,9 @@ const brick = PprogDisplay.renderBrickView({
 });
 ok("brick view combines cal + card", /pprog-cal/.test(brick) && /pprog-day-card/.test(brick));
 
-ok("app loads pprog-display.js", /pprog-display\.js/.test(index));
-ok("app cal wrapper uses PprogDisplay", /PprogDisplay\.renderCalHtml/.test(index));
-ok("app day card wrapper uses PprogDisplay", /PprogDisplay\.renderDayCardHtml/.test(index));
+/* 24.2: the in-app coach was deleted from index.html, so the app no longer loads the shared
+   display at all. The admin and client.html still do, and are checked here. */
+ok("the public app no longer loads the coach display", !/pprog-display\.js/.test(index) && !/PprogDisplay\./.test(index));
 ok("admin loads pprog-display.js", /pprog-display\.js/.test(admin));
 ok("admin uses renderBrickView", /PprogDisplay\.renderBrickView/.test(admin));
 ok("admin normalizes on load", /NormalizePprogBlock\.normalize/.test(admin));
@@ -107,9 +107,9 @@ ok("admin normalizes on load", /NormalizePprogBlock\.normalize/.test(admin));
    pushed snapshots and pulled admin edits has been off since 21.7; in 24.1 its doors were
    shut and their helpers removed. Inverted rather than deleted, so re-opening a door fails
    the suite and says why. */
-ok("T3 retired: the snapshot sender is shut", /function pushAdminSnapshot\(store\) \{\s*\/\* 24\.1: retired/.test(index));
+ok("T3 retired: the snapshot sender is gone with the coach (24.2)", !/function pushAdminSnapshot\(/.test(index));
 ok("T3 retired: no snapshot URL in the app", !/function pprogAdminSnapshotUrl/.test(index));
-ok("T4 pendingAdminDayEdit wired", /pendingAdminDayEdit/.test(admin) && /pprogApplyPendingAdminDayEdit/.test(index) && !/adminPprogReviseDay/.test(admin));
+ok("T4 pendingAdminDayEdit wired in the admin", /pendingAdminDayEdit/.test(admin) && !/adminPprogReviseDay/.test(admin));
 ok("admin local day edit UI", /allowEdit:\s*true/.test(admin) && /adminPprogStartEdit/.test(admin) && /pprog-edit-btn/.test(admin));
 ok("admin save day hook no LLM", /function adminPprogEditSave/.test(admin) && /admin_save_day/.test(admin) && !/generate_week_detail|revise_day/.test(admin.slice(admin.indexOf("function adminPprogEditSave"), admin.indexOf("function changeBlockMonth"))));
 ok("pending parts copy has a space after Session pending", /Session pending\.<\/strong> Overview/.test(fs.readFileSync(path.join(root, "lib", "pprog-display.js"), "utf8")));

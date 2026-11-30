@@ -2,7 +2,7 @@
  * The equipment catalogue - the list, and the two promises around it.
  * Run: node scripts/equipment-catalog.test.js
  *
- * PROMISE 1 - the browse filter does not move. The list was extracted from index.html on
+ * PROMISE 1 (retired in 24.2, see the end of this file) - the browse filter does not move. The list was extracted from index.html on
  * 2026-09-14 to be shared with the intake and the post-check. LEGACY below is that map as it
  * stood, captured mechanically from the file, and scoreWod walks KEYWORDS in order: a changed
  * key, a changed order or a changed keyword changes every match score an athlete sees. Nothing
@@ -422,12 +422,13 @@ FREE.forEach(function (line) {
    week built on them is not a week without bodyweight work. */
 ok("forty movements need nothing at all", C.BODY_ONLY.length === 40);
 
-/* --- the app reads the shared list and keeps no copy of its own --- */
-ok("the app loads the catalogue", index.indexOf('<script src="lib/equipment-catalog.js"></script>') >= 0);
-ok("the app no longer carries its own copy", !/var EQ = \{[\s\S]*?"BARBELL"/.test(index));
-ok("the app reads KEYWORDS from the catalogue", /var EQ = \(typeof EquipmentCatalog[\s\S]*?KEYWORDS\)/.test(index));
-ok("the app reads the free movements from the catalogue", /var EQ_BODY_ONLY = \(typeof EquipmentCatalog[\s\S]*?BODY_ONLY\)/.test(index));
-ok("the catalogue tag comes before the script that uses it", index.indexOf('lib/equipment-catalog.js') < index.indexOf("function scoreWod"));
+/* --- the app no longer uses the list at all (24.2) ---
+ * PROMISE 1 protected the app's equipment match score. 24.2 found, by call graph, that nothing in
+ * the app had called scoreWod since the old find-a-workout screen left: it was kept alive only by
+ * a comment naming it. It was deleted with the old coach, and the app stopped loading the
+ * catalogue. LEGACY and KEYWORDS above still hold, for the intake and the post-check. */
+ok("the app no longer loads the catalogue", index.indexOf("lib/equipment-catalog.js") < 0);
+ok("and keeps no copy of it either", !/var EQ = \{[\s\S]*?"BARBELL"/.test(index) && !/function scoreWod\(/.test(index));
 
 console.log("\nequipment catalogue: all good");
 

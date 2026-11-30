@@ -483,7 +483,8 @@ ok("the admin label and the badge say the same number", adminVersionAgrees(admin
 var wiredCoach = (adminHtml.match(/LIVE_COACH_VERSION = "([\d.]+)"/) || [])[1];
 var appCoach = (index.match(/COACH_VERSION = "([\d.]+)"/) || [])[1];
 ok("the admin names a coach version", /^\d+(\.\d+)*$/.test(wiredCoach || ""));
-ok("and the app names the same one", !!appCoach && appCoach === wiredCoach);
+/* 24.2: the coach left the public app; the app names no coach at all now. */
+ok("and the app names none", !appCoach);
 ok(
   "admin shows Admin + Coach versions",
   /Admin \d+\.\d+/.test(adminHtml) &&
@@ -549,11 +550,11 @@ ok("claim uses adminApiUrl", /function adminApiUrl/.test(claimHtml) && /adminApi
 ok("admin hides FAB during intake", /admin-intake-open/.test(adminHtml) && /setAdminIntakeModalOpen/.test(adminHtml) && /adminChatFabWrap[\s\S]*hidden/.test(adminHtml));
 ok("admin recovery nested under Yes", /pprog-fixed-recovery-branch/.test(fixedJs) && /Under Yes/.test(fixedJs));
 ok("admin recovery no Thu default", /activeRecoveryDay:\s*""/.test(fixedJs));
-ok("phone recovery nested under Yes", /pprog-fixed-recovery-branch/.test(index));
+/* 24.2: the in-app coach was deleted from index.html. */
+ok("the app has no intake questionnaire of its own", !/pprog-fixed-recovery-branch/.test(index));
 ok("snapshot delete uses tombstone", /tombstone/.test(snap) && /isDeletedSnapshot/.test(snap));
 ok("handoff package does not pre-accept legal", /pendingAthleteLegal:\s*true/.test(handoff) && /legalAcceptedVersion:\s*0/.test(handoff));
-ok("app gates plan until legal", /pendingAthleteLegal/.test(index) && /pprogEnsureLegalAccepted/.test(index));
-ok("phone skills picker unchanged all handler", /pprogSkillsCheckboxChange/.test(index));
+ok("the app holds no plan to gate", !/pprogEnsureLegalAccepted|pprogSkillsCheckboxChange/.test(index));
 ok("fixed intake uses shared packet", /buildFixedIntakePrompt/.test(fixedJs));
 ok("handoff stores intakeProfile", /intakeProfile/.test(handoff));
 ok("handoff rejects stub block", /currentBlock required/.test(handoff));
@@ -561,14 +562,13 @@ ok("handoff requires FIXED packet", /fixedIntakePacket required/.test(handoff));
 ok("handoff autoCreateLink", /autoCreateLink/.test(handoff));
 ok("phone package applies intake", /applyIntakeProfileToPhoneStore/.test(handoff));
 ok("snapshot allows intakeProfile", /"intakeProfile"/.test(snap) || /intakeProfile/.test(snap));
-ok("app loads sync contract", /coach-intake-sync-contract\.js/.test(index));
-ok("app loads normalize block lib", /normalize-pprog-block\.js/.test(index));
+ok("the app loads neither coach library", !/coach-intake-sync-contract\.js|normalize-pprog-block\.js/.test(index));
 /* 24.1 (owner, 2026-11-29): the public app never talks to the admin. The in-app coach that
    pushed snapshots and pulled admin edits has been off since 21.7; in 24.1 its doors were
    shut and their helpers removed. Inverted rather than deleted, so re-opening a door fails
    the suite and says why. */
 ok("the app no longer pushes an intake to the admin", !/intakeProfile: intakeProfile/.test(index));
-ok("app shared packet path", /CoachIntakeSync\.buildFixedIntakePrompt/.test(index));
+ok("the app builds no intake packet", !/CoachIntakeSync\./.test(index));
 /* The reclaim flag travelled inside the snapshot push, which 24.1 shut; the rule that the
    app never mints a fresh identity still holds. */
 ok(
@@ -582,7 +582,7 @@ ok(
     /declarationAcceptedAt/.test(fs.readFileSync(path.join(root, "lib", "admin-intake-complete-mail.js"), "utf8"))
 );
 ok("phone package does not pre-mark join mail", /intakeNotifySent:\s*false/.test(handoff) && /Join mail waits/.test(handoff));
-ok("app join mail requires Terms", /if \(!store\.legalAcceptedAt\) return/.test(index));
+ok("the app sends no join mail", !/sendAdminIntakeCompleteMail|legalAcceptedAt/.test(index));
 ok("admin remembers session token not password", /pw-remember/.test(adminHtml) && /persistAdminSession/.test(adminHtml) && /tryRestoreAdminSession/.test(adminHtml) && /dw_admin_session/.test(adminHtml) && /clearLegacyAdminPasswordStore/.test(adminHtml));
 /* ------------------------------------------------------------------------
  * THE POLL MUST NOT COST THE WHOLE LIST.
@@ -626,18 +626,14 @@ ok(
 ok("snapshot size fits full brick", /MAX_SNAPSHOT_BYTES = 256 \* 1024/.test(snap));
 ok("admin_save_day pendingAdminDayEdit", /admin_save_day/.test(snap) && /pendingAdminDayEdit/.test(snap) && /function adminPprogEditSave/.test(adminHtml));
 ok("admin edit pencil wired", /allowEdit:\s*true/.test(adminHtml) && /pprog-edit-btn/.test(adminHtml));
-ok("T4 pull on existing offer", /pendingAdminDayEdit/.test(snap) && /athlete_pull_push_offer/.test(snap) && /pprogApplyPendingAdminDayEdit/.test(index));
-ok("fill all missing weeks", /Fill every week that still lacks real parts/.test(index));
-ok("push snapshot after week fill", /pprogPushAdminSnapshotDebounced\(s2, "week_fill"\)/.test(index));
+ok("T4 pull on existing offer", /pendingAdminDayEdit/.test(snap) && /athlete_pull_push_offer/.test(snap));
+ok("the app neither fills weeks nor pushes snapshots (24.2)", !/Fill every week that still lacks real parts|pprogPushAdminSnapshotDebounced/.test(index));
 ok(
   "snapshot reclaim same id",
   /snapshot_reclaim/.test(snap) && /allowUnboundBind/.test(snap)
 );
-ok(
-  "fresh Terms each new intake sitting",
-  /pprogRequireFreshLegalForNewIntakeSitting/.test(index) &&
-    /intakeSittingLegalOk/.test(index)
-);
+/* 24.2: the intake sitting was in-app; Terms are signed on client.html now. */
+ok("the app has no intake sitting", !/pprogRequireFreshLegalForNewIntakeSitting|intakeSittingLegalOk/.test(index));
 /* 24.1: the device no longer sends it (the snapshot push is shut); the server still accepts it. */
 ok(
   "admin gets declarationAcceptedAt from device",
@@ -655,33 +651,29 @@ ok(
  * uses: a number, and a tick box for the case a number cannot say it ("45 minutes, but
  * Friday can be 90").
  *
- * THREE files hold this questionnaire and all three have to agree.
+ * THREE files held this questionnaire and all three had to agree. Since 24.2 the athlete's
+ * copy is gone with the in-app coach, so two remain: the contract and the admin's.
  * --------------------------------------------------------------------- */
 const contractSrc = fs.readFileSync(path.join(root, "lib", "coach-intake-sync-contract.js"), "utf8");
 
 ok("the contract has eight steps, not nine", /"skills",\s*\n\s*"injuries",/.test(contractSrc));
 ok("there is no limits step left", !/"limits",/.test(contractSrc));
 ok("the admin's copy has no limits step", !/key === "limits"/.test(fixedJs));
-ok("the athlete's copy has no limits step either", !/key === "limits"/.test(index));
 
 /* The number, asked identically on both sides. */
 ok("the admin asks how long a session is", /id="adm-fx-minutes" type="number" min="20" max="120"/.test(fixedJs));
-ok("the athlete is asked the same", /id="pprog-fx-minutes" type="number" min="20" max="120"/.test(index));
 ok("the admin has the different-times box", /id="adm-fx-times-differ"/.test(fixedJs));
-ok("the athlete has it too", /id="pprog-fx-times-differ"/.test(index));
-ok("ticking it reveals the text, on both", /function adminFixedToggleTimes/.test(fixedJs) && /function pprogFixedToggleTimes/.test(index));
+ok("ticking it reveals the text", /function adminFixedToggleTimes/.test(fixedJs));
 
 /* An answer nobody gave must not be kept: text under an unticked box is discarded. */
 ok("the admin drops text when the box is unticked", /intakeState\.sessionTimesDiffer && limEl/.test(fixedJs));
-ok("so does the athlete", /store\.sessionTimesDiffer && limEl/.test(index));
 
 /* And it is refused rather than guessed, exactly as the studio intake refuses it. */
 ok("the admin refuses a session with no length", /How long is a session\?/.test(fixedJs));
-ok("the athlete is refused too", /How long is a session\?/.test(index));
+ok("and the athlete's old copy is gone from the app (24.2)", !/pprog-fx-minutes|pprogFixedToggleTimes/.test(index));
 
 /* The point of asking: the coach has to be told. */
 ok("the length reaches the coach's packet", /SESSION LENGTH:/.test(contractSrc));
-ok("and the athlete's own prompt", /"Session length: "/.test(index));
 ok("it travels with the rest of the intake", /"sessionMinutes",/.test(contractSrc));
 ok("and onto the phone package", /pkg\.sessionMinutes = p\.sessionMinutes/.test(contractSrc));
 

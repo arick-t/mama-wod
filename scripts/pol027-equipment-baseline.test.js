@@ -59,8 +59,11 @@ ok(
    the number goes stale, and the badge then lies about which brain is serving. Assert
    the app and the API name the SAME coach (owner, after the admin badge sat at 5.1 for
    two releases). */
-ok("the app and the API name the same coach", (function () {
-  var a = (index.match(/COACH_VERSION = "([\d.]+)"/) || [])[1];
+/* 24.2: the coach left the public app, so the agreement that matters is the admin's badge,
+   which is where the coach lives now. */
+ok("the admin and the API name the same coach", (function () {
+  var admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
+  var a = (admin.match(/LIVE_COACH_VERSION = "([\d.]+)"/) || [])[1];
   var b = (pc.match(/COACH_VERSION = "([\d.]+)"/) || [])[1];
   return !!a && a === b;
 })());
@@ -74,7 +77,7 @@ ok("generic anti pattern-dominance", /single-pattern dominance|pattern coverage 
 ok("weekly lunge + wall coverage", /lunge-family/i.test(rules) && /wall-sit|wall pattern/i.test(rules));
 ok("no movement-specific thruster anti-spam wording", !/do not thruster-spam|avoid thruster-spam|no thruster-spam/i.test(rules + pc));
 ok("trainingSetup in programming memory", /trainingSetup: profile\.trainingSetup/.test(pc));
-ok("trainingSetup in athlete payload", /trainingSetup: s\.trainingSetup/.test(index));
+/* 24.2: the athlete payload was built by the in-app coach, deleted from index.html. */
 ok("generate_block no barbell DL steer", !/Deadlift then Front Squat/i.test(pc));
 
 /* Chat path must not get the full grammar table via a dedicated chat inject */

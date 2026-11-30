@@ -175,10 +175,12 @@ function testBlockLengthIsFourWeeks() {
     "the deload week is taken from the request, not assumed",
     /NAMED IN THE REQUEST/.test(pcSrc) && /NEVER add a fifth/.test(pcSrc)
   );
+  /* 24.2: the block retry lived in the in-app coach, which was deleted from index.html. Bricks
+     are built only from the admin now, and the five-week guard above covers the brain itself. */
   ok(
-    "the block retry asks the coach for four weeks",
-    /Return only a full BLOCK_JSON with exactly 4 weeks now/.test(app),
-    "the retry instruction is asking for a week count the brick no longer has"
+    "the public app no longer asks the brain for a block at all",
+    !/BLOCK_JSON/.test(app),
+    "a block instruction is back in the public app"
   );
 }
 
@@ -329,10 +331,8 @@ function testSameBrickWeekContinuity() {
     /NO PRIOR-WEEK DATA WAS SENT/.test(src) &&
       /do not guess what the earlier weeks contained/i.test(src) &&
       /claim continuity you cannot see/i.test(src));
-  ok("the app sends the earlier weeks of the brick",
-    /priorWeeks: \(\(store\.currentBlock && store\.currentBlock\.weeks\) \|\| \[\]\)\.slice\(0, wi\)/.test(
-      fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8")
-    ));
+  /* 24.2: "the app sends the earlier weeks" was an in-app coach request; the in-app coach was
+     deleted from index.html. The admin's own week fill is guarded in the admin tests. */
 }
 
 /* The coach is told the WARM-UP packet line exists, in its own description of what a fixed-intake

@@ -280,12 +280,10 @@ function testStaticRegressions() {
   ok("POL-COST-010 in synced policy js", policy.includes("POL-COST-010"));
   ok("sessionDate wording in POL-COST-003", policyMd.includes("sessionDate"));
 
-  ok("client sessionDate helper", idx.includes("function pprogSessionDateForDay"));
-  ok("client monthly cap 40", idx.includes("PPROG_COST_MONTHLY_CAP = 40"));
-  ok("client daily cap 2", idx.includes("PPROG_COST_DAILY_CAP = 2"));
-  ok("revise_day sends sessionDate", /action:\s*"revise_day"[\s\S]{0,200}sessionDate/.test(idx));
-  ok("COST_CAP friendly errors", idx.includes("COST_CAP_DAILY") && idx.includes("COST_CAP_MONTHLY"));
-  ok("fill every week that lacks real parts", idx.includes("Fill every week that still lacks real parts"));
+  /* 24.2: the in-app coach was deleted from index.html, so its client-side counters went with
+     it. The caps themselves are enforced on the server (lib/coach-cost-caps.js, above), which
+     is the only guard that ever counted: the public app can no longer call the brain at all. */
+  ok("the public app carries no coach cost counters", !idx.includes("PPROG_COST_") && !/action:\s*"revise_day"/.test(idx));
   ok("cost lib not under /api", !fs.existsSync(path.join(root, "api/coach-cost-caps.js")));
   ok("cost lib under lib/", fs.existsSync(path.join(root, "lib/coach-cost-caps.js")));
   ok("no premature comment close in cost lib", !costLib.includes("generate_*/revise_*"));
@@ -313,12 +311,8 @@ function testStaticRegressions() {
     "the app header carries a real version, 21.3 or later",
     !!subM && (subMajor > 21 || (subMajor === 21 && subMinor >= 3))
   );
-  /* Same rule as the API's: a number, compared as a number. */
-  const appCoachVer = (idx.match(/COACH_VERSION = "([\d.]+)"/) || [])[1] || "0";
-  ok("the app names the same kind of coach version", /^\d+(\.\d+)*$/.test(appCoachVer));
-  ok("2.2 or later", parseFloat(appCoachVer) >= 2.2);
-  /* And the two sides agree — a mismatch here is how the header lies about the brain. */
-  ok("the app and the API name the same coach", appCoachVer === coachVer);
+  /* 24.2: the app no longer names a coach version — the coach is not part of it. */
+  ok("the app names no coach version", !/COACH_VERSION = /.test(idx));
 }
 
 function testModulesLoad() {

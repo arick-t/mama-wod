@@ -7,7 +7,10 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.join(__dirname, "..");
-const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
+/* 24.2: these helpers were deleted from index.html with the in-app coach. The admin keeps its
+   own copy and is the only page that renders a coach's session now, so the same checks run
+   against it. The name stays "index" to keep every assertion below byte for byte. */
+const index = fs.readFileSync(path.join(root, "admin.html"), "utf8");
 const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
 const rules = fs.readFileSync(
   path.join(root, "experiments/personal-coach/coach-policy-rules.md"),
