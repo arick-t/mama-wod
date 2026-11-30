@@ -18,6 +18,7 @@ const { applyCors } = require("../../../lib/cors-allowlist");
 const {
   getCreditEstimate,
   setManualBalance,
+  resetCalibration,
   flushPendingSpend,
   BILLING_URL,
 } = require("./admin-credit-estimate");
@@ -70,6 +71,13 @@ module.exports = async function handler(req, res) {
 
   if (action === "get" || action === "get_credit") {
     return res.status(200).json(await publicMeta());
+  }
+
+  /* The owner's own "forget the learning" — the estimate goes back to the price list and the
+     balance he entered is untouched (2026-11-30). */
+  if (action === "reset_calibration") {
+    const credit = await resetCalibration();
+    return res.status(200).json(Object.assign(await publicMeta(), { credit: credit }));
   }
 
   if (action === "set_credit") {

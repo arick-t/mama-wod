@@ -520,36 +520,26 @@ ok("the stale untick instruction is gone", !/Untick if the place has something e
 ok("there is no equipment dropdown left", page.indexOf('id="inEquip"') < 0);
 ok("no select element survives on the equipment tab", !/<select id="inEquip/.test(page));
 
-/* Tab 3 — a checkbox picks the mode, and each mode reveals its own follow-ups */
-/* NOTHING is pre-ticked on this tab (owner, 2026-09-01): landing on it should present a
-   decision, not an answer already filled in. */
-ok("the session-count mode is a checkbox", /id="inSchedCount" type="checkbox" data-pick="sched">/.test(page));
-ok("the full weekly plan is its own checkbox", /id="inSchedWeekly" type="checkbox" data-pick="sched">/.test(page));
-ok("neither schedule mode is pre-ticked", !/data-pick="sched" checked/.test(page));
-ok("the deload is the third top-level choice", /id="inDeload" type="checkbox">/.test(page));
-ok("the deload is not pre-ticked either", !/id="inDeload" type="checkbox" checked/.test(page));
-/* A mode the owner did not choose must never be inferred. */
-ok(
-  "no schedule mode is invented when neither is ticked",
-  page.indexOf('el("inSchedWeekly").checked') >= 0 && /:\s*"",/.test(page)
-);
+/* Tab 3 — A STUDIO IS SOLD A NUMBER OF SESSIONS, and that is the whole schedule (owner,
+   2026-11-30: "מהיום אנחנו מייצרים תוכניות סטודיו לפי כמות אימונים בלבד"). What stays:
+   the number, and "the sessions differ" — the fixed weekly preset. No weekly plan, no rest
+   days, no weekday emphases. */
+ok("the number of sessions is asked directly", /<span>Number of sessions per week<\/span>\s*<input id="inSessions"/.test(page));
+ok("the full weekly plan is gone", !/id="inSchedWeekly"/.test(page) && !/id="inWeeklyWrap"/.test(page));
+ok("rest days are gone from the studio", !/id="inRestDays"/.test(page) && !/Include rest days in the plan/.test(page));
+ok("weekday emphases are gone too", !/id="inEmphasis"/.test(page));
+ok("the form always says sessions", /scheduleMode: "session_count",\s*sessionsPerWeek: sessions,/.test(page) && /includeRestDays: false,/.test(page));
+ok("the deload stays a tick", /id="inDeload" type="checkbox">/.test(page));
+ok("the deload is not pre-ticked", !/id="inDeload" type="checkbox" checked/.test(page));
 
-/* HIERARCHY: each follow-up is indented under the choice it belongs to, and hidden
-   until that choice is made. Flat, they read as four unrelated questions. */
+/* HIERARCHY: "the sessions differ" is a follow-up of the number, indented under it. */
 ok("follow-ups are visually indented", /class="sub-branch"/.test(page));
 ok("the indent is a real rule, not whitespace", /\.sub-branch\{[^}]*border-inline-start/.test(page));
-ok(
-  "'the sessions differ' is a sub-question of the session count",
-  /id="inDifferWrap" class="sub-branch" hidden/.test(page)
-);
-ok(
-  "the weekly follow-ups are sub-questions of the weekly plan",
-  /id="inWeeklyWrap" class="sub-branch" hidden/.test(page)
-);
-ok(
-  "the weekday rows are a sub-question of the emphases",
-  /id="inWeekDays" class="sub-branch" hidden/.test(page)
-);
+ok("'the sessions differ' sits under the session count", /id="inDifferWrap" class="sub-branch">/.test(page));
+/* And the brain is told: every session is a session — no rest, no date rule. */
+ok("the studio packet forbids rest days",
+  /NO REST DAYS: write exactly/.test(fs.readFileSync(path.join(root, "lib", "client-intake.js"), "utf8")));
+
 /* ------------------------------------------------------------------------
  * A programme sold by the SESSION is drawn as sessions, not as a week.
  *
@@ -585,43 +575,18 @@ ok("and a block is drawn at its own width", /function colsForGroup\(g\)/.test(ca
 ok("the circle carries the session number", /var dateNum = bySession/.test(calSrc));
 ok("and the weekday calendar is unchanged when nobody asks", /: 7;/.test(calSrc));
 
-/* Rest days say WHICH days, in the same row of seven the emphases use. */
-ok("ticking rest days opens a week", /id="inRestDaysWrap" class="sub-branch" hidden/.test(page));
-ok("it is the same seven-column row", /id="inRestDayRow" class="emph-days"/.test(page));
-ok("it appears only when rest days are on", page.indexOf('el("inRestDaysWrap").hidden = !restOn') >= 0);
-ok("the days are read back from the form", /function restDaysFromForm/.test(page));
-ok("and sent with the intake", /restDays: restDaysFromForm\(\)/.test(page));
-ok("the owner is asked which days", /Tick the days that are rest days/.test(page));
-
-/* The owner's order, 2026-09-01: the shape of the week first, the rest day under it.
-   Reading the source positions is the only way to pin an order. */
-ok(
-  "the emphases come before the rest days",
-  page.indexOf('id="inEmphasis"') < page.indexOf('id="inRestDays"')
-);
-/* Seven columns of equal width — a week should look like a week, not seven stacked
-   rows the height of a screen. */
-ok("the week is one row of seven", /\.emph-days\{display:grid;grid-template-columns:repeat\(7,1fr\)/.test(page));
-ok("the day chips are a grid cell each", /class="emph-day"/.test(page));
-ok("there are no tall day rows left", !/class="emph-row"/.test(page));
-/* A note box one seventh of a screen wide cannot be written in, so it opens under the
-   row and carries its day's name. */
-ok("the note opens under the row", /id="inEmRow-/.test(page));
-ok("the note is named by its day", /\.emph-note\{display:grid;grid-template-columns:54px 1fr/.test(page));
-ok("ticking a day reveals its note", page.indexOf("row.hidden = !box.checked") >= 0);
-/* On a phone seven columns are unreadable. */
-/* The screen's rules are scoped under #clientScreen now, so it can share a file with
-   the athlete side without restyling it. */
-ok("the phone gets four columns", /#clientScreen \.emph-days\{grid-template-columns:repeat\(4,1fr\)/.test(page));
-ok("neither branch shows before a mode is picked", page.indexOf('el("inDifferWrap").hidden = !byCount') >= 0);
-ok("the weekly branch needs the weekly box", page.indexOf('el("inWeeklyWrap").hidden = !byWeek') >= 0);
-ok("with no mode picked the owner is told to pick", /Pick how the place trains/.test(page));
+/* 2026-11-30: rest days, weekday emphases and the "pick a mode" choice left the studio card
+   with the weekly plan (owner: "לפי כמות אימונים בלבד"). The week rows survive only for
+   the blank client's own calendar, so their style stays. */
+ok("the studio asks no rest days", !/id="inRestDaysWrap"/.test(page) && !/Tick the days that are rest days/.test(page));
+ok("and no weekday emphases", !/id="inEmphasis"/.test(page));
+ok("there is no mode to pick any more", !/Pick how the place trains/.test(page) && !/el\("inSchedWeekly"\)/.test(page));
+ok("the week is one row of seven where it is still drawn", /\.emph-days\{display:grid;grid-template-columns:repeat\(7,1fr\)/.test(page));
 ok("there is no schedule dropdown left", !/<select id="inSchedMode/.test(page));
 ok("the session count sits next to it", /id="inSessions" type="number" min="1" max="7"/.test(page));
 /* Empty on purpose — the owner types the number, nothing is guessed for a client. */
 ok("the count box starts empty", /id="inSessions" type="number" min="1" max="7" value=""/.test(page));
-ok("the count box is inline with the checkbox", /class="inline-num"/.test(page));
-ok("the count disappears in weekly mode", page.indexOf('el("inSessions").hidden = !byCount') >= 0);
+ok("the count box is inline with its label", /class="inline-num"/.test(page));
 /* Beside its label, not shoved to the far edge, and big enough for two digits. */
 ok("the count box sits next to its label", /\.inline-num\{[^}]*margin-inline-start:14px/.test(page));
 ok("the count box is enlarged", /\.inline-num\{[^}]*font-size:19px/.test(page));
@@ -663,21 +628,11 @@ ok("the hidden attribute actually hides, whatever the display rule", /\[hidden\]
 ok("the boxes are built from the session count", /function buildSessionBoxes/.test(page));
 ok("changing the count rebuilds the boxes", page.indexOf('el("inSessions").addEventListener("input"') >= 0);
 ok("existing text is carried over on rebuild", /prev\[j\]/.test(page));
-ok("the follow-up is hidden in weekly mode", page.indexOf('el("inDifferWrap").hidden = !byCount') >= 0);
-
-/* weekly_schedule → rest days, then standing per-day emphases */
-ok("there is a rest-days checkbox", /id="inRestDays" type="checkbox"/.test(page));
-ok("rest days are OFF by default", !/id="inRestDays" type="checkbox" checked/.test(page));
-ok("off reads as the coach's call", /Rest days are not planned — the coach decides/.test(page));
-ok("there is a standing-emphasis checkbox", /id="inEmphasis" type="checkbox"/.test(page));
-ok("emphases are described as repeating weekly", /repeats every\s*\n?\s*week/.test(page));
-ok("the owner's own example is used", /partner workouts/.test(page));
-ok("ticking a day reveals its note", /function syncEmphasisRow/.test(page));
-ok("the note row starts hidden", /id="inEmRow-' \+ k \+ '" hidden/.test(page));
-ok("the day rows are delegated, since they are rebuilt", /data-emph/.test(page));
-ok("the days come from the shared definition", /CI\.DAY_KEYS/.test(page) && /CI\.DAY_LABELS/.test(page));
-/* An unticked day with leftover text must not quietly become an emphasis. */
-ok("only a ticked day contributes a note", /box && box\.checked && txt/.test(page));
+/* 2026-11-30: there is no weekly mode to hide it in — the studio trains by sessions only, so
+   "the sessions differ" is always offered under the count, with no rest days and no weekday
+   emphases anywhere on the card. */
+ok("the follow-up is always there under the count", /id="inDifferWrap" class="sub-branch">/.test(page));
+ok("and nothing weekly is left on the studio card", !/id="inRestDays"/.test(page) && !/id="inEmphasis"/.test(page));
 
 /* The deload lives inside the schedule tab now — one checkbox never warranted a step
    of its own, and it is part of the schedule either way (owner, 2026-09-01). */
@@ -723,7 +678,7 @@ ok("and it travels with the block", /monthlyAmount: el\("inBlockAmount"\)/.test(
 ok("the client still never sees it", /Payment details stay with you/.test(page));
 ok("but equipment is — a rig arrives, a rower breaks", /equipment/.test(page));
 ok("it opens on what the client already answered", /function fillIntakeForm/.test(page));
-ok("including the schedule they are on", /el\("inRestDays"\)\.checked = v\.includeRestDays/.test(page));
+ok("including the sessions they are on", /el\("inSessions"\)\.value = v\.sessionsPerWeek/.test(page) && /el\("inSessionsDiffer"\)\.checked = v\.sessionsDiffer/.test(page));
 ok("a goals answer from before the merge is not lost", /mergedPopulation/.test(page));
 ok("the notes pane is only for the next block", /data-pane="changes"/.test(page));
 ok("the block is created with those answers", /action: "add_block"/.test(page));
@@ -1367,7 +1322,7 @@ const schedPane = page.slice(
   page.indexOf('data-pane="schedule"'),
   page.indexOf('data-pane="population"')
 );
-ok("SESSION LENGTH IS THE FIRST QUESTION ON THE SCHEDULE TAB", schedPane.indexOf("inMinutes") >= 0 && schedPane.indexOf("inMinutes") < schedPane.indexOf("inSchedCount"));
+ok("SESSION LENGTH IS THE FIRST QUESTION ON THE SCHEDULE TAB", schedPane.indexOf("inMinutes") >= 0 && schedPane.indexOf("inMinutes") < schedPane.indexOf("inSessions"));
 ok("and it left the population tab", !/data-pane="population"[\s\S]{0,400}inMinutes"/.test(page));
 
 /* --- one question, one box, and one way out of it ------------------------

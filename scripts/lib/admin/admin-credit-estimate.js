@@ -371,7 +371,11 @@ async function setManualBalance(amountIls, note) {
       const measured = observed / predicted;
       /* Clamped, and blended with what we already knew, so one odd month cannot throw
          the estimate off a cliff. */
-      const clamped = Math.max(0.2, Math.min(20, measured));
+      /* NEVER MORE THAN TWICE, EITHER WAY, from one reading (2026-11-30). Spend this ledger
+         never saw — test runs on the owner's own computer, from the same Google wallet —
+         looked like an estimate eight times too low and taught it to multiply everything
+         by eight. One reading can nudge the estimate; it cannot rewrite it. */
+      const clamped = Math.max(0.5, Math.min(2, measured));
       const before = Number(ledger.calibrationFactor) > 0 ? Number(ledger.calibrationFactor) : 1;
       ledger.calibrationFactor = Math.round((before * 0.5 + clamped * 0.5) * 1000) / 1000;
       ledger.calibrationSamples = (Number(ledger.calibrationSamples) || 0) + 1;
@@ -389,6 +393,20 @@ async function setManualBalance(amountIls, note) {
   }
   await writeRawLedger(ledger);
   memLastFlushAt = Date.now();
+  syncCalibrationFromLedger(ledger);
+  return publicCreditView(ledger);
+}
+
+/**
+ * Forget what the corrections taught: back to the price list (owner, 2026-11-30: "מאשר את
+ * האיפוס"). The balance he entered stays exactly as it is.
+ */
+async function resetCalibration() {
+  const ledger = await readRawLedger();
+  ledger.calibrationFactor = 1;
+  ledger.calibrationSamples = 0;
+  ledger.calibrationNote = "אופס ידנית " + new Date().toISOString().slice(0, 10) + " — חזרה למחירון";
+  await writeRawLedger(ledger);
   syncCalibrationFromLedger(ledger);
   return publicCreditView(ledger);
 }
@@ -460,6 +478,7 @@ module.exports = {
   pickUsageMeta,
   getCreditEstimate,
   setManualBalance,
+  resetCalibration,
   recordCoachUsageSpend,
   recordGeminiResponseSpend,
   flushPendingSpend,

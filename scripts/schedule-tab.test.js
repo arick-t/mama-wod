@@ -173,6 +173,22 @@ ok("SESSIONS: exactly the first three slots", ["sun", "mon", "tue"].every((d) =>
 const withAr = Plan.enforceSchedule(brainWeek, SD.allowedFor({ display: SD.fromAthlete({ sessionsPerWeek: 3, fixedDays: true, trainingDays: ["mon", "thu", "sat"], activeRecoveryPref: "yes", activeRecoveryDays: ["wed"] }) }));
 ok("THREE SESSIONS PLUS RECOVERY IS FOUR DAYS", ["mon", "wed", "thu", "sat"].every((d) => Plan.dayIsWritten(withAr.week.days[d])));
 
+/* A STUDIO (or any plan sold as N sessions): the brain wrote Sun/Mon/Wed/Fri with REST DAY
+   between them — the real answer of 2026-11-30 — and the software moves them into slots 1..4. */
+const studioWeek = { days: {
+  sun: { parts: [{ title: "S1", lines: ["a"] }] }, mon: { parts: [{ title: "S2", lines: ["b"] }] },
+  tue: { parts: [{ title: "REST DAY", lines: ["Rest"] }] }, wed: { parts: [{ title: "S3", lines: ["c"] }] },
+  thu: { parts: [{ title: "REST DAY", lines: ["Rest"] }] }, fri: { parts: [{ title: "S4", lines: ["d"] }] },
+  sat: { parts: [{ title: "REST DAY", lines: ["Rest"] }] } },
+  overview: ["sun", "mon", "tue", "wed", "thu", "fri", "sat"].map((d) => ({ day: d, focus: d === "tue" || d === "thu" || d === "sat" ? "Rest" : "W" })) };
+const compacted = Plan.enforceSchedule(studioWeek, { allowed: ["sun", "mon", "tue", "wed"], compact: true }).week;
+ok("A STUDIO'S FOUR SESSIONS LAND IN SLOTS 1–4, in the brain's order",
+  ["S1", "S2", "S3", "S4"].every((t, i) => compacted.days[["sun", "mon", "tue", "wed"][i]].parts[0].title === t));
+ok("and no rest card is left anywhere", !/REST DAY/.test(JSON.stringify(compacted)));
+const adminSrc = fs.readFileSync(path.join(root, "admin.html"), "utf8");
+ok("the admin build compacts every session-count programme, studios included",
+  /intake\.scheduleMode === "session_count" && sold >= 1 && sold <= 7\) \{\s*return \{ allowed: L\.plan\.DAY_KEYS\.slice\(0, sold\), restCards: false, compact: true \};/.test(adminSrc));
+
 /* The gym: no weekday means the first slots, in the order the brain wrote them. */
 const gw = { days: { mon: { parts: [{ title: "A", lines: ["Squat 3x8"] }] }, wed: { parts: [{ title: "B", lines: ["Row 3x8"] }] }, fri: { parts: [{ title: "C", lines: ["Press 3x8"] }] } } };
 const gSessions = GymBuild.buildBlock(gw, { answers: { sessionsPerWeek: 3, fixedDays: false } });

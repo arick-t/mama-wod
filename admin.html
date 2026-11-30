@@ -6,7 +6,7 @@
 <!-- The back office has no business in a search index. It carried no such tag while
      it was only an athlete admin; now that it also holds paying clients, it says so. -->
 <meta name="robots" content="noindex, nofollow">
-<title>DUCK-WOD Admin · 6.0</title>
+<title>DUCK-WOD Admin · 6.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Heebo:wght@400;600;700;800;900&display=swap" media="print" onload="this.media='all'">
@@ -2044,7 +2044,7 @@ header{flex-wrap:wrap;row-gap:8px}
   <div class="login-box">
     <div class="brand">DUCK-WOD</div>
     <div class="sub">Founder Admin · יציב</div>
-    <div class="ver" id="login-ver-badge" title="Admin 6.0 · Coach 3.1">Admin 6.0<span class="ver-sep">·</span><span class="ver-coach">Coach 3.1</span></div>
+    <div class="ver" id="login-ver-badge" title="Admin 6.1 · Coach 3.1">Admin 6.1<span class="ver-sep">·</span><span class="ver-coach">Coach 3.1</span></div>
     <input type="password" id="pw-input" placeholder="סיסמת אדמין" autocomplete="current-password"/>
     <label class="login-remember">
       <input type="checkbox" id="pw-remember"/>
@@ -2060,7 +2060,7 @@ header{flex-wrap:wrap;row-gap:8px}
   <header>
     <img class="hdr-duck" src="assets/hamamen-coach-duck.png" alt="" width="30" height="30" draggable="false">
     <span class="logo">DUCK-WOD</span>
-    <span class="ver-badge" id="admin-ver-badge" title="Admin 6.0 · Coach 3.1">Admin 6.0<span class="ver-sep">·</span><span class="ver-coach">Coach 3.1</span></span>
+    <span class="ver-badge" id="admin-ver-badge" title="Admin 6.1 · Coach 3.1">Admin 6.1<span class="ver-sep">·</span><span class="ver-coach">Coach 3.1</span></span>
     <span class="count-wrap">
       <span class="count" id="athlete-count" title="מספר הלקוחות והמתאמנים">0 לקוחות</span>
       <!-- The list is asked for when he asks for it. Nothing here runs on a clock
@@ -2245,14 +2245,10 @@ header{flex-wrap:wrap;row-gap:8px}
            the choice it belongs to and appears only once that choice is made — the flat
            list read as four unrelated questions.
 
-             ☐ Number of sessions per week  [ N ]
+             Number of sessions per week  [ N ]     (the only way a studio trains, 2026-11-30)
                  └ ☐ The sessions differ from one another
-                        └ one box per session
-             ☐ Full weekly plan
-                 ├ ☐ Standing emphases for specific weekdays
-                 │      └ Sun–Sat across one row, note under the day that was ticked
-                 └ ☐ Include rest days in the plan
-             ☐ Include a deload week          (independent — combines with either)
+                        └ one box per session — the studio's fixed weekly preset
+             ☐ Include a deload week
                  └ every N weeks, counted across months
       -->
       <div class="ipane" data-pane="schedule" hidden>
@@ -2265,54 +2261,23 @@ header{flex-wrap:wrap;row-gap:8px}
                  class="inline-num" aria-label="Session length in minutes" placeholder="—">
         </label>
         <p class="meta" id="inMinutesHint" style="margin:0 0 12px"></p>
-        <label class="chk-row">
-          <input id="inSchedCount" type="checkbox" data-pick="sched">
+        <!-- A STUDIO IS SOLD A NUMBER OF SESSIONS, and that is the whole schedule (owner,
+             2026-11-30: "מהיום אנחנו מייצרים תוכניות סטודיו לפי כמות אימונים בלבד"). No
+             weekly plan, no rest days, no weekday emphases: the manager asks for N sessions
+             and gets N. "The sessions differ" is what makes a fixed weekly preset. -->
+        <label class="chk-row" style="cursor:default">
           <span>Number of sessions per week</span>
           <input id="inSessions" type="number" min="1" max="7" value=""
                  class="inline-num" aria-label="Sessions per week" placeholder="—">
         </label>
 
-        <!-- Sub-question of the line above. -->
-        <div id="inDifferWrap" class="sub-branch" hidden>
+        <div id="inDifferWrap" class="sub-branch">
           <label class="chk-row">
             <input id="inSessionsDiffer" type="checkbox">
             <span>The sessions differ from one another</span>
           </label>
           <p class="meta" id="inDifferHint" style="margin:0 0 10px"></p>
           <div id="inSessionTypes" class="sess-grid" hidden></div>
-        </div>
-
-        <label class="chk-row">
-          <input id="inSchedWeekly" type="checkbox" data-pick="sched">
-          <span>Full weekly plan</span>
-        </label>
-
-        <!-- Sub-questions of "Full weekly plan". The standing emphases come FIRST and
-             rest days sit below them, on the owner's instruction (2026-09-01): the
-             shape of the week is the bigger decision, the rest day follows it. -->
-        <div id="inWeeklyWrap" class="sub-branch" hidden>
-          <label class="chk-row">
-            <input id="inEmphasis" type="checkbox">
-            <span>Standing emphases for specific weekdays</span>
-          </label>
-          <p class="meta" style="margin:0 0 10px">Tick a day and write a note that repeats every
-            week — e.g. Friday: “partner workouts”.</p>
-          <div id="inWeekDays" class="sub-branch" hidden>
-            <div id="inWeekDayRow" class="emph-days"></div>
-            <div id="inWeekDayNotes"></div>
-          </div>
-
-          <label class="chk-row">
-            <input id="inRestDays" type="checkbox">
-            <span>Include rest days in the plan</span>
-          </label>
-          <p class="meta" id="inRestHint" style="margin:0 0 10px"></p>
-          <!-- Which days, not just whether. Same row of seven as the emphases above,
-               because it is the same week being described (owner, 2026-09-01). -->
-          <div id="inRestDaysWrap" class="sub-branch" hidden>
-            <p class="meta" style="margin:0 0 8px">Tick the days that are rest days.</p>
-            <div id="inRestDayRow" class="emph-days"></div>
-          </div>
         </div>
 
         <p class="meta" id="inCountHint" style="margin:2px 0 0"></p>
@@ -2878,7 +2843,7 @@ var DECLARATION_CYCLE_DAYS = 183; /* ~6 months */
  */
 var COACH_BUILD_MAY_SAVE = false;
 
-var ADMIN_UI_VERSION = "6.0";
+var ADMIN_UI_VERSION = "6.1";
 var LIVE_COACH_VERSION = "3.1";
 var LIVE_COACH_VERSION_FETCHED_AT = 0;
 
@@ -8459,7 +8424,7 @@ tryRestoreAdminSession();
   /* The same number admin.html shows, because this is the same back office and two
      versions on two pages of one product is a bug report waiting to happen.
      scripts/admin-clients-page.test.js fails if it drifts from admin.html's own. */
-  var ADMIN_UI_VERSION = "6.0";
+  var ADMIN_UI_VERSION = "6.1";
 
   var SESSION_KEY = "dw_admin_session";
   var REMEMBER_KEY = "dw_admin_remember";
@@ -12673,6 +12638,12 @@ tryRestoreAdminSession();
     var L = brainLibs();
     var fromDisplay = window.ScheduleDisplay ? window.ScheduleDisplay.allowedFor(prog) : null;
     if (fromDisplay) return fromDisplay;
+    /* A studio — or any programme — sold as N sessions: slots 1..N, no rest cards. */
+    var intake = (prog && prog.intake) || {};
+    var sold = parseInt(intake.sessionsPerWeek, 10);
+    if (intake.scheduleMode === "session_count" && sold >= 1 && sold <= 7) {
+      return { allowed: L.plan.DAY_KEYS.slice(0, sold), restCards: false, compact: true };
+    }
     var rest = L.plan.restDayKeysFor(prog && prog.intake);
     return {
       allowed: L.plan.DAY_KEYS.filter(function (k) { return rest.indexOf(k) < 0; }),
@@ -13494,19 +13465,15 @@ tryRestoreAdminSession();
           : 0,
       noCapacityCap: !!(el("inNoCap") && el("inNoCap").checked),
       avoidInProgram: el("inAvoidProgram") ? el("inAvoidProgram").value.trim() : "",
-      /* "" when neither is ticked — never a mode the owner did not choose. */
-      scheduleMode: el("inSchedCount").checked
-        ? "session_count"
-        : el("inSchedWeekly").checked
-        ? "weekly_schedule"
-        : "",
+      /* Sessions only, always (owner, 2026-11-30). No rest days, no weekday emphases. */
+      scheduleMode: "session_count",
       sessionsPerWeek: sessions,
       sessionsDiffer: el("inSessionsDiffer").checked,
       sessionTypes: types,
-      includeRestDays: el("inRestDays").checked,
-      restDays: restDaysFromForm(),
-      dayEmphasisEnabled: el("inEmphasis").checked,
-      dayEmphasis: emphasis,
+      includeRestDays: false,
+      restDays: {},
+      dayEmphasisEnabled: false,
+      dayEmphasis: {},
       deloadWeek: el("inDeload").checked,
       deloadEveryWeeks: Number(el("inDeloadAt").value) || 0,
       sessionMinutes: Number(el("inMinutes").value) || 0,
@@ -13588,15 +13555,11 @@ tryRestoreAdminSession();
        genuinely is complete, so it never claims a room owns something it does not. */
     syncEquipPreset();
 
-    el("inSchedCount").checked = v.scheduleMode === "session_count";
-    el("inSchedWeekly").checked = v.scheduleMode === "weekly_schedule";
     if (el("inMaxAtOnce")) el("inMaxAtOnce").value = v.maxAthletesAtOnce || "";
     if (el("inNoCap")) el("inNoCap").checked = v.noCapacityCap === true;
     if (el("inAvoidProgram")) el("inAvoidProgram").value = v.avoidInProgram || "";
     el("inSessions").value = v.sessionsPerWeek || "";
     el("inSessionsDiffer").checked = v.sessionsDiffer === true;
-    el("inRestDays").checked = v.includeRestDays === true;
-    el("inEmphasis").checked = v.dayEmphasisEnabled === true;
     el("inDeload").checked = v.deloadWeek === true;
     el("inDeloadAt").value = v.deloadEveryWeeks || "";
     el("inMinutes").value = v.sessionMinutes || "";
@@ -13733,16 +13696,8 @@ tryRestoreAdminSession();
     /* Schedule: nothing is ticked until the owner picks, and each choice reveals only
        its own sub-tree. Neither branch is shown while no mode is chosen — an indented
        question under an unticked parent is what made the tab read as a flat list. */
-    var byCount = el("inSchedCount").checked;
-    var byWeek = el("inSchedWeekly").checked;
-    el("inSessions").hidden = !byCount;
-    el("inDifferWrap").hidden = !byCount;
-    el("inWeeklyWrap").hidden = !byWeek;
-    el("inCountHint").textContent = byCount
-      ? "No weekday attached — the coach delivers them whenever suits their groups."
-      : byWeek
-      ? "Sessions sit on weekdays, Sun–Sat."
-      : "Pick how the place trains: a weekly session count, or a full weekly plan.";
+    el("inCountHint").textContent =
+      "No weekday attached — the coach delivers them whenever suits their groups. No rest days.";
 
     /* session_count → do the sessions differ? The boxes appear ONLY when they do. */
     var differ = el("inSessionsDiffer").checked;
@@ -13754,12 +13709,6 @@ tryRestoreAdminSession();
 
     /* weekly_schedule → rest days, then standing per-day emphases. */
     if (el("inChangesWrap")) el("inChangesWrap").hidden = !el("inHasChanges").checked;
-    var restOn = el("inRestDays").checked;
-    el("inRestDaysWrap").hidden = !restOn;
-    el("inRestHint").textContent = restOn
-      ? "Rest days are part of the plan — say which days they are."
-      : "Rest days are not planned — the coach decides. (Default.)";
-    el("inWeekDays").hidden = !el("inEmphasis").checked;
 
     /* Said plainly, because "60" and "60 including the warm-up" are two different
        sessions and only one of them is what the room actually has. */
@@ -13796,7 +13745,8 @@ tryRestoreAdminSession();
      seventh of the screen wide cannot be written in. */
   function buildWeekRows() {
     var CI = window.CLIENT_INTAKE;
-    if (!CI) return;
+    /* The weekly plan left the studio card on 2026-11-30; nothing to build. */
+    if (!CI || !el("inWeekDayRow")) return;
     el("inWeekDayRow").innerHTML = CI.DAY_KEYS.map(function (k) {
       return '<label class="emph-day"><input id="inEm-' + k + '" type="checkbox" data-emph="' + k + '">' +
         "<span>" + esc(CI.DAY_LABELS[k]) + "</span></label>";
@@ -14084,7 +14034,7 @@ tryRestoreAdminSession();
     bindCalGestures();
     bindLevelExclusivity();
     /* The version badge is the page's, painted by syncAdminVersionLabels(). */
-    ["inSessionsDiffer", "inRestDays", "inEmphasis", "inDeload", "inADeloadOn", "inHasChanges", "inNoCap"]
+    ["inSessionsDiffer", "inDeload", "inHasChanges", "inNoCap"]
       .forEach(function (id) {
         var n = el(id);
         if (n) n.addEventListener("change", syncIntakeConditionals);
@@ -14103,10 +14053,12 @@ tryRestoreAdminSession();
     el("inDeloadAt").addEventListener("input", syncIntakeConditionals);
     el("inMinutes").addEventListener("input", syncIntakeConditionals);
     /* Ticking a weekday reveals its note. Delegated, because the rows are rebuilt. */
-    el("inWeekDays").addEventListener("change", function (ev) {
-      var k = ev.target && ev.target.getAttribute && ev.target.getAttribute("data-emph");
-      if (k) syncEmphasisRow(k);
-    });
+    if (el("inWeekDays")) {
+      el("inWeekDays").addEventListener("change", function (ev) {
+        var k = ev.target && ev.target.getAttribute && ev.target.getAttribute("data-emph");
+        if (k) syncEmphasisRow(k);
+      });
+    }
     el("iNext").addEventListener("click", function () {
       if (iStep < intakeDefs().length - 1) { iStep++; renderIntakeTabs(); }
     });
