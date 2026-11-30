@@ -20,26 +20,12 @@ mustInclude(
   /pprogNormalizeFinishFeedback\(day && day\.finishFeedback\)\s*\|\|\s*pprogNormalizeFinishFeedback\(prev && prev\.finishFeedback\)/,
   norm
 );
-mustInclude(
-  "day revision keeps finishFeedback",
-  /keepFf = pprogNormalizeFinishFeedback\(prev\.finishFeedback\)/
-);
-mustInclude(
-  "rehydrate from finishLearning",
-  /function pprogRehydrateFinishStampsFromLearning/
-);
-mustInclude(
-  "ensure calls rehydrate",
-  /ensurePprogBlockFiveWeeks[\s\S]{0,800}pprogRehydrateFinishStampsFromLearning/
-);
-mustInclude(
-  "submit in-flight guard",
-  /var pprogFinishSubmitting = false/
-);
-mustInclude(
-  "record dedupes by session_date",
-  /Hard lock: never append a second learning event/
-);
+/* 24.2: the in-app "how was this workout?" sheet, and the device-side stamps behind it, were
+   deleted from index.html with the in-app coach. What survives is shared: the block normalizer
+   above keeps a stamp through a rebuild, and the display below shows it. */
+assert.ok(!/pprogFinishSubmitting|pprogFinishOverlay|pprogRehydrateFinishStampsFromLearning/.test(html),
+  "the public app carries the old finish sheet again");
+console.log("ok — the public app no longer carries the old finish sheet");
 mustInclude(
   "Reported stamp UI",
   /Reported ✓/,

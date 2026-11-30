@@ -2,9 +2,13 @@
  * THE END-USER DECLARATION — that it is the app's own words, to the character.
  *
  * lib/end-user-terms.js was not retyped from the app; it was extracted by running the app's
- * own pprogLegalBodyHtml(). This test re-runs that extraction and compares. If anyone edits
- * either copy, the two stop matching and this fails — which is the only way legal wording
- * should ever be allowed to change: on purpose, in both places, by the owner.
+ * own pprogLegalBodyHtml(). Until 24.2 this test re-ran that extraction and compared.
+ *
+ * 24.2 deleted the in-app coach, and with it the app's copy, so the module is the only copy
+ * left. The comparison became a fingerprint of the very text the app carried on its last day
+ * (verified equal to origin/main's pprogLegalBodyHtml() on 2026-11-30 before the deletion).
+ * Editing the wording still fails this test — which is the only way legal wording should
+ * ever be allowed to change: on purpose, by the owner, with the fingerprint updated.
  */
 "use strict";
 
@@ -15,7 +19,7 @@ const path = require("path");
 const root = path.join(__dirname, "..");
 const Terms = require("../lib/end-user-terms.js");
 const B2B = require("../lib/client-terms.js");
-const indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const crypto = require("crypto");
 
 function ok(name, cond) {
   assert.ok(cond, name);
@@ -24,22 +28,14 @@ function ok(name, cond) {
 
 /* ── the text is the app's, verbatim ──────────────────────────────────────── */
 
-const start = indexHtml.indexOf("function pprogLegalBodyHtml()");
-const end = indexHtml.indexOf("function pprogLegalAllChecked()");
-ok("the app still carries the declaration", start > 0 && end > start);
-
-const fromApp = new Function(
-  "PPROG_LEGAL_TERMS_ID",
-  indexHtml.slice(start, end) + "; return pprogLegalBodyHtml();"
-)(Terms.TERMS_VERSION);
-
-ok("and the shared module holds exactly it", Terms.BODY_HTML === fromApp);
+const APP_TEXT_SHA256 = "0e56d0e8b59d6603bf45b41b1484ea2c5ce1a0283f776e11b15a1c2ee983f77c";
+ok("the shared module holds exactly the app's last declaration",
+  crypto.createHash("sha256").update(Terms.BODY_HTML, "utf8").digest("hex") === APP_TEXT_SHA256);
 
 /* ── the version the audit row is written under ───────────────────────────── */
 
-ok("the terms id matches the app's", /var PPROG_LEGAL_TERMS_ID = "v2\.0-legal"/.test(indexHtml));
-ok("and so does the record version", /var PPROG_LEGAL_VERSION = 3/.test(indexHtml));
-ok("the module agrees", Terms.TERMS_VERSION === "v2.0-legal" && Terms.LEGAL_VERSION === 3);
+/* The app's own constants were v2.0-legal and 3 on its last day. */
+ok("the module keeps the app's terms id and record version", Terms.TERMS_VERSION === "v2.0-legal" && Terms.LEGAL_VERSION === 3);
 
 /* ── what the document actually says ──────────────────────────────────────── */
 

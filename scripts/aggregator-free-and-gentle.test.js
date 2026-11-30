@@ -27,11 +27,12 @@ const code = index.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "")
 /* ---- the public app is free and self-contained ------------------------------------ */
 const fetchTargets = [...code.matchAll(/\bfetch\(([^\n]*)/g)].map((m) => m[1].trim());
 const allowed = (t) =>
-  /data\/workouts\.json/.test(t) || /data\/special_cache\.json/.test(t) || /\/api\/client-program/.test(t) ||
-  /^url,/.test(t); /* the legal-consent logger inside the switched-off coach, never reached */
+  /data\/workouts\.json/.test(t) || /data\/special_cache\.json/.test(t) || /\/api\/client-program/.test(t);
 ok("the app fetches only the workout files and the app-version check", fetchTargets.every(allowed));
-ok("the one door to the coach's brain is shut", /function fetchAiWithTimeout\([^)]*\) \{\s*\/\* 24\.1: retired/.test(index));
-ok("the admin snapshot sender is shut", /function pushAdminSnapshot\(store\) \{\s*\/\* 24\.1: retired/.test(index));
+ok("and exactly those three", fetchTargets.length === 3);
+/* 24.1 shut these doors; 24.2 deleted the old coach behind them, doors included. */
+ok("the door to the coach's brain is gone", !/function fetchAiWithTimeout\(/.test(index));
+ok("the admin snapshot sender is gone", !/function pushAdminSnapshot\(/.test(index));
 ok("no admin endpoint is named in live code", !/admin-snapshot|\/api\/admin\b|admin-handoff/.test(code));
 ok("the old generator endpoint is gone entirely", !/"\/api\/generate-workout"/.test(index));
 ok("the old generator's functions are gone", !/function (generateWorkoutAi|explainAiWorkout|requestAiGenerateStream|buildWarehouseDigestForAi|resetAiBetaForm)\(/.test(index));

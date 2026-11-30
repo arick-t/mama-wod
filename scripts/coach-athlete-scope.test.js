@@ -118,7 +118,8 @@ const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
  * protects the endpoint regardless of which surface calls it. */
 ok("the coach pane is gone from the app", !/id="pprog-tab"/.test(index));
 ok("the floating coach is gone from the app", !/id="pprogCoachFab"/.test(index));
-ok("the coach boot path is gated off", /if \(!PPROG_TAB_ENABLED\) return;/.test(index));
+/* 24.2: not gated any more — deleted. No boot path, no gate flag. */
+ok("the coach boot path is gone", !/function initPprogUi\(/.test(index) && !/PPROG_TAB_ENABLED/.test(index));
 
 /* The gate must hold with no app surface left, because a stale installed mobile
    build still carries the old screens and can still POST to the endpoint. */

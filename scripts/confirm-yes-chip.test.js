@@ -13,13 +13,8 @@ function ok(name, cond) {
   console.log("ok —", name);
 }
 
-ok("detector helper", /function pprogCoachTextAsksConfirm/.test(index));
-ok("should-show helper", /function pprogShouldShowConfirmYesChip/.test(index));
-ok("chip html helper", /function pprogConfirmYesChipHtml/.test(index));
-ok("send כן helper", /function sendPprogConfirmYes/.test(index));
-ok("chip wired in daily chat render", /pprogShouldShowConfirmYesChip\(msgs\)/.test(index));
-ok("chip CSS", /\.pprog-confirm-yes-btn/.test(index));
-ok("sends Hebrew כן", /inp\.value = "כן"/.test(index));
-ok("detects Confirm?", /\\\\bconfirm\\s\*\\\?/i.test(index) || /\\bconfirm\\s\*\\?/i.test(index));
+/* 24.2: the one-tap "כן" chip belonged to the in-app coach chat, deleted from index.html with
+   the rest of the in-app coach. Nothing replaced it in the public app, and nothing should. */
+ok("the public app carries no coach chat chip", !/pprogShouldShowConfirmYesChip|sendPprogConfirmYes|pprog-confirm-yes-btn/.test(index));
 
 console.log("All Confirm? כן-chip checks passed.");

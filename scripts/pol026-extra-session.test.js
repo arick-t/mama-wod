@@ -54,44 +54,17 @@ ok("brick schedule revise detection wired", /messagesLookLikeBrickScheduleRevise
 ok("forbidden AI intro in brick prompt", /I am an AI engine/.test(pc));
 ok("post-apply Hebrew in prompt", /BRICK_SCHEDULE_POST_APPLY_MSG/.test(pc));
 ok("extract JSON before Done display", /Extract plan JSON from raw model text BEFORE/.test(pc));
-ok("client extraSessions store", /store\.extraSessions/.test(index));
-ok("client early remember", /function pprogRememberExtraSession/.test(index));
-ok("client calendar truth", /function pprogApplyPol026CalendarTruth/.test(index));
-ok("client schedule intent parser", /function pprogParseBrickScheduleIntent/.test(index));
-ok("client dynamic pre-confirm", /function pprogBrickSchedulePreConfirmMsg/.test(index));
-ok("client logged session builder", /function pprogBuildLoggedSessionParts/.test(index));
-ok(
-  "loggedExtra survives normalize",
-  /loggedExtraSession/.test(index) &&
-    (/POL-026: logged extra session must survive/.test(index) ||
-      /POL-026: logged extra session must survive/.test(normalizeBlock))
-);
-ok("loggedExtra not Rest", /pprogDayIsLoggedExtraSession/.test(index) && /athlete-logged session wins/.test(index));
-ok("week_detail preserves logged day", /week_detail must never wipe an athlete-logged/.test(index));
-ok("calendar logged-extra class", /logged-extra/.test(index) && /pprog-logged-extra-flag/.test(index));
-/* AGREEMENT, NOT A VALUE. A literal pin here is how a version freezes: it passes while
-   the number goes stale, and the badge then lies about which brain is serving. Assert
-   the app and the API name the SAME coach (owner, after the admin badge sat at 5.1 for
-   two releases). */
-ok("the app and the API name the same coach", (function () {
-  var a = (index.match(/COACH_VERSION = "([\d.]+)"/) || [])[1];
+/* 24.2: the client half of POL-026 (logging an extra session, moving a rest day by chat)
+   lived in the in-app coach, deleted from index.html. The server half below still guards
+   the endpoint, and the shared normalizer still keeps a logged session through a rebuild. */
+ok("loggedExtra survives normalize", /POL-026: logged extra session must survive/.test(normalizeBlock));
+ok("the public app carries no POL-026 client", !/pprogRememberExtraSession|pprogApplyBrickScheduleLocal|brickSchedulePending/.test(index));
+ok("the admin and the API name the same coach", (function () {
+  var admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
+  var a = (admin.match(/LIVE_COACH_VERSION = "([\d.]+)"/) || [])[1];
   var b = (pc.match(/COACH_VERSION = "([\d.]+)"/) || [])[1];
   return !!a && a === b;
 })());
-ok("client workout extract", /pprogExtractLoggedWorkoutSegments/.test(index));
-ok("client preserve days", /pprogCaptureSchedulePreserveDays/.test(index));
-ok("client rest-day swap", /pprogPlanRestDaySwap/.test(index));
-ok("client day backups", /scheduleDayBackups/.test(index));
-ok("client apply verify before success", /verified/.test(index) && /לא עודכן בלוק האימון/.test(index));
-ok("client Hebrew post-apply", /PPROG_BRICK_SCHEDULE_POST_APPLY_MSG/.test(index));
-ok("client rest streak chips", /pprogRestStreakChoiceChipHtml/.test(index) && /sendPprogRestStreakKeep/.test(index));
-ok("client streak phase eval", /pprogEvaluateBrickSchedulePhase/.test(index));
-ok("client pol026 week_detail cap", /pprogCanPol026RestMoveWeekDetail/.test(index));
-ok("client schedule rest-shift detect", /pprogNoteIsScheduleRestShift/.test(index));
-ok("client brickSchedulePending store", /brickSchedulePending/.test(index));
-ok("client local schedule apply", /pprogApplyBrickScheduleLocal/.test(index));
-ok("client תממש apply intent", /pprogIsScheduleApplyIntent/.test(index));
-ok("client pending rehydrate", /pprogRehydrateBrickSchedulePending/.test(index));
 ok("server brickSchedulePending flag", /brickSchedulePending/.test(pc));
 ok("server scheduleNote gate opts", /scheduleNote/.test(pc));
 ok("ATHLETE_EXTRA_SESSIONS card", /ATHLETE_EXTRA_SESSIONS/.test(pc));

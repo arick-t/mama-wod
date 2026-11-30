@@ -55,14 +55,10 @@ function fullWeek() {
 
 ok("one filled training day is NOT a complete week", PprogDisplay.weekHasDetailedDays(holeWeek()) === false);
 ok("all training days filled is complete", PprogDisplay.weekHasDetailedDays(fullWeek()) === true);
-ok("index no longer treats 1 day as complete", !/trainingWithParts >= 1/.test(index));
-ok("index requires every training day", /filled >= training/.test(index) && /pprogDayHasRealTrainingParts/.test(index));
 ok("display lib requires every training day", /filled >= training/.test(fs.readFileSync(path.join(root, "lib/pprog-display.js"), "utf8")));
-ok("never drop queued weeks on jump", /Never drop a queued week/.test(index));
-ok("no far-future queue splice", !/Drop far-future weeks already queued/.test(index));
-ok("keep real days when merging week_detail", /fill holes only/.test(index) && /pprogDayHasRealTrainingParts\(prevDay\)/.test(index));
-ok("fill every week comment still present", /Fill every week that still lacks real parts/.test(index));
-/* A version, not THE version - pinning the number here froze it once already. */
-ok("the app records a coach version", /COACH_VERSION = "\d+(\.\d+)*"/.test(index));
+/* 24.2: the in-app coach, with its week-fill queue, was deleted from index.html. Weeks are
+   filled from the admin now, and the rule that matters, every training day, is the shared
+   display's rule above, which the admin and client.html both use. */
+ok("the public app holds no week-fill queue any more", !/pprogFillQueue|Fill every week that still lacks real parts/.test(index));
 
 console.log("pprog-week-fill-complete.test.js ok");

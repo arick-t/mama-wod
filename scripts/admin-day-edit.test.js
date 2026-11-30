@@ -261,8 +261,8 @@ ok(
 ok("pull returns pendingAdminDayEdit", /pendingAdminDayEdit: AdminDayEdit\.publicPending/.test(snap));
 ok("resolve admin day edit action", /athlete_resolve_admin_day_edit/.test(snap));
 ok("preserve pendingAdminDayEdit on snapshot write", /pendingAdminDayEdit: existing\.pendingAdminDayEdit/.test(snap));
-ok("device pull applies pending", /pprogApplyPendingAdminDayEdit/.test(index));
-ok("device stamps athleteDayUpdatedAt on chat revise", /athleteDayUpdatedAt: pprogNowIso/.test(index));
+/* 24.2: the in-app coach was deleted from index.html; the device side of this lives on in client.html and the admin. */
+ok("the public app no longer applies admin day edits", !/pprogApplyPendingAdminDayEdit/.test(index));
 ok("admin save does not convert rest", !/REST DAY", lines: \["Rest"\]/.test(admin));
 ok("no generate from pencil save", !/generate_block|generate_week_detail|revise_day/.test(
   admin.slice(admin.indexOf("function adminPprogEditSave"), admin.indexOf("function changeBlockMonth"))
