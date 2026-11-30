@@ -176,11 +176,14 @@ ok("only where the brain may write", /canBrainWrite\(S\.program\)\.ok/.test(admi
 ok("what was sent is readable", admin.indexOf("מה נשלח למאמן") >= 0);
 ok("with the questionnaire itself on screen", /class="brain-brief"/.test(admin));
 ok("and the month before it, when there is one", /req\.body\.blockHandoff/.test(admin));
-ok("the price is on the panel", admin.indexOf("₪0.35") >= 0);
+/* 24.2: no unmeasured price (the ₪0.35 came from an estimator ~8× low); the honest time instead. */
+ok("the time is on the panel", /BRAIN_TIME_NOTE \+/.test(admin) && admin.indexOf("₪0.35") < 0);
 /* Nothing about approval changes: the client sees nothing until he sends. */
 ok("the month lands unapproved and it says so", admin.indexOf("הלקוח לא רואה כלום עד שתשלח") >= 0);
-ok("it writes through the ordinary save, version check and all", /expectedVersion: S\.program\.version,\s*\n\s*program: \{ weeks: weeks \}/.test(admin));
-ok("a stale write reopens the client instead of overwriting", /cvBrain\.error = "מישהו שמר בינתיים/.test(admin));
+/* 24.2: through the ordinary save, on the BUILD's own client and version — never the screen's. */
+ok("it writes through the ordinary save, version check and all", /programId: pid,\s*\n\s*expectedVersion: P\.version,\s*\n\s*program: \{ weeks: weeks \}/.test(admin));
+ok("a stale write re-reads that client and re-applies the week once, never overwriting",
+  /if \(r\.status === 409 && !retried\)/.test(admin) && /brainSaveWeek\(localWeek, week, headers, res, true\)/.test(admin));
 ok("and a failure offers to carry on", admin.indexOf('data-brainresume="1"') >= 0);
 
 /* --- IN A BROWSER, WHICH IS WHERE IT BROKE ------------------------------- */

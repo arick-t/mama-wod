@@ -1080,6 +1080,12 @@ function buildProgrammingMemoryBlock(profile) {
     activeRecoveryDay: profile.activeRecoveryDay
       ? String(profile.activeRecoveryDay).slice(0, 8)
       : undefined,
+    /* Every recovery day the athlete asked for, ON TOP of the training days (2026-11-30). */
+    activeRecoveryDays: Array.isArray(profile.activeRecoveryDays)
+      ? profile.activeRecoveryDays.map(function (d) {
+          return String(d).slice(0, 8);
+        }).slice(0, 7)
+      : undefined,
     preferredLanguage: profile.preferredLanguage
       ? String(profile.preferredLanguage).slice(0, 8)
       : undefined,
@@ -1289,6 +1295,12 @@ function athleteCheckCtx(profile) {
   const days = Array.isArray(p.trainingDays) ? p.trainingDays.slice() : [];
   if (p.activeRecoveryPref === "yes" && p.activeRecoveryDay && days.indexOf(p.activeRecoveryDay) < 0) {
     days.push(p.activeRecoveryDay);
+  }
+  /* More than one recovery day is allowed now, each ADDED to the training days (2026-11-30). */
+  if (p.activeRecoveryPref === "yes" && Array.isArray(p.activeRecoveryDays)) {
+    p.activeRecoveryDays.forEach(function (d) {
+      if (days.indexOf(d) < 0) days.push(d);
+    });
   }
   if (!answered && !days.length) return null;
   const ctx = {

@@ -66,6 +66,7 @@ function makeEl(id) {
       .filter(function (e) { return e.getAttribute(attr) !== null; });
   };
   el.closest = function () { return null; };
+  el.insertAdjacentHTML = function (where, html) { el.innerHTML += html; };
   el.focus = function () {};
   el.blur = function () {};
   el.scrollIntoView = function () {};
@@ -117,6 +118,8 @@ sandbox.window.CoachIntakeSync = CoachIntakeSync;
    nothing at all — which is how a walk through the wizard used to pass while never once
    looking at the question the step exists to ask. */
 sandbox.window.EquipmentCatalog = require("../lib/equipment-catalog.js");
+/* The shared schedule tab (2026-11-30) draws the Schedule step. */
+sandbox.window.SchedulePane = require("../admin-schedule-pane.js");
 sandbox.localStorage = {
   store: {},
   getItem: function (k) { return Object.prototype.hasOwnProperty.call(this.store, k) ? this.store[k] : null; },
@@ -147,16 +150,18 @@ ok("the first step is rendered", String(byId("intake-fixed").innerHTML).length >
 /* The step number lives in the header now, beside the way out, where the studio card
    keeps it — so this line says the other thing instead (owner, 2026-09-22). */
 ok("the status line survived the render", /athlete app/.test(byId("intake-status").textContent));
-ok("and the step is named in the header", /Step 1 of 8/.test(byId("athleteIntakeStep").textContent));
+/* Seven since 2026-11-30: Recovery is part of the Schedule tab (owner). */
+ok("and the step is named in the header", /Step 1 of 7/.test(byId("athleteIntakeStep").textContent));
 ok("with a strip of steps beside it", byId("athleteIntakeTabs").innerHTML.indexOf("Profile") >= 0);
 ok("the one he is on is the only one lit", (byId("athleteIntakeTabs").innerHTML.match(/class="on"/g) || []).length === 1);
-ok("and the rest are shut until he reaches them",
-  (byId("athleteIntakeTabs").innerHTML.match(/disabled/g) || []).length === 7);
+/* EVERY TAB IS OPEN, ALWAYS (owner, 2026-11-30): what is unfinished is listed at the end. */
+ok("and every other tab is open too", (byId("athleteIntakeTabs").innerHTML.match(/disabled/g) || []).length === 0);
 
 /* --- every step must render, not just the first ---------------------------- */
 
-const steps = CoachIntakeSync.FIXED_STEPS;
-ok("there are eight steps", steps.length === 8);
+/* Recovery is part of the Schedule tab since 2026-11-30 (owner), so this card asks seven. */
+const steps = CoachIntakeSync.FIXED_STEPS.filter(function (k) { return k !== "recovery"; });
+ok("there are seven steps on the card", steps.length === 7);
 
 /* Answer enough that Next accepts the step; anything the wizard genuinely requires
    is listed here, so a new required field shows up as a failure to advance. */
@@ -173,8 +178,9 @@ function answer(step) {
      home?" was removed on 2026-09-15 as a duplicate of the checklist, and an athlete who
      owns no kit must still be able to walk through the step. */
   if (key === "schedule") {
-    ["sun", "tue", "thu"].forEach(function (d) { byId("adm-fx-day-" + d).checked = true; });
-    byId("adm-fx-minutes").value = "60";
+    /* The shared tab: three sessions a week, no fixed days — the simplest complete answer. */
+    byId("afsSessions").value = "3";
+    byId("afsMinutes").value = "60";
   }
   /* Nothing to answer here any more: the step opens on "No injuries" and a healthy
      athlete taps Next (owner, 2026-09-15). */
@@ -189,10 +195,12 @@ function stepShown() {
   return m ? parseInt(m[1], 10) : -1;
 }
 
-/* --- the gate he asked for: skills cannot be skipped -------------------- */
+/* --- the gate he asked for: skills cannot be skipped — at the END now --------
+ * Every tab can be left at any time (owner, 2026-11-30). Skills still cannot go out empty:
+ * the build refuses, and the popup names Skills as the tab to go back to.
+ * ------------------------------------------------------------------------- */
 
 ok("the wizard starts at step 1", stepShown() === 1);
-/* Walk to Skills without answering it, and try to leave. */
 for (let guard = 0; guard < 20 && steps[stepShown() - 1] !== "skills"; guard++) {
   answer(stepShown() - 1);
   sandbox.window.adminFixedNext();
@@ -200,11 +208,17 @@ for (let guard = 0; guard < 20 && steps[stepShown() - 1] !== "skills"; guard++) 
 const atSkills = stepShown();
 ok("we are standing on Skills", steps[atSkills - 1] === "skills");
 sandbox.window.adminFixedNext();
-ok("SKILLS CANNOT BE WALKED PAST EMPTY", stepShown() === atSkills);
-ok("and it says why", /Mark at least one skill/.test(String(byId("adminFixedErr").textContent || "")));
-byId("adm-fx-skill-all").checked = true;
+ok("SKILLS CAN BE LEFT EMPTY FOR NOW — nothing blocks the move", stepShown() === atSkills + 1);
+for (let guard = 0; guard < 20 && steps[stepShown() - 1] !== "goals"; guard++) {
+  answer(stepShown() - 1);
+  sandbox.window.adminFixedNext();
+}
+byId("intake-fixed").innerHTML = String(byId("intake-fixed").innerHTML);
 sandbox.window.adminFixedNext();
-ok("marking All skills lets it through", stepShown() === atSkills + 1);
+const popup = String(byId("intake-fixed").innerHTML);
+ok("BUT THE BUILD REFUSES: the popup lists what is missing", /sched-popup gaps/.test(popup));
+ok("and names Skills as the tab", /<span class="gap-tab">Skills<\/span>/.test(popup) && /Mark at least one skill/.test(popup));
+ok("nothing was sent to anybody", !sandbox.intakeState || sandbox.intakeState.intakeComplete !== true);
 
 /* --- the equipment step asks once, and lets an empty answer through -------
  * Two questions about the same fact could disagree: "well-equipped gym" ticked above a
@@ -273,7 +287,7 @@ ok("marking All skills lets it through", stepShown() === atSkills + 1);
     sandbox.window.adminFixedNext();
   }
   const atInj = stepShown();
-  ok("injuries is step 7", atInj === 7 && steps[atInj - 1] === "injuries");
+  ok("injuries is step 6", atInj === 6 && steps[atInj - 1] === "injuries");
   const drawn = String(byId("intake-fixed").innerHTML);
   ok("NO INJURIES IS ON BEFORE ANYTHING IS TOUCHED", /id="adm-fx-no-injuries-btn" aria-pressed="true"/.test(drawn));
   ok("and it reads as pressed", /pprog-fixed-chip active/.test(drawn));
@@ -296,7 +310,7 @@ ok("marking All skills lets it through", stepShown() === atSkills + 1);
     answer(stepShown() - 1);
     sandbox.window.adminFixedNext();
   }
-  ok("goals is step 8", steps[stepShown() - 1] === "goals");
+  ok("goals is step 7", steps[stepShown() - 1] === "goals");
   const drawn = String(byId("intake-fixed").innerHTML);
   ok("MAINTAINING A HEALTHY LIFESTYLE LEADS", /data-goal-id="healthy_lifestyle"/.test(drawn));
   ok("and it is the first goal drawn", drawn.indexOf("healthy_lifestyle") < drawn.indexOf("build_muscle"));
@@ -365,7 +379,7 @@ ok("no function uses the S alias without declaring it — found: " + offenders.j
 
 const fixed = fs.readFileSync(path.join(root, "admin-fixed-intake.js"), "utf8");
 
-ok("the goal check reads the marks", /if \(!Object\.keys\(improveMap\)\.length\) \{/.test(fixed));
+ok("the goal check reads the marks", /if \(!Object\.keys\(st\.improveFocus \|\| \{\}\)\.length\) add\("goals"/.test(fixed));
 ok("and no longer reads the line that was removed",
   !/if \(!intakeState\.goals\) \{\s*setFixedErr/.test(fixed));
 ok("the message asks for what it actually wants", /Mark at least one goal for this month\./.test(fixed));

@@ -6,7 +6,7 @@
 <!-- The back office has no business in a search index. It carried no such tag while
      it was only an athlete admin; now that it also holds paying clients, it says so. -->
 <meta name="robots" content="noindex, nofollow">
-<title>DUCK-WOD Admin · 6.0</title>
+<title>DUCK-WOD Admin · 6.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Heebo:wght@400;600;700;800;900&display=swap" media="print" onload="this.media='all'">
@@ -364,6 +364,16 @@ header .count{background:var(--bg-elev);padding:4px 12px;border-radius:8px;
   font-weight:700;font-size:12.5px;cursor:pointer}
 .brain-spin{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);
   border-top-color:var(--brand);animation:coachFillSpin .8s linear infinite;flex:0 0 auto}
+/* THE HOURGLASS (owner, 2026-11-30): a day still being written turns over, so he can see
+   the coach is working on it. It tips, holds, and tips back — never a spinner with no end. */
+@keyframes brainGlassTurn{0%,40%{transform:rotate(0)}50%,90%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}
+.brain-hourglass,.pprog-pending-glass{display:inline-block;animation:brainGlassTurn 2.4s ease-in-out infinite;
+  transform-origin:50% 55%;flex:0 0 auto}
+.pprog-pending-glass{position:absolute;top:-6px;inset-inline-end:-6px;font-size:11px;line-height:1;pointer-events:none}
+.pprog-cal-cell.is-pending{position:relative;opacity:.75}
+.brain-pending-day{display:flex;gap:8px;align-items:center}
+.brain-elsewhere{opacity:.85}
+@media (prefers-reduced-motion: reduce){.brain-hourglass,.pprog-pending-glass{animation:none}}
 /* What a machine is CERTAIN about. Deliberately not the flags' colour: a flag is a note
    the owner weighs, this is equipment that does not exist in that room. */
 .brick-blocking{margin-top:10px;display:flex;flex-direction:column;gap:8px;padding:12px;
@@ -1857,6 +1867,55 @@ body:has(#intake-modal.open) #adminChatFloat{
   align-items:center;margin:0 0 8px}
 #intakeCard .chk-row span,#gymIntakeModal .chk-row span{font-size:.88rem;line-height:1.35}
 #intakeCard .pick-row .chk-row,#gymIntakeModal .pick-row .chk-row{margin:0}
+/* THE SHARED SCHEDULE TAB (admin-schedule-pane.js, owner 2026-11-30). The gym card's own look,
+   carried into the individual's card too — the same rules, scoped to the pane, so nothing the
+   two cards already draw moves. */
+#intake-modal .sched-pane{direction:ltr;text-align:left}
+#intake-modal .sched-pane label.fld{display:block;margin:0 0 10px}
+#intake-modal .sched-pane label.fld span{display:block;font-size:.82rem;color:#aaa;margin:0 0 4px;line-height:1.4}
+#intake-modal .sched-pane input[type=number]:not([class]){width:100%;box-sizing:border-box;padding:10px 12px;
+  background:var(--bg-panel);color:var(--text);border:1px solid var(--line);border-radius:8px;font:inherit}
+#intake-modal .sched-pane .chk-row{display:flex;gap:10px;cursor:pointer;padding:10px 12px;background:#222;
+  border:1px solid #444;border-radius:8px;align-items:center;margin:0 0 8px}
+#intake-modal .sched-pane .chk-row input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--brand)}
+#intake-modal .sched-pane .chk-row span{color:var(--text);font-size:.88rem;line-height:1.35}
+#intake-modal .sched-pane .chk-row .inline-num{width:82px;margin-inline-start:14px;padding:8px 10px;text-align:center;
+  font-size:19px;font-weight:700;font-family:var(--font-display);letter-spacing:1px;color:var(--brand-gold);
+  background:var(--bg-panel);border:1px solid var(--coach-deep);border-radius:8px}
+#intake-modal .sched-pane .sub-branch{margin:2px 0 12px 6px;padding-inline-start:16px;border-inline-start:2px solid var(--line)}
+#intake-modal .sched-pane .pick-row{display:flex;gap:26px;flex-wrap:wrap;margin:0 0 12px}
+#intake-modal .sched-pane .pick-row .chk-row{margin:0}
+#intake-modal .sched-pane .pprog-fixed-title{font-family:var(--font-display);font-size:1.02rem;margin:0 0 4px}
+#intake-modal .sched-pane .pprog-fixed-note,#intake-modal .sched-pane .meta{color:var(--text-meta);font-size:.82rem;margin:0 0 10px}
+/* A day that cannot be ticked any more — the number of sessions is reached — reads as unavailable. */
+.sched-pane .chk-row:has(input:disabled),.sched-popup .chk-row:has(input:disabled){opacity:.4;cursor:not-allowed}
+/* The popups: active recovery, and "what is still missing". Over the card, inside it. */
+.sched-popup{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.55);padding:16px;direction:ltr;text-align:left}
+.sched-popup-card{width:min(560px,100%);max-height:88vh;overflow-y:auto;background:var(--bg-card,#1a1a1a);
+  border:1px solid var(--coach-deep);border-radius:14px;padding:18px 18px 14px;box-shadow:0 20px 56px rgba(0,0,0,.5)}
+.sched-popup .chk-row{display:flex;gap:10px;cursor:pointer;padding:10px 12px;background:#222;border:1px solid #444;
+  border-radius:8px;align-items:center}
+.sched-popup .chk-row input{width:20px;height:20px;accent-color:var(--brand)}
+.sched-popup .pick-row{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.sched-popup .pprog-fixed-title{font-family:var(--font-display);font-size:1.02rem;margin:0 0 4px}
+.sched-popup .meta,.sched-popup .pprog-fixed-note{color:var(--text-meta);font-size:.82rem;margin:0 0 10px}
+.sched-popup .row{display:flex;gap:8px}
+.sched-popup .row button{min-height:38px;padding:0 16px;border-radius:9px;border:none;background:var(--brand);
+  color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.sched-popup .row button.ghost{background:transparent;border:1px solid var(--line);color:var(--text-muted)}
+/* The popup's two answers in two boxes — training days, then recovery days. */
+.sched-box{border:1px solid #444;border-radius:10px;padding:12px 12px 2px;margin:0 0 12px;background:rgba(255,255,255,.02)}
+.sched-box.is-recovery{border-color:var(--part,#1fb6a6)}
+.sched-box-title{font-weight:700;font-size:.9rem;margin:0 0 10px;color:var(--text)}
+.sched-box-title span{font-weight:400;color:var(--text-meta);font-size:.8rem}
+.sched-box.is-recovery .sched-box-title{color:var(--part,#1fb6a6)}
+.gaps-list{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.gap-row{display:flex;gap:12px;align-items:baseline;text-align:left;padding:10px 12px;background:#222;
+  border:1px solid #444;border-radius:8px;color:var(--text);font:inherit;cursor:pointer}
+.gap-row:hover{border-color:var(--coach)}
+.gap-tab{flex:0 0 auto;min-width:84px;color:var(--brand-gold);font-weight:700;font-size:.82rem}
+.gap-msg{font-size:.88rem;line-height:1.35}
 #intakeCard .sub-branch,#gymIntakeModal .sub-branch{border-inline-start:2px solid var(--line);margin-inline-start:6px}
 #intakeCard label.fld span,#gymIntakeModal label.fld span{font-size:.82rem;color:#aaa;line-height:1.4}
 #intakeCard .ipane textarea,#intakeCard .ipane input[type="text"],#intakeCard .ipane input[type="number"],
@@ -1985,7 +2044,7 @@ header{flex-wrap:wrap;row-gap:8px}
   <div class="login-box">
     <div class="brand">DUCK-WOD</div>
     <div class="sub">Founder Admin · יציב</div>
-    <div class="ver" id="login-ver-badge" title="Admin 6.0 · Coach 3.1">Admin 6.0<span class="ver-sep">·</span><span class="ver-coach">Coach 3.1</span></div>
+    <div class="ver" id="login-ver-badge" title="Admin 6.1 · Coach 3.1">Admin 6.1<span class="ver-sep">·</span><span class="ver-coach">Coach 3.1</span></div>
     <input type="password" id="pw-input" placeholder="סיסמת אדמין" autocomplete="current-password"/>
     <label class="login-remember">
       <input type="checkbox" id="pw-remember"/>
@@ -2001,7 +2060,7 @@ header{flex-wrap:wrap;row-gap:8px}
   <header>
     <img class="hdr-duck" src="assets/hamamen-coach-duck.png" alt="" width="30" height="30" draggable="false">
     <span class="logo">DUCK-WOD</span>
-    <span class="ver-badge" id="admin-ver-badge" title="Admin 6.0 · Coach 3.1">Admin 6.0<span class="ver-sep">·</span><span class="ver-coach">Coach 3.1</span></span>
+    <span class="ver-badge" id="admin-ver-badge" title="Admin 6.1 · Coach 3.1">Admin 6.1<span class="ver-sep">·</span><span class="ver-coach">Coach 3.1</span></span>
     <span class="count-wrap">
       <span class="count" id="athlete-count" title="מספר הלקוחות והמתאמנים">0 לקוחות</span>
       <!-- The list is asked for when he asks for it. Nothing here runs on a clock
@@ -2186,14 +2245,10 @@ header{flex-wrap:wrap;row-gap:8px}
            the choice it belongs to and appears only once that choice is made — the flat
            list read as four unrelated questions.
 
-             ☐ Number of sessions per week  [ N ]
+             Number of sessions per week  [ N ]     (the only way a studio trains, 2026-11-30)
                  └ ☐ The sessions differ from one another
-                        └ one box per session
-             ☐ Full weekly plan
-                 ├ ☐ Standing emphases for specific weekdays
-                 │      └ Sun–Sat across one row, note under the day that was ticked
-                 └ ☐ Include rest days in the plan
-             ☐ Include a deload week          (independent — combines with either)
+                        └ one box per session — the studio's fixed weekly preset
+             ☐ Include a deload week
                  └ every N weeks, counted across months
       -->
       <div class="ipane" data-pane="schedule" hidden>
@@ -2206,54 +2261,23 @@ header{flex-wrap:wrap;row-gap:8px}
                  class="inline-num" aria-label="Session length in minutes" placeholder="—">
         </label>
         <p class="meta" id="inMinutesHint" style="margin:0 0 12px"></p>
-        <label class="chk-row">
-          <input id="inSchedCount" type="checkbox" data-pick="sched">
+        <!-- A STUDIO IS SOLD A NUMBER OF SESSIONS, and that is the whole schedule (owner,
+             2026-11-30: "מהיום אנחנו מייצרים תוכניות סטודיו לפי כמות אימונים בלבד"). No
+             weekly plan, no rest days, no weekday emphases: the manager asks for N sessions
+             and gets N. "The sessions differ" is what makes a fixed weekly preset. -->
+        <label class="chk-row" style="cursor:default">
           <span>Number of sessions per week</span>
           <input id="inSessions" type="number" min="1" max="7" value=""
                  class="inline-num" aria-label="Sessions per week" placeholder="—">
         </label>
 
-        <!-- Sub-question of the line above. -->
-        <div id="inDifferWrap" class="sub-branch" hidden>
+        <div id="inDifferWrap" class="sub-branch">
           <label class="chk-row">
             <input id="inSessionsDiffer" type="checkbox">
             <span>The sessions differ from one another</span>
           </label>
           <p class="meta" id="inDifferHint" style="margin:0 0 10px"></p>
           <div id="inSessionTypes" class="sess-grid" hidden></div>
-        </div>
-
-        <label class="chk-row">
-          <input id="inSchedWeekly" type="checkbox" data-pick="sched">
-          <span>Full weekly plan</span>
-        </label>
-
-        <!-- Sub-questions of "Full weekly plan". The standing emphases come FIRST and
-             rest days sit below them, on the owner's instruction (2026-09-01): the
-             shape of the week is the bigger decision, the rest day follows it. -->
-        <div id="inWeeklyWrap" class="sub-branch" hidden>
-          <label class="chk-row">
-            <input id="inEmphasis" type="checkbox">
-            <span>Standing emphases for specific weekdays</span>
-          </label>
-          <p class="meta" style="margin:0 0 10px">Tick a day and write a note that repeats every
-            week — e.g. Friday: “partner workouts”.</p>
-          <div id="inWeekDays" class="sub-branch" hidden>
-            <div id="inWeekDayRow" class="emph-days"></div>
-            <div id="inWeekDayNotes"></div>
-          </div>
-
-          <label class="chk-row">
-            <input id="inRestDays" type="checkbox">
-            <span>Include rest days in the plan</span>
-          </label>
-          <p class="meta" id="inRestHint" style="margin:0 0 10px"></p>
-          <!-- Which days, not just whether. Same row of seven as the emphases above,
-               because it is the same week being described (owner, 2026-09-01). -->
-          <div id="inRestDaysWrap" class="sub-branch" hidden>
-            <p class="meta" style="margin:0 0 8px">Tick the days that are rest days.</p>
-            <div id="inRestDayRow" class="emph-days"></div>
-          </div>
         </div>
 
         <p class="meta" id="inCountHint" style="margin:2px 0 0"></p>
@@ -2361,37 +2385,9 @@ header{flex-wrap:wrap;row-gap:8px}
            the studio tab asked questions they had never been asked and hid the ones they
            had (owner, 2026-09-03). -->
       <div class="ipane" data-pane="athlete_schedule" hidden>
-        <p class="meta" style="margin:0 0 8px">Which days do they train?</p>
-        <div class="emph-days" id="inADays"></div>
-        <label class="chk-row" style="cursor:default">
-          <span>Session length (minutes, warm-up included)</span>
-          <input id="inASessionMinutes" type="number" min="20" max="180" value=""
-                 class="inline-num" aria-label="Session length" placeholder="—">
-        </label>
-        <label class="chk-row">
-          <input id="inADiffer" type="checkbox">
-          <span>Different times on different days</span>
-        </label>
-        <div id="inAPerDayWrap" hidden>
-          <p class="meta" style="margin:0 0 6px">How long is each day?</p>
-          <div class="emph-days" id="inAPerDay"></div>
-        </div>
-        <!-- The third place this question is asked, and the last one still asking it
-             the wrong way round: a number standing open at four with a box to switch it
-             off. Off unless they ask, then the cadence — the same shape as the studio
-             form above and the individual intake (owner, 2026-09-22, POL-032). -->
-        <label class="chk-row">
-          <input id="inADeloadOn" type="checkbox">
-          <span>Include a deload week</span>
-        </label>
-        <div id="inADeloadWrap" class="sub-branch" hidden>
-          <label class="chk-row" style="cursor:default">
-            <span>Put the deload on week</span>
-            <input id="inADeload" type="number" min="4" max="12" value=""
-                   class="inline-num" aria-label="Deload cadence" placeholder="—">
-          </label>
-          <p class="meta" style="margin:0">Counted continuously, month after month. A month is four weeks, so 5 means next month opens on the deload.</p>
-        </div>
+        <!-- THE SHARED SCHEDULE TAB (admin-schedule-pane.js, owner 2026-11-30): the same
+             questions the individual's first questionnaire asks, drawn by the same code. -->
+        <div id="inASchedHost"></div>
       </div>
       <div class="ipane" data-pane="athlete_goals" hidden>
         <label class="chk-row" style="cursor:default">
@@ -2847,7 +2843,7 @@ var DECLARATION_CYCLE_DAYS = 183; /* ~6 months */
  */
 var COACH_BUILD_MAY_SAVE = false;
 
-var ADMIN_UI_VERSION = "6.0";
+var ADMIN_UI_VERSION = "6.1";
 var LIVE_COACH_VERSION = "3.1";
 var LIVE_COACH_VERSION_FETCHED_AT = 0;
 
@@ -8378,6 +8374,8 @@ tryRestoreAdminSession();
 <script src="lib/gym-intake.js"></script>
 <!-- What one gym block leaves for the next: measured off the block that was delivered. -->
 <script src="lib/gym-handoff.js"></script>
+<script src="lib/schedule-display.js"></script>
+<script src="admin-schedule-pane.js"></script>
 <script src="admin-gym-intake.js"></script>
 <script src="admin-fixed-intake.js"></script>
 <script src="lib/day-rest-toggle.js"></script>
@@ -8426,7 +8424,7 @@ tryRestoreAdminSession();
   /* The same number admin.html shows, because this is the same back office and two
      versions on two pages of one product is a bug report waiting to happen.
      scripts/admin-clients-page.test.js fails if it drifts from admin.html's own. */
-  var ADMIN_UI_VERSION = "6.0";
+  var ADMIN_UI_VERSION = "6.1";
 
   var SESSION_KEY = "dw_admin_session";
   var REMEMBER_KEY = "dw_admin_remember";
@@ -9188,6 +9186,8 @@ tryRestoreAdminSession();
          own page have no AI at all, which is the rule he set (owner, 2026-09-08). */
       '<button class="ghost sm" type="button" data-nextblock="1" ' +
       'title="תחקור קצר, ואז ארבעה שבועות חדשים בהמשך לקיים">צור לבנת המשך</button>' +
+      /* "הצג ימי מנוחה" — a plan on fixed weekdays only, his module only (owner, 2026-11-30). */
+      restViewButtonHtml(p) +
       /* THE BRICK AS A SPREADSHEET. His module only: the client's own page has no such
          button and never will. What goes out is what the client would see, in the
          language it was written in — a date in a cell and the whole session beneath it,
@@ -9219,6 +9219,9 @@ tryRestoreAdminSession();
     el("detail").innerHTML = html;
     show("detail", true);
     renderAdminDays();
+    /* The panel lives inside the detail, so every redraw used to wipe it until the next
+       week landed — the build looked stopped while it ran. */
+    renderBrainPanel();
   }
 
   /* ==================================================================
@@ -9310,6 +9313,14 @@ tryRestoreAdminSession();
   function pendingBlockHtml(p) {
     var b = pendingBlock(p);
     if (!b) return "";
+    /* No send button on a month the coach is still writing: pressing it mid-build sent a
+       client an empty month (owner's demo test, 2026-11-30). */
+    if (brainIsBuildingThis() || brainQueuedThis()) {
+      return (
+        '<div class="banner warn"><span>לבנה ' + b.blockIndex + " בכתיבה אצל המאמן · " +
+        "אפשר יהיה לאשר ולשלוח ללקוח כשהיא תהיה שלמה</span></div>"
+      );
+    }
     return (
       '<div class="banner warn" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
       "<span>לבנה " + b.blockIndex + " מוכנה אצלך · " + b.weekCount +
@@ -9662,6 +9673,7 @@ tryRestoreAdminSession();
   function brickOpts() {
     var p = S.program || {};
     var block = currentBlock();
+    var pendingNow = brainPendingDays();
     var selected = (S.selected || []).slice();
     var widthStatus = "";
     if (selected.length >= 2) {
@@ -9686,8 +9698,14 @@ tryRestoreAdminSession();
         }
       : null;
     var activeIndex = DAY_KEYS_LOCAL.indexOf(S.day || "sun");
+    /* HOW THIS PROGRAMME IS DRAWN (lib/schedule-display.js, owner 2026-11-30): sessions, its
+       own weekdays, its weekdays with rest days, or dates. Empty for every older client. */
+    var disp = window.ScheduleDisplay ? window.ScheduleDisplay.calendarOpts(p) : {};
+    var HE_DAY = { sun: "ראשון", mon: "שני", tue: "שלישי", wed: "רביעי", thu: "חמישי", fri: "שישי", sat: "שבת" };
     return {
       sessionColumns: sessions || 0,
+      dayColumns: disp.dayColumns || null,
+      noDates: disp.noDates === true,
       /* The heading of the open day is a field: he can name it "אימון תחנות" and the
          automatic "אימון 1 · שבוע 1" stays beside it, small (owner, 2026-09-05). */
       allowTitleEdit: true,
@@ -9702,6 +9720,11 @@ tryRestoreAdminSession();
             if (i < 0 || i >= sessions) return "";
             return "אימון " + (i + 1) + " · שבוע " + ((wi | 0) + 1);
           }
+        : disp.noDates
+        ? function (wi, dayKey) {
+            /* "יום שני", not a date: the plan is not pinned to one (owner, 2026-11-30). */
+            return "יום " + (HE_DAY[String(dayKey || "")] || "") + " · שבוע " + ((wi | 0) + 1);
+          }
         : "",
       block: block,
       activeWeekIndex: S.wi | 0,
@@ -9714,9 +9737,12 @@ tryRestoreAdminSession();
       /* Nothing is "being generated" here: the owner writes this program himself. The
          athlete app's default wording would tell a paying client to wait for an AI that
          is not running. */
-      emptyDayHtml:
-        '<div class="pprog-day-stub">היום הזה עוד ריק. לחץ על העיפרון כדי לכתוב בו אימון, ' +
-        'או השאר אותו כיום מנוחה.</div>',
+      emptyDayHtml: pendingNow && pendingNow["w" + ((S.wi | 0) + 1) + ":" + (S.day || "sun")]
+        ? brainPendingDayHtml()
+        : '<div class="pprog-day-stub">היום הזה עוד ריק. לחץ על העיפרון כדי לכתוב בו אימון, ' +
+          'או השאר אותו כיום מנוחה.</div>',
+      /* The days the coach is still writing — an hourglass, not "empty" (owner, 2026-11-30). */
+      pendingDays: pendingNow,
       calMode: S.calMode || "month",
       /* The real block boundaries, so the calendar can draw a month as a month rather
          than guessing fours (owner, 2026-09-02). */
@@ -11166,6 +11192,14 @@ tryRestoreAdminSession();
        copy that lived here did, which reloaded the whole page on every athlete click. */
 
     if (g("data-istep")) { iStep = parseInt(g("data-istep"),10)||0; renderIntakeTabs(); return; }
+    /* The end-of-questionnaire popup: a line takes him to its tab (owner, 2026-11-30). */
+    if (t.closest && t.closest("#intakeCard") && g("data-gapgo") !== null && g("data-gapgo") !== undefined) {
+      intakeGapsPopup(null);
+      iStep = parseInt(g("data-gapgo"), 10) || 0;
+      renderIntakeTabs();
+      return;
+    }
+    if (t.id === "siGapsClose") { intakeGapsPopup(null); return; }
     /* The program's own clicks (week, day, pencil, save, cancel) are the brick view's
        hooks — cvSetDay / cvStartEdit / cvEditSave and friends. Only the rest-day
        button is ours, because the shared day card has no such control. */
@@ -11333,14 +11367,21 @@ tryRestoreAdminSession();
     /* Nothing starts the build by hand any more (owner, 2026-09-09) — a questionnaire
        does. What is left is a build that STOPPED: carry on, or put the message away. */
     if (t.closest && t.closest("[data-brainresume]")) {
-      cvBrain.error = "";
-      brainStep();
+      if (!S.program) return;
+      delete cvBrain.errors[S.program.programId];
+      /* Resume is the same door as a new build: it waits its turn if another is running. */
+      if (cvBrain.running) {
+        if (!brainAutoStart("resume")) renderBrainPanel();
+      } else if (!brainBegin(S.program, currentBlockIndex(), "resume")) {
+        renderBrainPanel();
+      }
       return;
     }
     if (t.closest && t.closest("[data-brainclose]")) {
-      cvBrain.error = "";
+      if (S.program) delete cvBrain.errors[S.program.programId];
       /* Closing the panel puts away what the check found too — he has read it. */
       cvBrain.checks = null;
+      cvBrain.checksPid = "";
       renderBrainPanel();
       return;
     }
@@ -11473,6 +11514,7 @@ tryRestoreAdminSession();
     }
     if (g("data-nextblock")) { startNextBlock(); return; }
     if (g("data-brick-copy")) { copyBrickToSheet(); return; }
+    if (g("data-restview")) { setRestView(g("data-restview") === "show"); return; }
     if (g("data-brick-csv")) { downloadBrickCsv(); return; }
     /* Read and dismissed. The findings are a report, not a state of the client. */
     if (g("data-gym-findings-close")) { S.gymFindings = null; renderDetail(); return; }
@@ -12287,12 +12329,57 @@ tryRestoreAdminSession();
     var here = weeks[S.wi | 0];
     var n = parseInt(here && here.sessions, 10);
     if (n >= 1 && n <= 7) return n;
+    /* The number they asked for, on a programme drawn by the shared schedule tab. */
+    var dn = p && p.display ? parseInt(p.display.sessions, 10) : 0;
+    if (dn >= 1 && dn <= 7) return dn;
     var intake = (p && p.intake) || {};
     if (intake.scheduleMode === "session_count") {
       var sold = parseInt(intake.sessionsPerWeek, 10);
       if (sold >= 1 && sold <= 7) return sold;
     }
+    /* A weekly plan with rest days trains on the days that are not rest. An individual who
+       trains three days read "7 ימי אימון שבועיים" (owner's demo test, 2026-11-30). */
+    if (intake.scheduleMode === "weekly_schedule" && intake.includeRestDays === true && intake.restDays) {
+      var trains = 0;
+      for (var dk = 0; dk < DAY_KEYS_LOCAL.length; dk++) if (intake.restDays[DAY_KEYS_LOCAL[dk]] !== true) trains += 1;
+      if (trains >= 1 && trains <= 6) return trains;
+    }
     return 7;
+  }
+
+  /**
+   * SHOW / HIDE REST DAYS (owner, 2026-11-30). Only where the plan has fixed weekdays and no
+   * dates: a sessions plan has no weekday to put a rest day on, and a dated plan always has
+   * them. Never touches a session — see restView() in lib/client-program-store.js.
+   */
+  function restViewButtonHtml(p) {
+    var d = p && p.display;
+    if (!d || (d.mode !== "days" && d.mode !== "days_rest")) return "";
+    var showing = d.mode === "days_rest";
+    return (
+      '<button class="ghost sm" type="button" data-restview="' + (showing ? "hide" : "show") + '" ' +
+      'title="' + (showing ? "מוריד את ימי המנוחה ומציג רק את ימי האימון" : "משבץ יום מנוחה בכל יום שאין בו אימון") + '">' +
+      (showing ? "הסתר ימי מנוחה" : "הצג ימי מנוחה") + "</button>"
+    );
+  }
+
+  function setRestView(show) {
+    if (!S.program) return;
+    api({
+      action: "set_rest_view",
+      programId: S.program.programId,
+      expectedVersion: S.program.version,
+      show: show === true,
+    }).then(function (r) {
+      if (r.status === 409) { banner("warn", "מישהו שמר בינתיים. פותח מחדש."); openClient(S.program.programId); return; }
+      if (r.status !== 200 || !r.body.ok) {
+        banner("bad", (r.body && r.body.error) || "לא הצלחתי לשנות את ימי המנוחה.");
+        return;
+      }
+      S.program = r.body.program;
+      banner("good", show ? "ימי המנוחה מוצגים." : "ימי המנוחה הוסתרו — מוצגים רק ימי האימון.");
+      renderDetail();
+    });
   }
 
   function sessionsLineHtml(p) {
@@ -12357,7 +12444,17 @@ tryRestoreAdminSession();
   /* "checks" collects what the post-check found on EVERY week of this block, because a
      month is written a week at a time and the violation may be in week three. Cleared
      when a build starts, never in the middle of one (owner, 2026-09-15). */
-  var cvBrain = { running: false, week: 0, total: 0, error: "", why: "", checks: null };
+  /* 24.2: a build belongs to ONE client — pid, its own copy of the programme (prog), and the
+     block it is writing — never to "whichever client is on screen". Errors are kept per
+     client; a second questionnaire waits in `queue` and starts when this one ends. */
+  var cvBrain = {
+    running: false, week: 0, total: 0, why: "", checks: null, checksPid: "",
+    pid: "", name: "", prog: null, blockIndex: 1, weekStartedAt: 0,
+    queue: [], errors: {}, restFixes: 0,
+  };
+  /* Measured on the owner's demo, 2026-11-30: week one of an individual took about seven
+     minutes — the brain plans the whole month in it — and each week after it a few. */
+  var BRAIN_TIME_NOTE = "השבוע הראשון הוא הארוך (המאמן מתכנן בו את כל החודש), כמה דקות; כל שבוע אחריו קצר יותר.";
 
   /** Everything the post-check said about this block, gathered across its weeks. */
   function brainNoteCheck(j) {
@@ -12374,6 +12471,7 @@ tryRestoreAdminSession();
     if (j.repairError) c.repairError = j.repairError;
     if (j.repairRejected) c.repairRejected = j.repairRejected;
     cvBrain.checks = c;
+    cvBrain.checksPid = cvBrain.pid;
   }
 
   /** The violations, where the month is actually built. */
@@ -12408,17 +12506,42 @@ tryRestoreAdminSession();
   function brainAutoStart(why) {
     var L = brainLibs();
     if (!L.brief || !L.plan || !S.program) return false;
-    if (cvBrain.running) return false;
     if (!L.brief.canBrainWrite(S.program).ok) return false;
-    var win = L.brief.blockWeekWindow(S.program, currentBlockIndex());
-    var plan = L.plan.planFor({ weeks: win.weeks });
+    var blockIndex = currentBlockIndex();
+    var win = L.brief.blockWeekWindow(S.program, blockIndex);
     /* Already written — a month is never rewritten behind his back. */
-    if (plan.done) return false;
-    cvBrain.error = "";
+    if (L.plan.planFor({ weeks: win.weeks }).done) return false;
+    var pid = S.program.programId;
+    if (cvBrain.running) {
+      /* ONE AT A TIME (owner, 2026-11-30). The second client waits its turn. */
+      if (pid === cvBrain.pid || brainQueuedThis()) return false;
+      cvBrain.queue.push({ pid: pid, name: S.program.clientName || "", why: String(why || ""), blockIndex: blockIndex });
+      delete cvBrain.errors[pid];
+      banner("good", "המאמן מסיים עכשיו את " + cvBrain.name + ". " + (S.program.clientName || "הלקוח") +
+        " בתור, והחודש שלו ייבנה לבד מיד אחרי.");
+      renderBrainPanel();
+      return true;
+    }
+    return brainBegin(S.program, blockIndex, why);
+  }
+
+  /** Start writing one client's month. Everything after this reads cvBrain, not the screen. */
+  function brainBegin(program, blockIndex, why) {
+    var L = brainLibs();
+    if (!L.brief || !L.plan || !program) return false;
+    if (!L.brief.canBrainWrite(program).ok) return false;
+    var win = L.brief.blockWeekWindow(program, blockIndex);
+    if (L.plan.planFor({ weeks: win.weeks }).done) return false;
+    cvBrain.pid = program.programId;
+    cvBrain.name = program.clientName || "";
+    cvBrain.prog = program;
+    cvBrain.blockIndex = blockIndex;
     cvBrain.why = String(why || "");
+    cvBrain.restFixes = 0;
+    delete cvBrain.errors[cvBrain.pid];
     /* A new build answers for itself. Resuming a stopped one does NOT clear this: the
        weeks already written are still in the month (owner, 2026-09-15). */
-    cvBrain.checks = null;
+    if (why !== "resume") { cvBrain.checks = null; cvBrain.checksPid = ""; }
     brainStep();
     return true;
   }
@@ -12430,21 +12553,22 @@ tryRestoreAdminSession();
    * moved, the formats it used, the standing requests (the brain's own agent asked for
    * this as `blockHandoff`, 2026-09-08). Block 1 has nothing before it.
    */
-  function clientBlockHandoff(blockIndex) {
+  function clientBlockHandoff(blockIndex, program) {
     var L = brainLibs();
-    if (!window.CoachBlockHandoff || !L.brief || !S.program) return "";
+    var prog = program || S.program;
+    if (!window.CoachBlockHandoff || !L.brief || !prog) return "";
     var prev = (blockIndex | 0) - 1;
     if (prev < 1) return "";
-    var win = L.brief.blockWeekWindow(S.program, prev);
+    var win = L.brief.blockWeekWindow(prog, prev);
     if (!win.weeks.length) return "";
-    var req = L.brief.blockRequestFor({ program: S.program, blockIndex: prev });
+    var req = L.brief.blockRequestFor({ program: prog, blockIndex: prev });
     var prof = (req && req.athleteProfile) || {};
     try {
       return (
         window.CoachBlockHandoff.buildHandoffText({
           block: { weeks: win.weeks },
           blockIndex: prev,
-          startWeek: L.brief.blockStartWeekOf(S.program, prev),
+          startWeek: L.brief.blockStartWeekOf(prog, prev),
           deloadWeekIndex: prof.deloadWeekIndex || 0,
           profile: prof,
         }) || ""
@@ -12469,54 +12593,131 @@ tryRestoreAdminSession();
     return blocks.length || 1;
   }
 
+  /** Is the month on screen the one being written right now? */
+  function brainIsBuildingThis() {
+    return !!(cvBrain.running && S.program && S.program.programId === cvBrain.pid);
+  }
+
+  /** Is the month on screen waiting in the queue? */
+  function brainQueuedThis() {
+    if (!S.program) return false;
+    for (var i = 0; i < cvBrain.queue.length; i++) {
+      if (cvBrain.queue[i].pid === S.program.programId) return true;
+    }
+    return false;
+  }
+
   /**
-   * What is about to be sent, in full, before a shekel is spent.
-   *
-   * This is his own questionnaire read back to him. If a line here is wrong, the file
-   * is wrong — and it is cheaper to find that out now than in a month of programming.
+   * The days still being written, for the hourglass (owner, 2026-11-30: "כאשר יום עוד לא
+   * סיים להיבנות יופיע אייקון של שעון חול עם הנפשה"). Keys are "w<absolute week>:<day>",
+   * the same shape the calendar's review marks use. Rest weekdays are left out: nothing is
+   * being written on them.
+   */
+  function brainPendingDays() {
+    var L = brainLibs();
+    if (!brainIsBuildingThis() || !L.brief || !L.plan) return null;
+    var win = L.brief.blockWeekWindow(cvBrain.prog, cvBrain.blockIndex);
+    var plan = brainSchedulePlan(cvBrain.prog);
+    var out = {};
+    for (var i = 0; i < win.weeks.length; i++) {
+      if (L.plan.weekIsWritten(win.weeks[i])) continue;
+      for (var d = 0; d < L.plan.DAY_KEYS.length; d++) {
+        var k = L.plan.DAY_KEYS[d];
+        if (plan.allowed.indexOf(k) < 0) continue;
+        out["w" + (win.fromIndex + i + 1) + ":" + k] = true;
+      }
+    }
+    return out;
+  }
+
+  /**
+   * Where this programme's sessions may stand. The display decides for every programme drawn
+   * by the shared schedule tab; an older one keeps the old rule — its rest weekdays.
+   */
+  function brainSchedulePlan(prog) {
+    var L = brainLibs();
+    var fromDisplay = window.ScheduleDisplay ? window.ScheduleDisplay.allowedFor(prog) : null;
+    if (fromDisplay) return fromDisplay;
+    /* A studio — or any programme — sold as N sessions: slots 1..N, no rest cards. */
+    var intake = (prog && prog.intake) || {};
+    var sold = parseInt(intake.sessionsPerWeek, 10);
+    if (intake.scheduleMode === "session_count" && sold >= 1 && sold <= 7) {
+      return { allowed: L.plan.DAY_KEYS.slice(0, sold), restCards: false, compact: true };
+    }
+    var rest = L.plan.restDayKeysFor(prog && prog.intake);
+    return {
+      allowed: L.plan.DAY_KEYS.filter(function (k) { return rest.indexOf(k) < 0; }),
+      restCards: rest.length > 0,
+    };
+  }
+
+  /** What the empty day says while the coach is writing it. */
+  function brainPendingDayHtml() {
+    return (
+      '<div class="pprog-day-stub brain-pending-day"><span class="brain-hourglass" aria-hidden="true">⏳</span> ' +
+      "המאמן כותב את השבוע הזה עכשיו. האימון יופיע כאן ברגע שהשבוע מוכן.</div>"
+    );
+  }
+
+  /**
+   * One line per state. The panel belongs to the client on screen: the build of another
+   * client is a single line, never his progress panel or his violations.
    */
   function renderBrainPanel() {
     var host = el("cvBrainPanel");
     var L = brainLibs();
     if (!host || !L.brief || !L.plan || !S.program) return;
-    if (cvBrain.error) {
+    var pid = S.program.programId;
+    var err = cvBrain.errors[pid];
+    if (err && !brainIsBuildingThis()) {
       host.innerHTML =
         brainCheckHtml() +
         '<div class="brain-panel is-bad"><div class="brain-panel-head">הבנייה נעצרה — ' +
-        esc(cvBrain.error) + "</div>" +
-        '<div class="brain-panel-note">' + brainWrittenLine() + " ההמשכה מריצה רק את מה שחסר." +
-        "</div>" +
+        esc(err) + "</div>" +
+        '<div class="brain-panel-note">' + brainWrittenLine(S.program, currentBlockIndex()) +
+        " ההמשכה מריצה רק את מה שחסר.</div>" +
         '<button type="button" class="brain-go" data-brainresume="1">המשך מהנקודה שנעצרה</button>' +
         '<button type="button" class="brain-cancel" data-brainclose="1">סגור</button></div>';
       return;
     }
-    if (cvBrain.running) {
-      /* WHAT WAS SENT is still here, one press away — it was the whole value of the
-         panel that used to stop him (owner, 2026-09-09). It does not stop him now. */
+    if (brainIsBuildingThis()) {
+      /* WHAT WAS SENT is still here, one press away (owner, 2026-09-09). */
       host.innerHTML =
-        '<div class="brain-panel is-busy"><span class="brain-spin" aria-hidden="true"></span>' +
+        '<div class="brain-panel is-busy"><span class="brain-hourglass" aria-hidden="true">⏳</span>' +
         "<span>" + esc(L.plan.progressText({ week: cvBrain.week, total: cvBrain.total })) + "</span>" +
-        '<div class="brain-panel-note">' + brainWrittenLine() +
-        " החודש נכתב <b>לא מאושר</b> — הלקוח לא רואה כלום עד שתשלח. " +
-        "הבנייה לוקחת 2–4 דקות ועולה בערך ₪0.35, ואתה יכול לעבוד על לקוח אחר בזמן הזה." +
+        '<div class="brain-panel-note">' + brainWrittenLine(cvBrain.prog, cvBrain.blockIndex) +
+        " כל שבוע מופיע ברגע שהוא מוכן. " + BRAIN_TIME_NOTE +
+        " החודש נכתב <b>לא מאושר</b> — הלקוח לא רואה כלום עד שתשלח." +
+        " אפשר לעבור ללקוח אחר בינתיים: הבנייה שייכת ל" + esc(cvBrain.name) + " ונשמרת רק אצלו." +
         "</div>" +
         brainBriefDetailsHtml() +
         "</div>";
       return;
     }
-    /* Done: the panel closes, and what the check found stays on screen. It is the only
-       moment he sees it, and the month is saved unapproved until he acts on it. */
-    host.innerHTML = brainCheckHtml();
+    if (cvBrain.running) {
+      host.innerHTML =
+        '<div class="brain-panel is-busy brain-elsewhere"><span class="brain-hourglass" aria-hidden="true">⏳</span>' +
+        "<span>המאמן בונה עכשיו את " + esc(cvBrain.name) + " · " +
+        esc(L.plan.progressText({ week: cvBrain.week, total: cvBrain.total })) + "</span>" +
+        (brainQueuedThis()
+          ? '<div class="brain-panel-note">החודש של ' + esc(S.program.clientName || "הלקוח") +
+            " ממתין בתור, והבנייה שלו תתחיל לבד מיד אחרי.</div>"
+          : "") +
+        "</div>";
+      return;
+    }
+    /* Done: what the check found stays on screen, on the client it is about. */
+    host.innerHTML = cvBrain.checksPid === pid ? brainCheckHtml() : "";
   }
 
   /** The questionnaire that was sent, folded away under the progress line. */
   function brainBriefDetailsHtml() {
     var L = brainLibs();
-    if (!L.brief || !S.program) return "";
+    if (!L.brief || !cvBrain.prog) return "";
     var req = L.brief.blockRequestFor({
-      program: S.program,
-      blockIndex: currentBlockIndex(),
-      handoff: clientBlockHandoff(currentBlockIndex()),
+      program: cvBrain.prog,
+      blockIndex: cvBrain.blockIndex,
+      handoff: clientBlockHandoff(cvBrain.blockIndex, cvBrain.prog),
     });
     if (!req.ok) return "";
     var prof = req.athleteProfile || {};
@@ -12526,7 +12727,7 @@ tryRestoreAdminSession();
       '<details class="brain-sent"><summary>מה נשלח למאמן</summary>' +
       '<div class="brain-facts">' +
       "<span><b>" + esc(kindWord) + "</b></span>" +
-      "<span>לבנה " + currentBlockIndex() + " · מתחילה בשבוע " + req.blockStartWeek + "</span>" +
+      "<span>לבנה " + cvBrain.blockIndex + " · מתחילה בשבוע " + req.blockStartWeek + "</span>" +
       "<span>" + esc(prof.blockWeeks || 4) + " שבועות</span>" +
       "<span>דילואד: " + esc(deload) + "</span>" +
       "</div>" +
@@ -12538,16 +12739,52 @@ tryRestoreAdminSession();
     );
   }
 
-  function brainWrittenLine() {
+  function brainWrittenLine(prog, blockIndex) {
     var L = brainLibs();
-    if (!L.brief || !L.plan || !S.program) return "";
-    var win = L.brief.blockWeekWindow(S.program, currentBlockIndex());
+    if (!L.brief || !L.plan || !prog) return "";
+    var win = L.brief.blockWeekWindow(prog, blockIndex);
     var plan = L.plan.planFor({ weeks: win.weeks });
     return plan.written + " מתוך " + plan.total + " שבועות נכתבו.";
   }
 
+  /** Stop this build, with a reason that stays on ITS client. Then the queue moves on. */
+  function brainFail(msg) {
+    cvBrain.running = false;
+    cvBrain.errors[cvBrain.pid] = msg;
+    renderBrainPanel();
+    if (S.program && S.program.programId === cvBrain.pid) renderDetail();
+    brainNext();
+  }
+
   /**
-   * One week at a time, into the client's own programme.
+   * ONE BUILD AT A TIME (owner, 2026-11-30: "לעבוד בצורה טורית"). When a build ends, the
+   * next client in line starts from the programme as the server holds it NOW — never from
+   * a copy taken when he queued it.
+   */
+  function brainNext() {
+    if (cvBrain.running || !cvBrain.queue.length) return;
+    var next = cvBrain.queue.shift();
+    api({ action: "read", programId: next.pid }).then(function (r) {
+      if (r.status !== 200 || !r.body.ok || !r.body.program) {
+        cvBrain.errors[next.pid] = "לא הצלחתי לפתוח את התוכנית כדי להתחיל לבנות";
+        renderBrainPanel();
+        brainNext();
+        return;
+      }
+      if (!brainBegin(r.body.program, next.blockIndex, next.why)) {
+        renderBrainPanel();
+        brainNext();
+      }
+    });
+  }
+
+  /**
+   * One week at a time, into THIS build's client — never "whichever client is open".
+   *
+   * Until 24.2 every step read and wrote S.program, the client on screen, while the panel
+   * told him he could work on another client meanwhile. Opening another client mid-build
+   * pointed the next save at the wrong programme (owner's demo test, 2026-11-30). The build
+   * now carries its own programme, its own block number and its own id from start to end.
    *
    * SERIAL, and the next week is asked for only after this one is SAVED: each call has
    * to see the weeks before it or all of them reach the same conclusions and the month
@@ -12555,34 +12792,39 @@ tryRestoreAdminSession();
    */
   function brainStep() {
     var L = brainLibs();
-    if (!L.brief || !L.plan || !S.program) return;
-    var blockIndex = currentBlockIndex();
-    var win = L.brief.blockWeekWindow(S.program, blockIndex);
+    var P = cvBrain.prog;
+    if (!L.brief || !L.plan || !P) return;
+    var blockIndex = cvBrain.blockIndex;
+    var win = L.brief.blockWeekWindow(P, blockIndex);
     var plan = L.plan.planFor({ weeks: win.weeks });
     cvBrain.total = plan.total;
     if (plan.done) {
       cvBrain.running = false;
       cvBrain.week = 0;
-      banner("good", "החודש נכתב — " + plan.total + " שבועות. עבור עליו, ואז שלח ללקוח.");
-      renderDetail();
+      cvBrain.weekStartedAt = 0;
+      var whose = S.program && S.program.programId === cvBrain.pid ? "" : " של " + cvBrain.name;
+      banner("good", "החודש" + whose + " נכתב — " + plan.total + " שבועות. עבור עליו, ואז שלח ללקוח.");
+      if (S.program && S.program.programId === cvBrain.pid) renderDetail();
+      renderBrainPanel();
+      brainNext();
       return;
     }
     var localWeek = plan.next;
     cvBrain.running = true;
     cvBrain.week = localWeek;
+    cvBrain.weekStartedAt = Date.now();
     renderBrainPanel();
+    if (S.program && S.program.programId === cvBrain.pid) renderDetail();
 
     /* Week 1 of the block is the block itself; the rest are fills. A block that
        continues a plan carries the month before it (owner's brain agent, 2026-09-08). */
     var req = L.brief.blockRequestFor({
-      program: S.program,
+      program: P,
       blockIndex: blockIndex,
-      handoff: clientBlockHandoff(blockIndex),
+      handoff: clientBlockHandoff(blockIndex, P),
     });
     if (!req.ok) {
-      cvBrain.running = false;
-      cvBrain.error = req.why || "לא ניתן לבנות";
-      renderBrainPanel();
+      brainFail(req.why || "לא ניתן לבנות");
       return;
     }
     var body;
@@ -12597,9 +12839,7 @@ tryRestoreAdminSession();
         blockStartWeek: req.blockStartWeek,
       });
       if (!body) {
-        cvBrain.running = false;
-        cvBrain.error = "לא הצלחתי להרכיב את הבקשה לשבוע " + localWeek;
-        renderBrainPanel();
+        brainFail("לא הצלחתי להרכיב את הבקשה לשבוע " + localWeek);
         return;
       }
       body.adminProgramming = true;
@@ -12616,15 +12856,16 @@ tryRestoreAdminSession();
       .then(function (x) {
         var j = x.j || {};
         if (!x.ok || !j.ok) {
-          cvBrain.running = false;
-          cvBrain.error =
+          brainFail(
             typeof friendlyCoachError === "function"
               ? friendlyCoachError(j, x.status)
-              : (j.error || "המאמן לא ענה");
-          renderBrainPanel();
+              : (j.error || "המאמן לא ענה")
+          );
           return;
         }
-        if (typeof showBrickFlags === "function") showBrickFlags(j);
+        if (typeof showBrickFlags === "function" && S.program && S.program.programId === cvBrain.pid) {
+          showBrickFlags(j);
+        }
         brainNoteCheck(j);
         var week = null;
         if (localWeek === 1) {
@@ -12632,10 +12873,8 @@ tryRestoreAdminSession();
           var builtWeeks = (built && built.weeks) || [];
           week = builtWeeks.length ? Object.assign({}, builtWeeks[0], { weekIndex: 1 }) : null;
           /* AND IF THE WHOLE BLOCK WOULD NOT PARSE, TAKE THE WEEK THE SERVER ALREADY SAVED.
-             parseBlockFromText needs a closing BLOCK_JSON>>> or a text ending in "}", and a
-             truncated answer has neither — so a studio brick cut off in week four threw away
-             week one as well, which HAD arrived whole and was sitting right there in j.week
-             (2026-10-05). One rescued week is a week he can send; nothing is nothing. */
+             A truncated answer has no closing marker — so a studio brick cut off in week four
+             threw away week one as well, which HAD arrived whole in j.week (2026-10-05). */
           if (!week && j.week && j.week.days) {
             week = Object.assign({}, j.week, { weekIndex: 1 });
             builtWeeks = [];
@@ -12643,94 +12882,103 @@ tryRestoreAdminSession();
           /* The block also comes back with the HEADERS of the weeks after it — theme,
              phase and the day map — and those are the plan the fills are written
              against, so they are kept now rather than asked for again. */
-          brainSaveWeek(localWeek, week, builtWeeks.slice(1), j);
+          brainSaveWeek(localWeek, week, builtWeeks.slice(1), j, false);
           return;
         }
         week = j.week || null;
-        brainSaveWeek(localWeek, week, [], j);
+        brainSaveWeek(localWeek, week, [], j, false);
       })
       .catch(function (e) {
-        cvBrain.running = false;
-        cvBrain.error = "שגיאת רשת: " + String((e && e.message) || e).slice(0, 120);
-        renderBrainPanel();
+        brainFail("שגיאת רשת: " + String((e && e.message) || e).slice(0, 120));
       });
   }
 
   /**
-   * Write what came back into the programme, and only into this block's weeks.
+   * Write what came back into THIS build's programme, and only into this block's weeks.
    *
    * Through the ordinary save, so the version check that refuses a stale write applies
-   * exactly as it does to a day he types himself.
+   * exactly as it does to a day he types himself. If he saved something on this client
+   * meanwhile, the week is re-applied ONCE onto the fresh copy — the paid answer is not
+   * thrown away for a version number.
    */
-  function brainSaveWeek(localWeek, week, headers, res) {
+  function brainSaveWeek(localWeek, week, headers, res, retried) {
     var L = brainLibs();
     if (!week || !week.days) {
-      cvBrain.running = false;
-      cvBrain.error = res && res.truncated === true ? "התשובה נקטעה באמצע" : "השבוע חזר בלי ימים";
-      renderBrainPanel();
+      brainFail(res && res.truncated === true ? "התשובה נקטעה באמצע" : "השבוע חזר בלי ימים");
       return;
     }
-    var blockIndex = currentBlockIndex();
-    var win = L.brief.blockWeekWindow(S.program, blockIndex);
+    var P = cvBrain.prog;
+    var win = L.brief.blockWeekWindow(P, cvBrain.blockIndex);
     var weeks;
     try {
-      weeks = JSON.parse(JSON.stringify(S.program.weeks || []));
+      weeks = JSON.parse(JSON.stringify(P.weeks || []));
     } catch (e) {
-      cvBrain.running = false;
-      cvBrain.error = "לא הצלחתי להעתיק את התוכנית";
-      renderBrainPanel();
+      brainFail("לא הצלחתי להעתיק את התוכנית");
       return;
     }
     var target = win.fromIndex + localWeek - 1;
     if (!weeks[target]) {
-      cvBrain.running = false;
-      cvBrain.error = "השבוע הזה לא קיים בתוכנית";
-      renderBrainPanel();
+      brainFail("השבוע הזה לא קיים בתוכנית");
       return;
     }
-    var applied = L.plan.applyWeek({ weeks: [weeks[target]] }, Object.assign({}, week, { weekIndex: 1 }));
+    /* THE SCHEDULE IS THE SOFTWARE'S (owner, 2026-11-30): a session stands only where the
+       questionnaire put one — its training and recovery days, or its first N slots — and
+       every other day is emptied, or carries the rest card where rest days are shown. */
+    var plan = brainSchedulePlan(P);
+    var enforced = L.plan.enforceSchedule(week, plan);
+    if (enforced.removed.length) {
+      cvBrain.restFixes = (cvBrain.restFixes || 0) + enforced.removed.length;
+    }
+    var applied = L.plan.applyWeek({ weeks: [weeks[target]] }, Object.assign({}, enforced.week, { weekIndex: 1 }));
     if (!applied.ok) {
-      cvBrain.running = false;
-      cvBrain.error = applied.error || "לא הצלחתי לכתוב את השבוע";
-      renderBrainPanel();
+      brainFail(applied.error || "לא הצלחתי לכתוב את השבוע");
       return;
     }
     weeks[target] = Object.assign({}, applied.block.weeks[0], { weekIndex: weeks[target].weekIndex });
-    /* The headers of the weeks still to come — the plan the fills are written against. */
+    /* The headers of the weeks still to come — the plan the fills are written against —
+       carry the same schedule, so the fills are asked for the right days. */
     for (var h = 0; h < (headers || []).length; h++) {
       var idx = win.fromIndex + localWeek + h;
       if (!weeks[idx] || !headers[h]) continue;
+      var head = L.plan.enforceSchedule({ overview: headers[h].overview }, plan).week;
       weeks[idx] = Object.assign({}, weeks[idx], {
         phase: String(headers[h].phase || weeks[idx].phase || ""),
         theme: String(headers[h].theme || weeks[idx].theme || ""),
         summaryLine: String(headers[h].summaryLine || weeks[idx].summaryLine || ""),
-        overview: Array.isArray(headers[h].overview) && headers[h].overview.length
-          ? headers[h].overview.slice(0, 7)
+        overview: Array.isArray(head.overview) && head.overview.length
+          ? head.overview.slice(0, 7)
           : weeks[idx].overview,
       });
     }
 
+    var pid = cvBrain.pid;
     api({
       action: "save",
-      programId: S.program.programId,
-      expectedVersion: S.program.version,
+      programId: pid,
+      expectedVersion: P.version,
       program: { weeks: weeks },
     }).then(function (r) {
-      if (r.status === 409) {
-        cvBrain.running = false;
-        cvBrain.error = "מישהו שמר בינתיים — פותח מחדש";
-        openClient(S.program.programId);
+      if (r.status === 409 && !retried) {
+        api({ action: "read", programId: pid }).then(function (rr) {
+          if (rr.status !== 200 || !rr.body.ok || !rr.body.program) {
+            brainFail("מישהו שמר בינתיים, ולא הצלחתי לקרוא את התוכנית מחדש");
+            return;
+          }
+          cvBrain.prog = rr.body.program;
+          brainSaveWeek(localWeek, week, headers, res, true);
+        });
         return;
       }
       if (r.status !== 200 || !r.body.ok) {
-        cvBrain.running = false;
-        cvBrain.error = "השבוע נבנה אבל לא נשמר — " + ((r.body && r.body.error) || "?");
-        renderBrainPanel();
+        brainFail("השבוע נבנה אבל לא נשמר — " + ((r.body && r.body.error) || "?"));
         return;
       }
-      S.program = r.body.program;
-      /* On screen the moment it is saved: he watches the month fill in. */
-      renderDetail();
+      cvBrain.prog = r.body.program;
+      /* On screen the moment it is saved — if this client is the one on screen. */
+      if (S.program && S.program.programId === pid) {
+        S.program = cvBrain.prog;
+        renderDetail();
+      }
       renderBrainPanel();
       brainStep();
     });
@@ -12770,98 +13018,112 @@ tryRestoreAdminSession();
    * asks about sessions per week and standing emphases, which is a different product
    * (owner, 2026-09-03).
    */
-  function fillAthleteScheduleTab(p) {
-    var a = (p && p.athleteIntake) || {};
-    var trains = {};
-    var listed = Array.isArray(a.trainingDays) ? a.trainingDays : [];
+  /* The continuation's schedule answers, while the card is open. */
+  var aSched = null;
+  var aSchedPopup = false;
+
+  /**
+   * The schedule as the individual answered it last time — in the shape the shared tab holds.
+   * A client from before 2026-11-30 named weekdays and got a dated month with rest days: that
+   * is "fixed days, rest days shown, pinned to a date", so it opens exactly as it was.
+   */
+  function athleteSchedFrom(a) {
+    a = a || {};
+    var listed = Array.isArray(a.trainingDays) ? a.trainingDays.slice() : [];
     if (!listed.length && a.trainingDaysMap && typeof a.trainingDaysMap === "object") {
-      listed = Object.keys(a.trainingDaysMap).filter(function (k) {
-        return a.trainingDaysMap[k] === true;
-      });
+      listed = Object.keys(a.trainingDaysMap).filter(function (k) { return a.trainingDaysMap[k] === true; });
     }
-    listed.forEach(function (d) { trains[String(d)] = true; });
-    var mins = parseInt(a.sessionMinutes, 10) > 0 ? parseInt(a.sessionMinutes, 10) : 0;
-    var byDay = a.sessionMinutesByDay && typeof a.sessionMinutesByDay === "object" ? a.sessionMinutesByDay : {};
-    var differs = a.sessionTimesDiffer === true || Object.keys(byDay).length > 0;
-    if (el("inADays")) {
-      el("inADays").innerHTML = DAY_KEYS_LOCAL.map(function (k) {
-        return '<label class="emph-day"><input type="checkbox" data-a-day="' + esc(k) + '"' +
-          (trains[k] ? " checked" : "") + "><span>" + esc(dayLabel(k)) + "</span></label>";
-      }).join("");
-    }
-    if (el("inASessionMinutes")) el("inASessionMinutes").value = mins || "";
-    if (el("inADiffer")) el("inADiffer").checked = differs;
-    var deloadOn = parseInt(a.deloadEveryWeeks, 10) > 0;
-    if (el("inADeload")) el("inADeload").value = deloadOn ? parseInt(a.deloadEveryWeeks, 10) : "";
-    if (el("inADeloadOn")) el("inADeloadOn").checked = deloadOn;
-    if (el("inADeloadWrap")) el("inADeloadWrap").hidden = !deloadOn;
-    renderAthletePerDayMinutes(trains, byDay, mins);
-  }
-
-  /* One box per training day, prefilled with the main number so only the odd day is
-     edited. Shown only when he says the days differ. */
-  function renderAthletePerDayMinutes(trains, byDay, mins) {
-    var host = el("inAPerDay");
-    var wrap = el("inAPerDayWrap");
-    var differs = !!(el("inADiffer") && el("inADiffer").checked);
-    if (wrap) wrap.hidden = !differs;
-    if (!host) return;
-    var picked = trains || readAthleteDayTicks();
-    var minutes = byDay || {};
-    var fallback = mins || parseInt(el("inASessionMinutes") ? el("inASessionMinutes").value : 0, 10) || 0;
-    host.innerHTML = DAY_KEYS_LOCAL.filter(function (k) {
-      return picked[k] === true;
-    })
-      .map(function (k) {
-        var v = parseInt(minutes[k], 10) > 0 ? parseInt(minutes[k], 10) : fallback || "";
-        return '<label class="emph-day"><span>' + esc(dayLabel(k)) + "</span>" +
-          '<input type="number" min="20" max="180" class="inline-num" data-a-day-mins="' +
-          esc(k) + '" value="' + esc(v) + '"></label>';
-      })
-      .join("");
-  }
-
-  function readAthleteDayTicks() {
-    var out = {};
-    var boxes = document.querySelectorAll("#inADays input[data-a-day]");
-    for (var i = 0; i < boxes.length; i++) {
-      if (boxes[i].checked) out[boxes[i].getAttribute("data-a-day")] = true;
-    }
-    return out;
-  }
-
-  /** What the individual's schedule tab now says. */
-  function readAthleteScheduleTab() {
-    var trains = readAthleteDayTicks();
-    var days = DAY_KEYS_LOCAL.filter(function (k) {
-      return trains[k] === true;
-    });
-    var differs = !!(el("inADiffer") && el("inADiffer").checked);
-    var byDay = {};
-    if (differs) {
-      var boxes = document.querySelectorAll("#inAPerDay input[data-a-day-mins]");
-      for (var i = 0; i < boxes.length; i++) {
-        var k = boxes[i].getAttribute("data-a-day-mins");
-        var v = parseInt(boxes[i].value, 10);
-        if (trains[k] === true && v >= 20 && v <= 180) byDay[k] = v;
-      }
-    }
-    var mainMins = parseInt(el("inASessionMinutes") ? el("inASessionMinutes").value : 0, 10) || 0;
-    var deloadOn = !!(el("inADeloadOn") && el("inADeloadOn").checked);
-    var every = parseInt(el("inADeload") ? el("inADeload").value : 0, 10) || 0;
-    var map = {};
-    days.forEach(function (d) { map[d] = true; });
+    var legacy = a.fixedDays === undefined && a.sessionsPerWeek === undefined;
+    var n = parseInt(a.sessionsPerWeek, 10) || listed.length || 0;
     return {
-      trainingDays: days,
+      sessionsPerWeek: n,
+      fixedDays: legacy ? listed.length > 0 : a.fixedDays === true,
+      trainingDays: listed,
+      showRestDays: legacy ? listed.length > 0 : a.showRestDays === true,
+      pinToDate: legacy ? listed.length > 0 : a.pinToDate === true,
+      sessionMinutes: parseInt(a.sessionMinutes, 10) > 0 ? parseInt(a.sessionMinutes, 10) : 60,
+      deloadWeek: parseInt(a.deloadEveryWeeks, 10) > 0,
+      deloadEveryWeeks: parseInt(a.deloadEveryWeeks, 10) || "",
+      activeRecovery: a.activeRecoveryPref === "yes" ? "yes" : "no",
+      activeRecoveryDays: Array.isArray(a.activeRecoveryDays)
+        ? a.activeRecoveryDays
+        : a.activeRecoveryDay ? [a.activeRecoveryDay] : [],
+    };
+  }
+
+  function drawAthleteSched() {
+    var host = el("inASchedHost");
+    if (!host || !window.SchedulePane) return;
+    host.innerHTML = window.SchedulePane.html(aSched || {}, {
+      kind: "athlete",
+      prefix: "ias",
+      sessionsOptions: [2, 3, 4, 5, 6, 7],
+      deloadMin: 4,
+      deloadMax: 12,
+      blockWeeks: 4,
+      popupOpen: aSchedPopup,
+    });
+    if (host._bound) return;
+    host._bound = true;
+    var onEvent = function (ev) {
+      var t = ev.target;
+      if (!t || !t.id || !/^ias/.test(t.id)) return;
+      if (ev.type === "click" && !/^ias(ArEdit|PopDone|PopCancel)$/.test(t.id)) return;
+      var res = window.SchedulePane.change(document, "ias", aSched || {}, "athlete", t.id, aSchedPopup);
+      aSched = res.state;
+      aSchedPopup = res.popup;
+      drawAthleteSched();
+    };
+    host.addEventListener("change", onEvent);
+    host.addEventListener("click", onEvent);
+  }
+
+  /**
+   * The individual's week, opened on the week they are already on — in the same tab their
+   * first questionnaire asks it in (owner, 2026-11-30).
+   */
+  function fillAthleteScheduleTab(p) {
+    aSched = athleteSchedFrom((p && p.athleteIntake) || {});
+    aSchedPopup = false;
+    drawAthleteSched();
+  }
+
+  /** What the individual's schedule tab now says, as a patch on their answers. */
+  function readAthleteScheduleTab() {
+    if (window.SchedulePane && el("iasSessions")) {
+      aSched = window.SchedulePane.read(document, "ias", aSched || {}, "athlete");
+    }
+    var v = window.SchedulePane ? window.SchedulePane.normalize(aSched || {}, "athlete") : {};
+    var map = {};
+    (v.trainingDays || []).forEach(function (d) { map[d] = true; });
+    var every = parseInt((aSched || {}).deloadEveryWeeks, 10) || 0;
+    return {
+      sessionsPerWeek: v.sessionsPerWeek || 0,
+      fixedDays: v.fixedDays === true,
+      trainingDays: v.trainingDays || [],
       /* The server shapes the month from this map, so it travels with the block. */
       trainingDaysMap: map,
-      sessionTimesDiffer: differs,
-      /* One number and "they all differ" cannot both be the answer. */
-      sessionMinutes: differs ? 0 : mainMins >= 20 && mainMins <= 180 ? mainMins : 0,
-      sessionMinutesByDay: byDay,
+      showRestDays: v.showRestDays === true,
+      pinToDate: v.pinToDate === true,
+      sessionMinutes: v.sessionMinutes || 60,
+      /* Gone with "Different times on different days" (owner, 2026-11-30). */
+      sessionTimesDiffer: false,
+      sessionMinutesByDay: {},
       /* NOT ASKED FOR IS ZERO. It used to land on four whenever the box was empty. */
-      deloadEveryWeeks: deloadOn && every >= 4 && every <= 12 ? every : 0,
+      deloadEveryWeeks: v.deloadWeek && every >= 4 && every <= 12 ? every : 0,
+      activeRecoveryPref: v.activeRecovery,
+      activeRecoveryDays: v.activeRecoveryDays || [],
+      activeRecoveryDay: (v.activeRecoveryDays || [])[0] || "",
     };
+  }
+
+  /** The schedule tab's own gaps, for the end-of-card popup. */
+  function athleteSchedProblems() {
+    if (!isIndividualClient() || !window.SchedulePane) return [];
+    if (el("iasSessions")) aSched = window.SchedulePane.read(document, "ias", aSched || {}, "athlete");
+    return window.SchedulePane.problems(aSched || {}, { kind: "athlete", deloadMin: 4, deloadMax: 12 }).map(function (p) {
+      return p.msg;
+    });
   }
 
   /** Sun…Sat, in the owner's own words. */
@@ -13203,19 +13465,15 @@ tryRestoreAdminSession();
           : 0,
       noCapacityCap: !!(el("inNoCap") && el("inNoCap").checked),
       avoidInProgram: el("inAvoidProgram") ? el("inAvoidProgram").value.trim() : "",
-      /* "" when neither is ticked — never a mode the owner did not choose. */
-      scheduleMode: el("inSchedCount").checked
-        ? "session_count"
-        : el("inSchedWeekly").checked
-        ? "weekly_schedule"
-        : "",
+      /* Sessions only, always (owner, 2026-11-30). No rest days, no weekday emphases. */
+      scheduleMode: "session_count",
       sessionsPerWeek: sessions,
       sessionsDiffer: el("inSessionsDiffer").checked,
       sessionTypes: types,
-      includeRestDays: el("inRestDays").checked,
-      restDays: restDaysFromForm(),
-      dayEmphasisEnabled: el("inEmphasis").checked,
-      dayEmphasis: emphasis,
+      includeRestDays: false,
+      restDays: {},
+      dayEmphasisEnabled: false,
+      dayEmphasis: {},
       deloadWeek: el("inDeload").checked,
       deloadEveryWeeks: Number(el("inDeloadAt").value) || 0,
       sessionMinutes: Number(el("inMinutes").value) || 0,
@@ -13297,15 +13555,11 @@ tryRestoreAdminSession();
        genuinely is complete, so it never claims a room owns something it does not. */
     syncEquipPreset();
 
-    el("inSchedCount").checked = v.scheduleMode === "session_count";
-    el("inSchedWeekly").checked = v.scheduleMode === "weekly_schedule";
     if (el("inMaxAtOnce")) el("inMaxAtOnce").value = v.maxAthletesAtOnce || "";
     if (el("inNoCap")) el("inNoCap").checked = v.noCapacityCap === true;
     if (el("inAvoidProgram")) el("inAvoidProgram").value = v.avoidInProgram || "";
     el("inSessions").value = v.sessionsPerWeek || "";
     el("inSessionsDiffer").checked = v.sessionsDiffer === true;
-    el("inRestDays").checked = v.includeRestDays === true;
-    el("inEmphasis").checked = v.dayEmphasisEnabled === true;
     el("inDeload").checked = v.deloadWeek === true;
     el("inDeloadAt").value = v.deloadEveryWeeks || "";
     el("inMinutes").value = v.sessionMinutes || "";
@@ -13442,16 +13696,8 @@ tryRestoreAdminSession();
     /* Schedule: nothing is ticked until the owner picks, and each choice reveals only
        its own sub-tree. Neither branch is shown while no mode is chosen — an indented
        question under an unticked parent is what made the tab read as a flat list. */
-    var byCount = el("inSchedCount").checked;
-    var byWeek = el("inSchedWeekly").checked;
-    el("inSessions").hidden = !byCount;
-    el("inDifferWrap").hidden = !byCount;
-    el("inWeeklyWrap").hidden = !byWeek;
-    el("inCountHint").textContent = byCount
-      ? "No weekday attached — the coach delivers them whenever suits their groups."
-      : byWeek
-      ? "Sessions sit on weekdays, Sun–Sat."
-      : "Pick how the place trains: a weekly session count, or a full weekly plan.";
+    el("inCountHint").textContent =
+      "No weekday attached — the coach delivers them whenever suits their groups. No rest days.";
 
     /* session_count → do the sessions differ? The boxes appear ONLY when they do. */
     var differ = el("inSessionsDiffer").checked;
@@ -13463,12 +13709,6 @@ tryRestoreAdminSession();
 
     /* weekly_schedule → rest days, then standing per-day emphases. */
     if (el("inChangesWrap")) el("inChangesWrap").hidden = !el("inHasChanges").checked;
-    var restOn = el("inRestDays").checked;
-    el("inRestDaysWrap").hidden = !restOn;
-    el("inRestHint").textContent = restOn
-      ? "Rest days are part of the plan — say which days they are."
-      : "Rest days are not planned — the coach decides. (Default.)";
-    el("inWeekDays").hidden = !el("inEmphasis").checked;
 
     /* Said plainly, because "60" and "60 including the warm-up" are two different
        sessions and only one of them is what the room actually has. */
@@ -13505,7 +13745,8 @@ tryRestoreAdminSession();
      seventh of the screen wide cannot be written in. */
   function buildWeekRows() {
     var CI = window.CLIENT_INTAKE;
-    if (!CI) return;
+    /* The weekly plan left the studio card on 2026-11-30; nothing to build. */
+    if (!CI || !el("inWeekDayRow")) return;
     el("inWeekDayRow").innerHTML = CI.DAY_KEYS.map(function (k) {
       return '<label class="emph-day"><input id="inEm-' + k + '" type="checkbox" data-emph="' + k + '">' +
         "<span>" + esc(CI.DAY_LABELS[k]) + "</span></label>";
@@ -13567,8 +13808,8 @@ tryRestoreAdminSession();
       form.monthlyAmount = S.program.monthlyAmount || 0;
       form.paymentMethod = S.program.paymentMethod || "";
     }
-    var problems = CI ? CI.validateIntake(form) : [];
-    if (problems.length) { el("createErr").textContent = problems.join(" "); return; }
+    var problems = (CI ? CI.validateIntake(form) : []).concat(S.blockMode ? athleteSchedProblems() : []);
+    if (problems.length) { intakeGapsPopup(intakeGapRows(problems)); return; }
     var btn = el("saveIntakeBtn");
     btn.disabled = true;
     api({
@@ -13614,6 +13855,37 @@ tryRestoreAdminSession();
     return { equipmentList: list };
   }
 
+  /**
+   * WHAT IS MISSING, AND WHERE — the same popup every questionnaire ends on (owner,
+   * 2026-11-30). The library's messages are the rules; this only says which tab asks each.
+   */
+  function intakeGapRows(problems) {
+    var tabs = intakeDefs();
+    var idx = function (id) {
+      for (var i = 0; i < tabs.length; i++) if (tabs[i].id === id) return i;
+      return -1;
+    };
+    var where = function (msg) {
+      if (/name is required|payment/i.test(msg)) return "profile";
+      if (/equipment|running route|metres|station/i.test(msg)) return "equipment";
+      if (/age range|ability|group|population|kind of group/i.test(msg)) return "population";
+      return "schedule";
+    };
+    return problems.map(function (msg) {
+      var i = idx(where(msg));
+      if (i < 0) i = iStep;
+      return { step: i, tab: (tabs[i] && tabs[i].label) || "", msg: msg };
+    });
+  }
+  function intakeGapsPopup(rows) {
+    var card = el("intakeCard");
+    if (!card) return;
+    var old = card.querySelector(".sched-popup.gaps");
+    if (old) old.parentNode.removeChild(old);
+    if (!rows || !window.SchedulePane) return;
+    card.insertAdjacentHTML("beforeend", window.SchedulePane.gapsHtml(rows, "siGapsClose"));
+  }
+
   function submitIntake() {
     el("createErr").textContent = "";
     var CI = window.CLIENT_INTAKE;
@@ -13625,8 +13897,8 @@ tryRestoreAdminSession();
       form.monthlyAmount = S.program.monthlyAmount || 0;
       form.paymentMethod = S.program.paymentMethod || "";
     }
-    var problems = CI ? CI.validateIntake(form) : [];
-    if (problems.length) { el("createErr").textContent = problems.join(" "); return; }
+    var problems = (CI ? CI.validateIntake(form) : []).concat(S.blockMode ? athleteSchedProblems() : []);
+    if (problems.length) { intakeGapsPopup(intakeGapRows(problems)); return; }
     var btn = el("createBtn");
     btn.disabled = true;
     if (S.blockMode) {
@@ -13762,7 +14034,7 @@ tryRestoreAdminSession();
     bindCalGestures();
     bindLevelExclusivity();
     /* The version badge is the page's, painted by syncAdminVersionLabels(). */
-    ["inSessionsDiffer", "inRestDays", "inEmphasis", "inDeload", "inADeloadOn", "inHasChanges", "inNoCap"]
+    ["inSessionsDiffer", "inDeload", "inHasChanges", "inNoCap"]
       .forEach(function (id) {
         var n = el(id);
         if (n) n.addEventListener("change", syncIntakeConditionals);
@@ -13772,16 +14044,7 @@ tryRestoreAdminSession();
     if (el("inACompetitor")) {
       el("inACompetitor").addEventListener("change", syncAthleteImproveVisibility);
     }
-    if (el("inADiffer")) {
-      el("inADiffer").addEventListener("change", function () {
-        renderAthletePerDayMinutes(null, null, 0);
-      });
-    }
-    if (el("inADays")) {
-      el("inADays").addEventListener("change", function () {
-        renderAthletePerDayMinutes(null, null, 0);
-      });
-    }
+
     el("inSessions").addEventListener("input", function () {
       if (el("inSessionsDiffer").checked) buildSessionBoxes();
     });
@@ -13790,10 +14053,12 @@ tryRestoreAdminSession();
     el("inDeloadAt").addEventListener("input", syncIntakeConditionals);
     el("inMinutes").addEventListener("input", syncIntakeConditionals);
     /* Ticking a weekday reveals its note. Delegated, because the rows are rebuilt. */
-    el("inWeekDays").addEventListener("change", function (ev) {
-      var k = ev.target && ev.target.getAttribute && ev.target.getAttribute("data-emph");
-      if (k) syncEmphasisRow(k);
-    });
+    if (el("inWeekDays")) {
+      el("inWeekDays").addEventListener("change", function (ev) {
+        var k = ev.target && ev.target.getAttribute && ev.target.getAttribute("data-emph");
+        if (k) syncEmphasisRow(k);
+      });
+    }
     el("iNext").addEventListener("click", function () {
       if (iStep < intakeDefs().length - 1) { iStep++; renderIntakeTabs(); }
     });

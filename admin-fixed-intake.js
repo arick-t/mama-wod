@@ -245,15 +245,21 @@
       trainingLocations: {},
       trainingLocationOther: "",
       trainingSetup: "",
+      sessionsPerWeek: 0,
+      fixedDays: false,
       trainingDays: [],
+      showRestDays: false,
+      pinToDate: false,
+      deloadAsked: false,
       scheduleNotes: "",
       activeRecoveryPref: "no",
       activeRecoveryDay: "",
+      activeRecoveryDays: [],
       skills: {},
       lifts: {},
       sessionLimits: "",
-      /* Minutes per session. 0 = not answered. */
-      sessionMinutes: 0,
+      /* Minutes per session — sixty unless he changes it (owner, 2026-11-30). */
+      sessionMinutes: 60,
       sessionTimesDiffer: false,
       competitor: false,
       /* What this athlete pays. Asked here for the same reason a studio is asked in
@@ -389,6 +395,13 @@
     syncAdminFixedIntakeUi();
   };
 
+  /* RECOVERY LIVES IN THE SCHEDULE TAB (owner, 2026-11-30: "אנחנו לא צריכים לשונית RECOVERY
+     היא למעשה חלק מה לו"ז"). The shared contract still lists the app's historic nine steps;
+     this card asks eight-minus-one. */
+  function steps() {
+    return C().FIXED_STEPS.filter(function (k) { return k !== "recovery"; });
+  }
+
   function setFixedErr(msg) {
     var err = document.getElementById("adminFixedErr");
     if (err) err.textContent = msg || "";
@@ -409,8 +422,8 @@
 
   function renderStep(step) {
     var S = C();
-    var total = S.FIXED_STEPS.length;
-    var key = S.FIXED_STEPS[step] || "profile";
+    var total = steps().length;
+    var key = steps()[step] || "profile";
     var st = intakeState;
     var html =
       '<p class="pprog-fixed-step">Step ' +
@@ -516,121 +529,17 @@
         }) +
         "</div>";
     } else if (key === "schedule") {
-      var days = Array.isArray(st.trainingDays) ? st.trainingDays : [];
-      html +=
-        '<p class="pprog-fixed-title">Weekly schedule</p>' +
-        '<p class="pprog-fixed-note">Mark training days. Optional notes for rest / session length.</p>' +
-        '<div class="pprog-fixed-days">';
-      for (var di = 0; di < S.DAY_KEYS.length; di++) {
-        var dk = S.DAY_KEYS[di];
-        html +=
-          '<label><input type="checkbox" data-fx-day="' +
-          esc(dk) +
-          '"' +
-          (days.indexOf(dk) >= 0 ? " checked" : "") +
-          "> " +
-          esc(S.DAY_LABELS[dk] || dk) +
-          "</label>";
-      }
-      var mins = parseInt(st.sessionMinutes, 10);
-      var differs = st.sessionTimesDiffer === true || !!String(st.sessionLimits || "").trim();
-      html +=
-        "</div>" +
-        /* The length of a session, as a number — the same question a studio answers,
-           asked the same way (owner, 2026-09-02). */
-        '<div class="pprog-fixed-row">' +
-        /* Hidden the moment he says the days differ: one number and "they are all
-           different" cannot both be the answer, and showing both invites him to
-           believe the number still means something (owner, 2026-09-02). */
-        '<span class="pprog-fixed-len" id="adm-fx-len-wrap"' + (differs ? ' hidden' : "") + ">" +
-        '<label class="pprog-fixed-inline" for="adm-fx-minutes">Session length (minutes)</label>' +
-        '<input id="adm-fx-minutes" type="number" min="20" max="120" class="pprog-fixed-num" value="' +
-        esc(mins > 0 ? mins : "") +
-        '" placeholder="—">' +
-        "</span>" +
-        '<label class="pprog-fixed-inline"><input type="checkbox" id="adm-fx-times-differ"' +
-        (differs ? " checked" : "") +
-        ' onchange="adminFixedToggleTimes()"> Different times on different days</label>' +
-        "</div>" +
-        /* Only when a single number cannot say it: "45 minutes, but Friday can be an
-           hour and a half". */
-        '<textarea id="adm-fx-limits" maxlength="600" placeholder="e.g. 45 min most days, Friday can be 90"' +
-        (differs ? "" : " hidden") +
-        ">" +
-        esc(st.sessionLimits || "") +
-        "</textarea>" +
-        /* One number per training day, and only when he says they differ - prefilled
-           with the main number so he changes the one day that is different. A note in a
-           free box ("weekends can reach 60") survived as prose and the coach flattened the
-           week to 45 (coach agent, 2026-09-03). */
-        '<div id="adm-fx-perday-wrap"' + (differs ? "" : " hidden") + ">" +
-        '<p class="pprog-fixed-note" style="margin-top:4px">How long is each day?</p>' +
-        '<div class="pprog-fixed-days">' +
-        days
-          .map(function (dk) {
-            var byDay = st.sessionMinutesByDay || {};
-            var val = parseInt(byDay[dk], 10) > 0 ? parseInt(byDay[dk], 10) : mins > 0 ? mins : "";
-            return '<label><span>' + esc(S.DAY_LABELS[dk] || dk) + "</span>" +
-              '<input type="number" min="20" max="180" class="pprog-fixed-num" data-fx-day-mins="' +
-              esc(dk) + '" value="' + esc(val) + '"></label>';
-          })
-          .join("") +
-        "</div></div>" +
-        /* NO DELOAD UNLESS THEY ASK FOR ONE.
-           The question used to be the other way round: a number field standing open at four,
-           a "No deload" box to switch it off, and a fallback to four if neither was touched -
-           so an athlete nobody asked still got a deload. Off by default, and ticking it opens
-           the only question that follows: how often (owner, 2026-09-22, POL-032). The studio
-           questionnaire has asked it this way since the start; this is the same shape. */
-        '<div class="pprog-fixed-row">' +
-        '<label class="pprog-fixed-inline"><input type="checkbox" id="adm-fx-deload-on"' +
-        (parseInt(st.deloadEveryWeeks, 10) > 0 ? " checked" : "") +
-        ' onchange="adminFixedDeloadToggled()"> Include a deload week</label>' +
-        '</div>' +
-        '<div class="pprog-fixed-row" id="admFxDeloadWrap"' +
-        (parseInt(st.deloadEveryWeeks, 10) > 0 ? "" : ' style="display:none"') +
-        ' aria-hidden="' + (parseInt(st.deloadEveryWeeks, 10) > 0 ? "false" : "true") + '">' +
-        '<label class="pprog-fixed-inline" for="adm-fx-deload">Under Yes — one deload week every</label>' +
-        '<input id="adm-fx-deload" type="number" min="4" max="12" class="pprog-fixed-num" value="' +
-        esc(parseInt(st.deloadEveryWeeks, 10) > 0 ? parseInt(st.deloadEveryWeeks, 10) : "") +
-        '" placeholder="5">' +
-        '<label class="pprog-fixed-inline">weeks — counted continuously, month after month</label>' +
-        "</div>" +
-        '<textarea id="adm-fx-schedule-notes" maxlength="500" placeholder="Optional: e.g. rest Thu+Sun">' +
-        esc(st.scheduleNotes || "") +
-        "</textarea>";
-    } else if (key === "recovery") {
-      var pref = st.activeRecoveryPref || "";
-      var prefDay = st.activeRecoveryDay || "";
-      var showAr = pref === "yes";
-      html +=
-        '<p class="pprog-fixed-title">Active recovery day?</p>' +
-        '<p class="pprog-fixed-note">Optional lighter day inside the training week (technique + easy engine). Not a full rest day.</p>' +
-
-        '<div class="pprog-fixed-radios">' +
-        '<label><input type="radio" name="admFxRecovery" value="no"' +
-        (pref === "no" || !pref ? " checked" : "") +
-        ' onchange="adminFixedRecoveryPrefChanged()"> <span><strong>No</strong> — do not include a weekly active recovery day. All training days are full sessions.</span></label>' +
-        '<label><input type="radio" name="admFxRecovery" value="yes"' +
-        (pref === "yes" ? " checked" : "") +
-        ' onchange="adminFixedRecoveryPrefChanged()"> <span><strong>Yes</strong> — include one lighter active recovery day each training week. It is not a deload; a deload is a whole week.</span></label>' +
-        '</div><div id="admFxRecoveryDayWrap" class="pprog-fixed-recovery-branch"' +
-        (showAr ? "" : ' style="display:none"') +
-        ' aria-hidden="' +
-        (showAr ? "false" : "true") +
-        '"><p class="pprog-fixed-note" style="margin-top:0">Under Yes — which day?</p><div class="pprog-fixed-days">';
-      for (var rdi = 0; rdi < S.DAY_KEYS.length; rdi++) {
-        var rdk = S.DAY_KEYS[rdi];
-        html +=
-          '<label><input type="radio" name="admFxRecoveryDay" value="' +
-          esc(rdk) +
-          '"' +
-          (prefDay && prefDay === rdk ? " checked" : "") +
-          "> " +
-          esc(S.DAY_LABELS[rdk] || rdk) +
-          "</label>";
-      }
-      html += "</div></div>";
+      /* ONE SCHEDULE TAB for the individual and the gym client, in the gym card's design
+         (owner, 2026-11-30). Recovery is asked at its foot. */
+      html += window.SchedulePane.html(schedState(), {
+        kind: "athlete",
+        prefix: "afs",
+        sessionsOptions: [2, 3, 4, 5, 6, 7],
+        deloadMin: 4,
+        deloadMax: 12,
+        blockWeeks: 4,
+        popupOpen: schedPopupOpen,
+      });
     } else if (key === "lifts") {
       html +=
         '<p class="pprog-fixed-title">Lifts &amp; run</p>' +
@@ -779,6 +688,7 @@
     el.setAttribute("lang", "en");
     el.setAttribute("dir", "ltr");
     el.innerHTML = renderStep(intakeState.fixedStep | 0);
+    bindSchedEvents();
     /* S is a local alias for the shared contract inside renderStep — it never existed
        here, so every render threw "S is not defined" and the intake could not start
        (owner, 2026-09-02). */
@@ -823,20 +733,21 @@
   function renderFixedTabs() {
     var host = document.getElementById("athleteIntakeTabs");
     var meta = document.getElementById("athleteIntakeStep");
-    var steps = C().FIXED_STEPS;
+    var stepList = steps();
     var here = intakeState.fixedStep | 0;
     if (here > (intakeState.fixedMax | 0)) intakeState.fixedMax = here;
-    if (meta) meta.textContent = "Step " + (here + 1) + " of " + steps.length;
+    if (meta) meta.textContent = "Step " + (here + 1) + " of " + stepList.length;
     if (!host) return;
     host.hidden = false;
     var reached = furthestReached();
-    host.innerHTML = steps
+    /* EVERY TAB IS OPEN, ALWAYS (owner, 2026-11-30). What is unfinished is said once, at the
+       end, by the popup that lists every gap and its tab. */
+    host.innerHTML = stepList
       .map(function (key, i) {
         var cls = i === here ? "on" : i < reached ? "done" : "";
         return (
           '<button type="button" role="tab" onclick="adminFixedGoto(' + i + ')" data-fx-step="' + i + '"' +
           (cls ? ' class="' + cls + '"' : "") +
-          (i > reached ? " disabled" : "") +
           ' aria-selected="' + (i === here ? "true" : "false") + '">' +
           (STEP_LABELS[key] || key) +
           "</button>"
@@ -861,17 +772,10 @@
     if (intakeState.busy) return;
     var want = parseInt(step, 10);
     var here = intakeState.fixedStep | 0;
-    if (!isFinite(want) || want === here) return;
-    if (want > furthestReached()) return;
-    if (want > here) {
-      window.adminFixedNext();
-      return;
-    }
-    /* Going back, the step being left is offered to the validator so its answers are
-       saved on the way out — EXCEPT on the last step, where "Next" is not a step at
-       all: it is "Build my plan", and it would send the whole questionnaire to the
-       coach's brain because he pressed a tab (owner, 2026-09-22). */
-    if (here < C().FIXED_STEPS.length - 1) window.adminFixedNext();
+    if (!isFinite(want) || want === here || want < 0 || want >= steps().length) return;
+    /* Whatever is on screen is kept on the way out — complete or not — and nothing blocks
+       the move. Never the build: a tab is a tab (owner, 2026-09-22). */
+    readStep(steps()[here]);
     intakeState.fixedStep = want;
     setFixedErr("");
     syncAdminFixedIntakeUi();
@@ -902,6 +806,7 @@
   window.adminFixedBack = function adminFixedBack() {
     if (intakeState.busy) return;
     if ((intakeState.fixedStep | 0) <= 0) return;
+    readStep(steps()[intakeState.fixedStep | 0]);
     intakeState.fixedStep = (intakeState.fixedStep | 0) - 1;
     syncAdminFixedIntakeUi();
   };
@@ -923,25 +828,6 @@
     var btn = document.getElementById("adm-fx-no-injuries-btn");
     return !!(btn && btn.getAttribute("aria-pressed") === "true");
   }
-
-  /* Ticking "different times" is what makes the free text exist. Untick and it goes
-     away rather than sitting there as an answer nobody meant to give. */
-  function adminFixedToggleTimes() {
-    var box = document.getElementById("adm-fx-times-differ");
-    var text = document.getElementById("adm-fx-limits");
-    if (!box || !text) return;
-    text.hidden = !box.checked;
-    /* The single number goes away with it — see the comment where it is rendered. */
-    var lenWrap = document.getElementById("adm-fx-len-wrap");
-    if (lenWrap) lenWrap.hidden = !!box.checked;
-    /* And one number per day appears in its place. */
-    var perDay = document.getElementById("adm-fx-perday-wrap");
-    if (perDay) perDay.hidden = !box.checked;
-    if (box.checked) {
-      try { text.focus(); } catch (e) {}
-    }
-  }
-  if (typeof window !== "undefined") window.adminFixedToggleTimes = adminFixedToggleTimes;
 
   /* Competing still changes what a block is for — peaking, testing, how heavy a week may
      get — but it no longer gates a list of its own: the goals above are asked of everyone
@@ -1000,30 +886,9 @@
     setFixedErr("");
   };
 
-  /* The cadence question exists only once a deload is asked for - same shape as the
-     recovery day above it (owner, 2026-09-22, POL-032). */
-  window.adminFixedDeloadToggled = function () {
-    var wrap = document.getElementById("admFxDeloadWrap");
-    var box = document.getElementById("adm-fx-deload-on");
-    if (!wrap || !box) return;
-    var on = !!box.checked;
-    wrap.style.display = on ? "" : "none";
-    wrap.setAttribute("aria-hidden", on ? "false" : "true");
-    if (on) {
-      var num = document.getElementById("adm-fx-deload");
-      if (num && !num.value) num.focus();
-    }
-    setFixedErr("");
-  };
-
-  window.adminFixedRecoveryPrefChanged = function () {
-    var wrap = document.getElementById("admFxRecoveryDayWrap");
-    if (!wrap) return;
-    var prefEl = document.querySelector('input[name="admFxRecovery"]:checked');
-    var yes = !!(prefEl && prefEl.value === "yes");
-    wrap.style.display = yes ? "" : "none";
-    wrap.setAttribute("aria-hidden", yes ? "false" : "true");
-  };
+  /* The deload tick, the recovery question and "different times on different days" moved
+     into the shared schedule tab on 2026-11-30 (admin-schedule-pane.js) — the last of the
+     three is gone altogether. Their old handlers went with the markup that called them. */
 
   /**
    * Ticking one place unticks the other.
@@ -1040,46 +905,37 @@
     else wrap.setAttribute("hidden", "");
   };
 
-  window.adminFixedNext = function adminFixedNext() {
-    if (intakeState.busy) return;
+  /**
+   * READ ONE TAB INTO THE ANSWERS — and never refuse to.
+   *
+   * Since 2026-11-30 every tab can be left at any time (owner: "אני יכול לעבור חופשי בין
+   * הלשוניות השונות גם אם לא סיימתי למלא"), so a tab's reader keeps whatever is on screen,
+   * complete or not. What is missing is decided once, from the answers, by intakeGaps().
+   */
+  function readStep(key) {
     var box = document.getElementById("intake-fixed");
     if (!box) return;
     var S = C();
-    var step = intakeState.fixedStep | 0;
-    var key = S.FIXED_STEPS[step] || "profile";
-    setFixedErr("");
-
     if (key === "profile") {
       var vals = {};
       var fields = box.querySelectorAll("[data-fx-id]");
+      if (!fields.length) return;
       for (var i = 0; i < fields.length; i++) {
         vals[fields[i].getAttribute("data-fx-id")] = String(fields[i].value || "").trim();
-      }
-      if (!vals.display_name || !vals.gender || !vals.age || !vals.bodyweight || !vals.experience) {
-        setFixedErr("Please fill all profile fields.");
-        return;
-      }
-      var ageN = parseInt(vals.age, 10);
-      var bwN = parseFloat(String(vals.bodyweight).replace(",", "."));
-      if (!isFinite(ageN) || ageN < 12 || ageN > 80) {
-        setFixedErr("Age should be a number between 12 and 80.");
-        return;
-      }
-      if (!isFinite(bwN) || bwN < 35 || bwN > 200) {
-        setFixedErr("Bodyweight should be between 35 and 200 kg.");
-        return;
       }
       var amountEl = document.getElementById("adm-fx-amount");
       var methodEl = document.getElementById("adm-fx-paymethod");
       var amountN = amountEl ? parseInt(amountEl.value, 10) : 0;
       intakeState.monthlyAmount = amountN > 0 && amountN <= 99999 ? amountN : 0;
       intakeState.paymentMethod = methodEl ? String(methodEl.value || "").trim().slice(0, 200) : "";
-      intakeState.displayName = vals.display_name.slice(0, 80);
-      intakeState.gender = vals.gender.slice(0, 16).toLowerCase();
+      intakeState.displayName = String(vals.display_name || "").slice(0, 80);
+      intakeState.gender = String(vals.gender || "").slice(0, 16).toLowerCase();
       intakeState.preferredLanguage = "en";
-      intakeState.age = String(ageN);
-      intakeState.bodyweight = String(bwN);
-      intakeState.experience = vals.experience.slice(0, 120);
+      var ageN = parseInt(vals.age, 10);
+      var bwN = parseFloat(String(vals.bodyweight || "").replace(",", "."));
+      intakeState.age = isFinite(ageN) ? String(ageN) : String(vals.age || "");
+      intakeState.bodyweight = isFinite(bwN) ? String(bwN) : String(vals.bodyweight || "");
+      intakeState.experience = String(vals.experience || "").slice(0, 120);
     } else if (key === "setup") {
       /* Nothing to validate. Ticking nothing is a real answer — an athlete with a floor
          and a wall and no kit at all — and the packet says so item by item rather than
@@ -1115,87 +971,33 @@
         : "Equipment answered item by item"
       ).slice(0, 800);
     } else if (key === "schedule") {
-      var days = [];
-      var dayCbs = box.querySelectorAll("input[data-fx-day]");
-      for (var d = 0; d < dayCbs.length; d++) {
-        if (dayCbs[d].checked) days.push(dayCbs[d].getAttribute("data-fx-day"));
-      }
-      var schEl = document.getElementById("adm-fx-schedule-notes");
-      var minEl = document.getElementById("adm-fx-minutes");
-      var diffEl = document.getElementById("adm-fx-times-differ");
-      var limEl = document.getElementById("adm-fx-limits");
-      intakeState.trainingDays = days;
-      intakeState.scheduleNotes = schEl ? String(schEl.value || "").trim().slice(0, 500) : "";
-      var minsIn = parseInt(minEl && minEl.value, 10);
-      intakeState.sessionTimesDiffer = !!(diffEl && diffEl.checked);
-      /* If the days differ there is no single length, so we keep none. */
-      intakeState.sessionMinutes =
-        !intakeState.sessionTimesDiffer && minsIn >= 20 && minsIn <= 120 ? minsIn : 0;
-      var byDay = {};
-      if (intakeState.sessionTimesDiffer) {
-        var dayMinBoxes = box.querySelectorAll("input[data-fx-day-mins]");
-        for (var dm = 0; dm < dayMinBoxes.length; dm++) {
-          var dmKey = dayMinBoxes[dm].getAttribute("data-fx-day-mins");
-          var dmVal = parseInt(dayMinBoxes[dm].value, 10);
-          if (days.indexOf(dmKey) >= 0 && dmVal >= 20 && dmVal <= 180) byDay[dmKey] = dmVal;
-        }
-      }
-      intakeState.sessionMinutesByDay = byDay;
-      var deloadOnEl = document.getElementById("adm-fx-deload-on");
-      var deloadEl = document.getElementById("adm-fx-deload");
-      var deloadN = deloadEl ? parseInt(deloadEl.value, 10) : 0;
-      /* NOT ASKED FOR IS ZERO. This used to fall back to four whenever the box was empty,
-         which handed a deload to an athlete who never mentioned one (owner, 2026-09-22). */
-      intakeState.deloadEveryWeeks =
-        deloadOnEl && deloadOnEl.checked && deloadN >= 4 && deloadN <= 12 ? deloadN : 0;
-      /* The free text is only kept while the tick box says the times differ — leftover
-         text under an unticked box is an answer nobody gave. */
-      intakeState.sessionLimits = intakeState.sessionTimesDiffer && limEl
-        ? String(limEl.value || "").trim().slice(0, 600)
-        : "";
-      if (!days.length && !intakeState.scheduleNotes) {
-        setFixedErr("Mark at least one training day, or add a short schedule note.");
-        return;
-      }
-      /* A session with no length is a guess with a stopwatch attached — the same rule
-         the studio intake follows. */
-      if (!intakeState.sessionMinutes && !intakeState.sessionLimits) {
-        setFixedErr("How long is a session? 20–120 minutes, or tick the box and describe it.");
-        return;
-      }
-    } else if (key === "recovery") {
-      var prefEl = box.querySelector('input[name="admFxRecovery"]:checked');
-      var dayEl = box.querySelector('input[name="admFxRecoveryDay"]:checked');
-      intakeState.activeRecoveryPref = prefEl && prefEl.value === "yes" ? "yes" : "no";
-      if (intakeState.activeRecoveryPref === "yes") {
-        if (!dayEl || !dayEl.value) {
-          setFixedErr("Pick which day is the active recovery day (under Yes).");
-          return;
-        }
-        intakeState.activeRecoveryDay = String(dayEl.value).slice(0, 8);
-      } else {
-        intakeState.activeRecoveryDay = "";
-      }
+      /* THE SHARED SCHEDULE TAB (admin-schedule-pane.js). Recovery is part of it now. */
+      if (!document.getElementById("afsSessions")) return;
+      var sched = window.SchedulePane.read(document, "afs", schedState(), "athlete");
+      applySched(sched);
     } else if (key === "lifts") {
       var lifts = {};
       var lines = [];
       var bad = false;
       var inputs = box.querySelectorAll("input[data-lift-id]");
+      if (!inputs.length) return;
       for (var li = 0; li < inputs.length; li++) {
         var lid = inputs[li].getAttribute("data-lift-id");
         var kind = inputs[li].getAttribute("data-lift-kind") || "kg";
         var raw = inputs[li].value;
         var normalized = normalizeLiftInput(raw, kind);
-        if (String(raw || "").trim() && !normalized) {
-          bad = true;
-          inputs[li].style.borderColor = "#E8451A";
-          continue;
-        }
-        inputs[li].style.borderColor = "";
         var defLabel = lid;
         for (var lj = 0; lj < S.LIFT_DEFS.length; lj++) {
           if (S.LIFT_DEFS[lj].id === lid) defLabel = S.LIFT_DEFS[lj].label;
         }
+        if (String(raw || "").trim() && !normalized) {
+          bad = true;
+          inputs[li].style.borderColor = "#E8451A";
+          lifts[lid] = "";
+          lines.push(defLabel + ": unknown");
+          continue;
+        }
+        inputs[li].style.borderColor = "";
         if (normalized) {
           lifts[lid] = normalized;
           lines.push(defLabel + ": " + normalized + (kind === "run" ? " min" : " kg"));
@@ -1204,15 +1006,13 @@
           lines.push(defLabel + ": unknown");
         }
       }
-      if (bad) {
-        setFixedErr("Fix highlighted lift/run values (or leave blank).");
-        return;
-      }
       intakeState.lifts = lifts;
       intakeState.pendingIntakeLiftsLines = lines;
+      intakeState.liftsBad = bad;
     } else if (key === "skills") {
-      var skills = {};
       var scbs = box.querySelectorAll('input[type="checkbox"][data-skill-id]');
+      if (!scbs.length) return;
+      var skills = {};
       var allOn = false;
       for (var si = 0; si < scbs.length; si++) {
         var sid = scbs[si].getAttribute("data-skill-id");
@@ -1227,14 +1027,6 @@
         for (var sk = 0; sk < S.SKILL_DEFS.length; sk++) {
           if (!S.SKILL_DEFS[sk].allToggle) skills[S.SKILL_DEFS[sk].id] = true;
         }
-      }
-      /* Walking past this step untouched used to be allowed, and it produced an
-         athlete whose whole skill profile was "nothing marked" — indistinguishable
-         from a beginner who controls nothing (owner, 2026-09-02). */
-      var markedAny = Object.keys(skills).some(function (k) { return skills[k] === true; });
-      if (!markedAny) {
-        setFixedErr("Mark at least one skill, or tick All skills.");
-        return;
       }
       intakeState.skills = skills;
     } else if (key === "injuries") {
@@ -1255,6 +1047,7 @@
         : "";
     } else if (key === "goals") {
       var compEl = document.getElementById("adm-fx-competitor");
+      if (!compEl && !box.querySelector("input[data-goal-id]")) return;
       intakeState.competitor = !!(compEl && compEl.checked);
       /* No free line to read: what this month is for is the marks (owner, 2026-09-15). */
       intakeState.goals = "";
@@ -1274,24 +1067,139 @@
       intakeState.avoidInProgram = avoidProgEl
         ? String(avoidProgEl.value || "").trim().slice(0, 400)
         : "";
-      /* ASK ABOUT THE MARKS, WHICH ARE THE GOAL — not about the free line that was removed.
-         The line went on 2026-09-15 ("what this month is for is the marks") and this check
-         was left behind, reading a field the code zeroes three lines above it. It could never
-         pass, so the last step of the questionnaire could never be finished and an individual
-         client could not be created at all (found 2026-10-05). The rule is unchanged: at
-         least one goal. */
-      if (!Object.keys(improveMap).length) {
-        setFixedErr("Mark at least one goal for this month.");
+    }
+  }
+
+  /**
+   * Everything still missing, as {step, tab, msg} — read from the ANSWERS, so a tab that is
+   * not on screen is judged as fairly as the one that is. The same rules each Next used to
+   * enforce one tab at a time; none was dropped.
+   */
+  function intakeGaps() {
+    var st = intakeState;
+    var list = steps();
+    var out = [];
+    var add = function (key, msg) {
+      var i = list.indexOf(key);
+      out.push({ step: i, tab: STEP_LABELS[key] || key, msg: msg });
+    };
+    var ageN = parseInt(st.age, 10);
+    var bwN = parseFloat(String(st.bodyweight || "").replace(",", "."));
+    if (!st.displayName || !st.gender || !st.age || !st.bodyweight || !st.experience) {
+      add("profile", "Please fill all profile fields.");
+    } else {
+      if (!isFinite(ageN) || ageN < 12 || ageN > 80) add("profile", "Age should be a number between 12 and 80.");
+      if (!isFinite(bwN) || bwN < 35 || bwN > 200) add("profile", "Bodyweight should be between 35 and 200 kg.");
+    }
+    window.SchedulePane.problems(schedState(), { kind: "athlete", deloadMin: 4, deloadMax: 12 }).forEach(function (p) {
+      add("schedule", p.msg);
+    });
+    if (st.liftsBad) add("lifts", "Fix highlighted lift/run values (or leave blank).");
+    /* Walking past the skills untouched used to be allowed, and it produced an athlete whose
+       whole skill profile was "nothing marked" (owner, 2026-09-02). */
+    var markedAny = Object.keys(st.skills || {}).some(function (k) { return st.skills[k] === true; });
+    if (!markedAny) add("skills", "Mark at least one skill, or tick All skills.");
+    if (!Object.keys(st.improveFocus || {}).length) add("goals", "Mark at least one goal for this month.");
+    return out;
+  }
+
+  /** The schedule answers as the shared pane holds them. */
+  function schedState() {
+    var st = intakeState;
+    return {
+      sessionsPerWeek: st.sessionsPerWeek || 0,
+      fixedDays: st.fixedDays === true,
+      trainingDays: Array.isArray(st.trainingDays) ? st.trainingDays : [],
+      showRestDays: st.showRestDays === true,
+      pinToDate: st.pinToDate === true,
+      sessionMinutes: parseInt(st.sessionMinutes, 10) > 0 ? parseInt(st.sessionMinutes, 10) : 60,
+      deloadWeek: st.deloadAsked === true || parseInt(st.deloadEveryWeeks, 10) > 0,
+      deloadEveryWeeks: parseInt(st.deloadEveryWeeks, 10) || st.deloadEveryRaw || "",
+      activeRecovery: st.activeRecoveryPref === "yes" ? "yes" : "no",
+      activeRecoveryDays: Array.isArray(st.activeRecoveryDays) ? st.activeRecoveryDays : [],
+    };
+  }
+
+  /** The pane's answers, back into the questionnaire's own fields. */
+  function applySched(v) {
+    var st = intakeState;
+    var n = window.SchedulePane.normalize(v, "athlete");
+    st.sessionsPerWeek = n.sessionsPerWeek;
+    st.fixedDays = n.fixedDays;
+    st.trainingDays = n.trainingDays;
+    st.showRestDays = n.showRestDays;
+    st.pinToDate = n.pinToDate;
+    st.sessionMinutes = n.sessionMinutes;
+    st.deloadAsked = n.deloadWeek;
+    var every = parseInt(v.deloadEveryWeeks, 10);
+    /* NOT ASKED FOR IS ZERO (owner, 2026-09-22). */
+    st.deloadEveryWeeks = n.deloadWeek && every >= 4 && every <= 12 ? every : 0;
+    st.deloadEveryRaw = n.deloadWeek ? (v.deloadEveryWeeks || "") : "";
+    st.activeRecoveryPref = n.activeRecovery;
+    st.activeRecoveryDays = n.activeRecoveryDays;
+    /* The packet still reads one day; the list is what the brain is given in full. */
+    st.activeRecoveryDay = n.activeRecoveryDays[0] || "";
+    /* Gone with "Different times on different days" (owner, 2026-11-30). */
+    st.sessionTimesDiffer = false;
+    st.sessionLimits = "";
+    st.sessionMinutesByDay = {};
+    st.scheduleNotes = "";
+  }
+
+  /* The pane's own events. On the box that holds the questionnaire — the card around it stops
+     every click from climbing further (see admin-gym-intake.js). */
+  var schedPopupOpen = false;
+  function bindSchedEvents() {
+    var box = document.getElementById("intake-fixed");
+    if (!box || box._schedBound) return;
+    box._schedBound = true;
+    var onEvent = function (ev) {
+      var t = ev.target;
+      if (!t || !t.id) return;
+      if (t.id === "afGapsClose") {
+        var g = box.querySelector(".sched-popup.gaps");
+        if (g) g.parentNode.removeChild(g);
         return;
       }
-    }
+      if (!/^afs/.test(t.id)) return;
+      if (ev.type === "click" && !/^afs(ArEdit|PopDone|PopCancel)$/.test(t.id)) return;
+      var res = window.SchedulePane.change(document, "afs", schedState(), "athlete", t.id, schedPopupOpen);
+      applySched(res.state);
+      schedPopupOpen = res.popup;
+      syncAdminFixedIntakeUi();
+    };
+    box.addEventListener("change", onEvent);
+    box.addEventListener("click", function (ev) {
+      var go = ev.target && ev.target.closest ? ev.target.closest("[data-gapgo]") : null;
+      if (go) {
+        var g = box.querySelector(".sched-popup.gaps");
+        if (g) g.parentNode.removeChild(g);
+        window.adminFixedGoto(parseInt(go.getAttribute("data-gapgo"), 10) || 0);
+        return;
+      }
+      onEvent(ev);
+    });
+  }
 
-    if (step < S.FIXED_STEPS.length - 1) {
+  window.adminFixedNext = function adminFixedNext() {
+    if (intakeState.busy) return;
+    var step = intakeState.fixedStep | 0;
+    var list = steps();
+    setFixedErr("");
+    readStep(list[step]);
+    if (step < list.length - 1) {
       intakeState.fixedStep = step + 1;
       syncAdminFixedIntakeUi();
       return;
     }
-
+    /* The end: the whole questionnaire is judged at once, and what is missing is listed with
+       the tab it lives on. Nothing is sent to anybody until the list is empty. */
+    var gaps = intakeGaps();
+    if (gaps.length) {
+      var box = document.getElementById("intake-fixed");
+      if (box) box.insertAdjacentHTML("beforeend", window.SchedulePane.gapsHtml(gaps, "afGapsClose"));
+      return;
+    }
     finishAdminFixedIntakeAndBuild();
   };
 
@@ -1299,7 +1207,7 @@
     showIntakeBuilding(false);
     setIntakeBusy(false);
     intakeState.fixedActive = true;
-    intakeState.fixedStep = C().FIXED_STEPS.length - 1;
+    intakeState.fixedStep = steps().length - 1;
     syncAdminFixedIntakeUi();
     var compose = document.getElementById("intake-compose");
     if (compose) compose.style.display = "none";
@@ -1406,7 +1314,16 @@
            (owner, 2026-09-03). */
         trainingLocations: prof.trainingLocations || {},
         trainingLocationOther: intakeState.trainingLocationOther || "",
-        trainingDays: prof.trainingDays || [],
+        /* THE SHARED SCHEDULE TAB (owner, 2026-11-30). The server reads these four to decide
+           how the programme is drawn — sessions, fixed days, rest days shown, or dates. */
+        sessionsPerWeek: parseInt(intakeState.sessionsPerWeek, 10) || 0,
+        fixedDays: intakeState.fixedDays === true,
+        showRestDays: intakeState.showRestDays === true,
+        pinToDate: intakeState.pinToDate === true,
+        activeRecoveryDays: Array.isArray(intakeState.activeRecoveryDays) ? intakeState.activeRecoveryDays : [],
+        activeRecoveryDay: intakeState.activeRecoveryDay || "",
+        /* The raw ticks, never the session slots the brain is given in their place. */
+        trainingDays: intakeState.fixedDays === true ? (intakeState.trainingDays || []) : [],
         scheduleNotes: prof.scheduleNotes || "",
         trainingDaysMap: dayMap,
         sessionMinutes: parseInt(intakeState.sessionMinutes, 10) || 0,

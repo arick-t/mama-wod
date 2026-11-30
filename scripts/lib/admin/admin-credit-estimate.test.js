@@ -210,14 +210,22 @@ async function calibrationTest() {
   await M.recordCoachUsageSpend("gemini-2.5-flash", { promptTokens: 40000, outputTokens: 12000 }, "generate_block");
   await M.flushPendingSpend(true);
   const after = await M.getCreditEstimate();
+  /* It learns — but one reading can move it at most twice either way (2026-11-30): spend the
+     ledger never saw, from test runs on the owner's computer, taught it "eight times" once. */
   assert(
-    after.spentSinceUpdateEstimated > before.spentSinceUpdateEstimated * 2,
-    "the same brick now costs what it really costs"
+    after.spentSinceUpdateEstimated > before.spentSinceUpdateEstimated * 1.4,
+    "the same brick now costs more, as it really does"
   );
+  assert(corrected.calibrationFactor <= 1.5, "but one reading never rewrites the estimate");
+
+  /* And the owner can forget what it learned (2026-11-30): back to the price list. */
+  const reset = await M.resetCalibration();
+  assert(reset.calibrationFactor === 1 && reset.calibrationSamples === 0, "a reset goes back to the price list");
+  assert(reset.balanceManual === 80, "and leaves his balance exactly as he entered it");
 
   /* A top-up teaches nothing about burn. */
   const toppedUp = await M.setManualBalance(500, "bought credit");
-  assert(toppedUp.calibrationSamples === 1, "a top-up is not a lesson");
+  assert(toppedUp.calibrationSamples === 0 && toppedUp.calibrationFactor === 1, "a top-up is not a lesson");
 
   /* And the screen is told how old the anchor is, so it never looks live. */
   const fresh = await M.getCreditEstimate();

@@ -74,7 +74,13 @@ ok("and there is no chat-style intake here", !/chat/i.test(jsCode));
 ok("a sub-branch is a sibling, not a child", /class="sub-branch"/.test(js) && !/chk-row[^"]*"[^>]*>[^<]*<div class="sub-branch"/.test(js));
 ok("closing the equipment branch erases what was ticked", /state\.equipment = \{\}/.test(js));
 ok("closing the extras branch erases them too", /state\.extras = \{\}/.test(js));
-ok("closing the deload branch erases the cadence", /state\.deloadEveryWeeks = ""/.test(js));
+/* The schedule is the shared tab since 2026-11-30 (admin-schedule-pane.js), and its erasing
+   rules live there, one copy for both questionnaires. */
+const pane = fs.readFileSync(path.join(root, "admin-schedule-pane.js"), "utf8");
+ok("the schedule is drawn by the shared tab", /window\.SchedulePane\.html\(state, \{\s*kind: "gym"/.test(js));
+ok("closing the deload branch erases the cadence", /st\.deloadEveryWeeks = st\.deloadWeek && g\("DeloadEvery"\) \? g\("DeloadEvery"\)\.value : "";/.test(pane));
+ok("closing fixed days erases the days and recovery", /if \(id === "Fixed" && !st\.fixedDays\) \{[\s\S]{0,200}st\.trainingDays = \[\];[\s\S]{0,200}st\.activeRecoveryDays = \[\];/.test(pane));
+ok("a gym client is never offered rest days or a date", /\(gym\s*\?\s*""\s*:\s*chk\(p \+ "Rest"/.test(pane) && /\(gym\s*\? ""\s*: chk\(p \+ "Pin"/.test(pane));
 ok("and changing the sessions erases a split that no longer exists", /still\.indexOf\(state\.split\) < 0\) state\.split = ""/.test(js));
 
 /* ── the wall, at the screen layer too ─────────────────────────────────────── */
@@ -132,11 +138,13 @@ ok("and is not one of the studio's panes", jsCode.indexOf('<div class="ipane" da
 ok("the studio switcher reaches only its own card", /querySelectorAll\("#intakeCard \.ipane"\)/.test(admin));
 ok("including the one it then shows", /querySelector\('#intakeCard \.ipane\[data-pane=/.test(admin));
 
-/* A step you have reached is clickable; one you have not is drawn and dead. */
+/* EVERY TAB IS OPEN (owner, 2026-11-30): "אני יכול לעבור חופשי בין הלשוניות". What is missing
+   is said once, at the end, all of it, each line naming its tab. */
 ok("the strip remembers how far he has got", /var reached = 0;/.test(jsCode));
-ok("a step beyond it is dead", jsCode.indexOf('(i > reached ? " disabled" : "")') >= 0);
+ok("no step is dead any more", jsCode.indexOf('(i > reached ? " disabled" : "")') < 0);
 ok("a step behind it is ticked", jsCode.indexOf('i < reached ? "done"') >= 0);
-ok("and a dead step is drawn as dead", /#gymIntakeModal \.itabs button\[disabled\]/.test(admin));
+ok("the build lists every gap with its tab", /var rows = gapRows\(\);[\s\S]{0,80}gapsPopup\(rows\)/.test(jsCode));
+ok("and a line takes him to that tab", /data-gapgo/.test(jsCode));
 ok("a new client starts at the first step again", /function reset\(\) \{\s*\n\s*reached = 0;/.test(jsCode));
 
 /* -- the finished month goes to the client's TAB, not a box -------------------
