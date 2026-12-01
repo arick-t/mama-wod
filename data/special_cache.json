@@ -56,16 +56,17 @@
       ]
     },
     {
-      "name": "DIANE",
+      "name": "WOD",
       "lines": [
+        "\"DIANE\"",
         "For time",
         "21–15–9",
-        "Deadlift @100/70 kg",
+        "Deadlift 100/70 kg",
         "Handstand push up",
         "Scaled",
-        "21-15-9 Reps For Time",
-        "Deadlifts (70/50kg)",
-        "Push-Ups",
+        "21-15-9",
+        "Deadlift 70/50 kg",
+        "Push up",
         "TC 10 min"
       ]
     },
@@ -298,6 +299,7 @@
       "name": "Crossfit Total",
       "lines": [
         "Tulos: Kilojen yhteismäärä.",
+        "Voi ottaa myös ihan voimailuna. ☝️",
         "1RM  Back Squat",
         "1RM  Shoulder Press",
         "1RM  Deadlift"
@@ -818,6 +820,14 @@
         "21-18-15-12-9-6-3 reps for time of:",
         "Squat cleans",
         "Double-unders"
+      ]
+    },
+    {
+      "name": "Details",
+      "lines": [
+        "CHAD1000x",
+        "For time:",
+        "1,000 weighted box step-ups"
       ]
     },
     {
@@ -3280,6 +3290,7 @@
     {
       "name": "Courses Near You",
       "lines": [
+        "Find a Trainer",
         "Resources for Coaches",
         "ArmyIgnitED",
         "Promotional Terms and Conditions"
@@ -4787,6 +4798,6 @@
     }
   ],
   "last_open_update": "2026-10-01",
-  "last_heroes_update": "2026-11-01",
-  "last_benchmarks_update": "2026-11-01"
+  "last_heroes_update": "2026-12-01",
+  "last_benchmarks_update": "2026-12-01"
 }
