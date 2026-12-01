@@ -4056,8 +4056,27 @@
         ],
         "note": "Open: Open 25.1",
         "parser": 1
+      },
+      {
+        "date": "2026-12-01",
+        "source": "cf1013",
+        "source_name": "CrossFit 1013",
+        "url": "https://www.crossfit1013.com/wod",
+        "sections": [
+          {
+            "title": "WOD",
+            "sub_title": "15:00 AMRAP",
+            "lines": [
+              "6 Strict Pull-Ups",
+              "8 DB Bench Press (50s/35s)",
+              "12/10 Calorie Bike",
+              "* (Score is Rounds + Reps)"
+            ]
+          }
+        ],
+        "parser": 1
       }
     ]
   },
-  "last_updated": "2026-12-01T03:51:54.474092"
+  "last_updated": "2026-12-01T13:46:05.041358"
 }
