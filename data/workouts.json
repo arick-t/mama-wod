@@ -1,255 +1,5 @@
 {
   "workouts": {
-    "2026-11-17": [
-      {
-        "date": "2026-11-17",
-        "source": "crossfit_com",
-        "source_name": "CrossFit.com",
-        "url": "https://www.crossfit.com/261117",
-        "sections": [
-          {
-            "title": "WORKOUT",
-            "lines": [
-              "Front squat 3-3-3-3-3 reps"
-            ]
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-11-17",
-        "source": "restoration",
-        "source_name": "CrossFit Restoration",
-        "url": "https://crossfitrestoration.com/wod-november-17-2026/",
-        "sections": [
-          {
-            "title": "Warm-Up",
-            "lines": [
-              "400m Run, Easy Pace",
-              "",
-              "10m Toy Soldiers",
-              "10m Walking Quad Stretch",
-              "10m Knee Hug + Lunge and Twist",
-              "10m High Knees",
-              "10m Butt Kicks",
-              "",
-              "10 PVC Pass-Throughs",
-              "5/5 PVC Around the Worlds",
-              ":15/:15 Alternating Iron Cross Stretch",
-              "8 Alternating Scorpions",
-              "",
-              "2 Sets (Priming the Shoulders and Midline for Ring Muscle-Ups):",
-              "12 Banded Pull-Aparts",
-              "8 Scapular Pull-Ups",
-              "10 Hollow Rocks",
-              "8 Arch Rocks",
-              ":20 Support Hold on Rings, Turn Out at the Top",
-              "6 Ring Rows, Feet Forward"
-            ],
-            "sub_title": "General Warm-Up"
-          },
-          {
-            "title": "Specific Barbell Prep",
-            "lines": [
-              "2 Sets: Empty Barbell",
-              "5 Barbell Good Mornings",
-              "5 Hang Muscle Snatch",
-              "5 Overhead Squats",
-              "5 Snatch Balance",
-              "3 Power Snatch (Finish the Pull, Punch Up Fast and Lock the Elbows)"
-            ]
-          },
-          {
-            "title": "Blade Runner",
-            "lines": [
-              "10 Rounds",
-              "3 Ring Muscle-Ups",
-              "6 Power Snatch",
-              "200m Run",
-              "* Time Cap: 25:00",
-              "* Score = Time",
-              "Barbell: 95/65lb (42.5/30kg)",
-              "Machine Conversions:",
-              "200m Run = 6 Shuttle Runs or 500/450m BikeErg or 250/225m Row or 220/195m SkiErg",
-              "* Goals: 17:00-21:00",
-              "* Stimulus: Mixed Modal Aerobic and Muscular Endurance",
-              "RPE: 7.5/10",
-              "* Primary Objective: Complete every round at the exact same pace.",
-              "* Secondary Objective: Unbroken Ring Muscle-Ups and unbroken Power Snatches every round."
-            ],
-            "sub_title": "For Time"
-          },
-          {
-            "title": "[Blade Runner: Levels]",
-            "lines": [
-              "For Time",
-              "10 Rounds",
-              "2 Ring Muscle-Ups or 3 Low Ring Banded Muscle-Ups",
-              "6 Power Snatch",
-              "200m Run",
-              "Barbell: 75/55lb (35/25kg)",
-              "Level 1:",
-              "For Time",
-              "10 Rounds",
-              "3 Ring Rows + 3 Push-Ups",
-              "6 Hang Power Snatch",
-              "200m Run",
-              "Barbell: 45/35lb (20/15kg)",
-              "Masters 55+:",
-              "For Time",
-              "10 Rounds",
-              "2 Ring Muscle-Ups or 3 Low Ring Banded Ring Muscle-Usp",
-              "6 Power Snatch",
-              "200m Run",
-              "Barbell: 75/55lb (35/25kg)",
-              "Competitor:",
-              "For Time",
-              "10 Rounds",
-              "4 Ring Muscle-Ups",
-              "6 Power Snatch",
-              "200m Run",
-              "Barbell: 115/80lb (52.5/37.5kg)",
-              "Hotel Gym / Travel:",
-              "For Time",
-              "10 Rounds",
-              "3 Strict Pull-Ups + 3 Strict Dips",
-              "6 Dual Dumbbell Power Snatch",
-              "200m Treadmill Run",
-              "Dumbbells: 2 x 50/35lb (22.5/15kg)",
-              "Bad Weather Option",
-              "For Time",
-              "10 Rounds",
-              "3 Ring Muscle-Ups",
-              "6 Power Snatch",
-              "6 Shuttle Runs (25/25ft, 7.5/7.5m)",
-              "Barbell: 95/65lb (42.5/30kg)"
-            ],
-            "sub_title": "Level 2"
-          },
-          {
-            "title": "PRVN Reset",
-            "lines": [
-              "3 Sets",
-              ":45/side Scorpion Stretch",
-              "1:00 Elevated Prayer Stretch",
-              "8/side Quadruped Thoracic Rotation",
-              "* Intent: Decompress the shoulder girdle, thoracic spine, and lats after significant overhead and pulling volume."
-            ],
-            "sub_title": "For Quality"
-          },
-          {
-            "title": "Optional Accessories",
-            "lines": [
-              "3 Sets:",
-              "12-15 Tall Kneeling Straight Arm Banded Lat Pull Downs",
-              "8/8 Single Leg Barbell Hip Thrust, moderate",
-              "10/10 Half Kneeling Banded Paloff Press with Rotation",
-              "20 Banded Tricep Extensions",
-              "* Choice on loads; select loads that allow each set unbroken, rest as needed between sets."
-            ],
-            "sub_title": "For Quality"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-11-17",
-        "source": "myleo",
-        "source_name": "myleo CrossFit",
-        "url": "https://myleo.de/en/wods/2026-11-17/",
-        "sections": [
-          {
-            "title": "MOBILITY 4MIN",
-            "lines": [
-              "1:00 each",
-              "sumo squat stretch",
-              "lat stretch",
-              "seated pike stretch",
-              "thoracic rotations"
-            ]
-          },
-          {
-            "title": "WARM UP 4MIN",
-            "lines": [
-              "10 prone snow angels",
-              "10 straight leg sit ups",
-              "20sec deep squat hold"
-            ],
-            "sub_title": "amrap 4min"
-          },
-          {
-            "title": "FRONT SQUAT 14MIN",
-            "lines": [
-              "3 sets",
-              "12-10-8 reps @rpe 8-9",
-              "hypertrophy"
-            ]
-          },
-          {
-            "title": "CONDITIONING 17MIN",
-            "lines": [
-              "21-18-15-12-9",
-              "toes to bar",
-              "thrusters 35/25kg",
-              "*15/12cal row after each round",
-              "* lactate threshold & muscular endurance"
-            ],
-            "sub_title": "for time"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-11-17",
-        "source": "hero",
-        "source_name": "CrossFit Hero Workouts",
-        "hero_story": "",
-        "sections": [
-          {
-            "title": "Terry",
-            "sub_title": "For time:",
-            "lines": [
-              "1-mile run",
-              "100 push-ups",
-              "100-meter bear crawl",
-              "1-mile run",
-              "100-meter bear crawl",
-              "100 push-ups",
-              "1-mile run"
-            ]
-          }
-        ]
-      },
-      {
-        "date": "2026-11-17",
-        "source": "benchmark",
-        "source_name": "CrossFit Benchmark Workouts",
-        "url": "https://www.wodconnect.com/workout_lists/benchmarks",
-        "sections": [
-          {
-            "title": "Chelsea",
-            "lines": [
-              "On the minute every minute for 30 minutes:",
-              "5 pull-ups",
-              "10 push-ups",
-              "15 air squats",
-              "Scaling options for both workouts:",
-              "pull-ups to ring row or jumping pull ups",
-              "push-ups to against box or rubber band",
-              "Intermediate:",
-              "4 pull-ups",
-              "8 push-ups",
-              "12 air squats",
-              "Beginner:",
-              "3 pull-ups",
-              "6 push-ups",
-              "9 air squats"
-            ]
-          }
-        ],
-        "note": "Benchmark: Chelsea"
-      }
-    ],
     "2026-11-18": [
       {
         "date": "2026-11-18",
@@ -4076,7 +3826,363 @@
         ],
         "parser": 1
       }
+    ],
+    "2026-12-02": [
+      {
+        "date": "2026-12-02",
+        "source": "myleo",
+        "source_name": "myleo CrossFit",
+        "url": "https://myleo.de/en/wods/2026-12-02/",
+        "sections": [
+          {
+            "title": "MOBILITY 3MIN",
+            "lines": [
+              "1:00 each",
+              "hand walk",
+              "instep rotation",
+              "scorpions"
+            ]
+          },
+          {
+            "title": "WARM UP 6MIN",
+            "lines": [
+              "* 1. 10 reverse lunges (remaining time ski)",
+              "* 2. 10 straight leg sit ups (remaining time row)",
+              "* 3. 10 push ups (remaining time bike)"
+            ],
+            "sub_title": "on every 1:00 x 6 rounds"
+          },
+          {
+            "title": "CONDITIONING 30MIN",
+            "lines": [
+              "for max reps",
+              "1. 70/56cal ski into max front rack lunges 50/35kg",
+              "2. 70/56cal row into max toes to bar",
+              "3. 70/56cal bike into max db bench presses 2x22,5/15kg",
+              "* score: total reps",
+              "* aerobic capacity & muscular endurance"
+            ],
+            "sub_title": "on every 10:00 x 3 rounds"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-02",
+        "source": "crossfit_com",
+        "source_name": "CrossFit.com",
+        "url": "https://www.crossfit.com/261202",
+        "sections": [
+          {
+            "title": "WORKOUT",
+            "lines": [
+              "Back squat 5-5-5-5-5 reps"
+            ]
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-02",
+        "source": "restoration",
+        "source_name": "CrossFit Restoration",
+        "url": "https://crossfitrestoration.com/wod-december-2-2026/",
+        "sections": [
+          {
+            "title": "Warm-Up",
+            "lines": [
+              "1:30 Cardio Choice",
+              "10 Scapular Push-Ups",
+              "10/10 Half Kneeling Thoracic Rotations",
+              ":20/:20 Crossbody Lat Stretch",
+              "20 Pogo Hops",
+              "",
+              "2 Sets:",
+              "8 Alternating Box Step-Ups",
+              "6/6 Single Arm Kettlebell Strict Press, light",
+              "6 Inchworm Push-Ups",
+              ":20 Plank Shoulder Tap Hold",
+              "Specific Barbell Prep",
+              "2 Sets: Empty Barbell",
+              "5 Strict Press",
+              "5 Push Press (Vertical Dip, Head Back, Bar Straight Overhead)",
+              "",
+              "3 Push Press @ 40-50%",
+              "3 Push Press @ 55-60%",
+              "2 Push Press @ 65-70%",
+              "2 Push Press @ 75%",
+              "Then Load to Working Weights"
+            ],
+            "sub_title": "General Warm-Up"
+          },
+          {
+            "title": "Push Press",
+            "lines": [
+              "* Loading Notes: Push Press: 85% of 1RM"
+            ],
+            "sub_title": "Every 2:30 x 5 Sets 3 Push Press"
+          },
+          {
+            "title": "The Devil’s Scorsese",
+            "lines": [
+              "3 Wall Walks",
+              "12 Box Jump Overs",
+              "6 Devils Press",
+              "12 Box Jump Overs",
+              "3 Wall Walks",
+              "12 Box Jump Overs",
+              "6 Devils Press",
+              "12 Box Jump Overs",
+              "3 Wall Walks",
+              "* Time Cap: 10:00",
+              "* Score = Time",
+              "Wall Walk: 10-in to Wall",
+              "Dumbbells: 2 x 50/35lb (22.5/15kg)",
+              "Box Height: 24/20in",
+              "* Goals: 5:00-7:00",
+              "* Stimulus: Sprint Conditioning / Shoulder and Quad Interference",
+              "RPE: 9/10",
+              "* Primary Objective: Keep all movements unbroken and push the Wall Walks and Devils Press.",
+              "* Secondary Objective: Hold a continuous, repeatable cadence on every set of 12 Box Jump Overs."
+            ],
+            "sub_title": "For Time"
+          },
+          {
+            "title": "[The Devil’s Scorsese: Levels]",
+            "lines": [
+              "For Time",
+              "2 Wall Walks",
+              "12 Box Jump Overs",
+              "6 Devils Press",
+              "12 Box Jump Overs",
+              "2 Wall Walks",
+              "12 Box Jump Overs",
+              "6 Devils Press",
+              "12 Box Jump Overs",
+              "2 Wall Walks",
+              "Wall Walk: 10-in to Wall",
+              "Dumbbells: 2 x 35/25lb (15/12kg)",
+              "Box Height: 24/20in",
+              "Level 1:",
+              "For Time",
+              "3 Partial Wall Walk",
+              "10 Box Step-Overs",
+              "6 Devils Press",
+              "10 Box Step-Overs",
+              "3 Partial Wall Walk",
+              "10 Box Step-Overs",
+              "6 Devils Press",
+              "10 Box Step-Overs",
+              "3 Partial Wall Walk",
+              "Wall Walk: 30-in to Wall",
+              "Dumbbells: 2 x 25/15lb (12/7kg)",
+              "Box Height: 20in or Lower",
+              "Masters 55+:",
+              "For Time",
+              "2 Wall Walks",
+              "10 Box Jump Overs or Step-Overs",
+              "6 Devils Press",
+              "10 Box Jump Overs or Step-Overs",
+              "2 Wall Walks",
+              "10 Box Jump Overs or Step-Overs",
+              "6 Devils Press",
+              "10 Box Jump Overs or Step-Overs",
+              "2 Wall Walks",
+              "Wall Walk: 20-in to Wall",
+              "Dumbbells: 2 x 35/25lb (15/12kg)",
+              "Box Height: 20in",
+              "Competitor:",
+              "For Time",
+              "4 Wall Walks",
+              "12 Box Jump Overs",
+              "6 Devils Press",
+              "12 Box Jump Overs",
+              "4 Wall Walks",
+              "12 Box Jump Overs",
+              "6 Devils Press",
+              "12 Box Jump Overs",
+              "4 Wall Walks",
+              "Wall Walk: 10-in to Wall",
+              "Dumbbells: 2 x 70/50lb (32/22.5kg)",
+              "Box Height: 30/24in",
+              "Hotel Gym / Travel:",
+              "For Time",
+              "3 Wall Walks",
+              "12 Bench or Platform Jump Overs",
+              "6 Devils Press",
+              "12 Bench or Platform Jump Overs",
+              "3 Wall Walks",
+              "12 Bench or Platform Jump Overs",
+              "6 Devils Press",
+              "12 Bench or Platform Jump Overs",
+              "3 Wall Walks",
+              "Dumbbells: 2 x 50/35lb (22.5/15kg)"
+            ],
+            "sub_title": "Level 2"
+          },
+          {
+            "title": "PRVN Reset",
+            "lines": [
+              "3 Sets:",
+              ":30/:30 Doorframe or Rack Pec Stretch",
+              ":20 Extended Plank Reverse Bridge",
+              "10 Thoracic Extensions over Foam Roller",
+              ":30/:30 Couch Stretch"
+            ],
+            "sub_title": "For Quality"
+          },
+          {
+            "title": "Optional Accessories",
+            "lines": [
+              "3 Sets:",
+              "12 Medball Hamstring Curls, :02 pause at the top",
+              "10/10 Landmine Oblique Twist",
+              "10 Dual Dumbbell Cuban Rotations"
+            ],
+            "sub_title": "For Quality"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-02",
+        "source": "cf1013",
+        "source_name": "CrossFit 1013",
+        "url": "https://www.crossfit1013.com/wod",
+        "sections": [
+          {
+            "title": "Strength",
+            "lines": [
+              "Shoulder Press",
+              "4 x 8 Shoulder Press*",
+              "*Use the same moderate weight across all 4 sets",
+              "* -Rest 1:00 b/t sets-"
+            ]
+          },
+          {
+            "title": "WOD",
+            "sub_title": "FOR TIME",
+            "lines": [
+              "500/400m Row",
+              "40 Hang Power Cleans 43kg/29kg",
+              "20 Shoulder to Overhead 43kg/29kg",
+              "500/400m Row",
+              "30 Hang Power Cleans 43kg/29kg",
+              "20 Shoulder to Overhead 43kg/29kg",
+              "500/400m Row",
+              "20 Hang Power Cleans 43kg/29kg",
+              "20 Shoulder to Overhead 43kg/29kg",
+              "* (Score is Time)"
+            ]
+          }
+        ],
+        "parser": 1
+      },
+      {
+        "date": "2026-12-02",
+        "source": "tonbridge",
+        "source_name": "CrossFit TonBridge",
+        "url": "https://crossfittonbridge.co.uk/wod/",
+        "sections": [
+          {
+            "title": "Strength",
+            "lines": [
+              "5 × 4 Back Squat, building across sets to a heavy 4 (aim 85%+)"
+            ]
+          },
+          {
+            "title": "METCON",
+            "lines": [
+              "9 Thrusters 43/29kg",
+              "35 Double Unders",
+              "*Scale DU: 70 singles",
+              "*Score = time, or reps at the cap"
+            ],
+            "sub_title": "Open 17.5",
+            "sub_title2": "10 rounds for time (15 min cap)"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-02",
+        "source": "hero",
+        "source_name": "CrossFit Hero Workouts",
+        "hero_story": "",
+        "sections": [
+          {
+            "title": "Kevin",
+            "sub_title": "3 rounds for time of:",
+            "lines": [
+              "32 deadlifts",
+              "32 hanging hip touches, alternating arms",
+              "800m running farmers carry"
+            ]
+          }
+        ],
+        "parser": 1
+      },
+      {
+        "date": "2026-12-02",
+        "source": "benchmark",
+        "source_name": "CrossFit Benchmark Workouts",
+        "url": "https://www.wodconnect.com/workout_lists/benchmarks",
+        "sections": [
+          {
+            "title": "CrossFit Total II",
+            "lines": [
+              "In 45 mins find your 1RM for each item following",
+              "Post the total amount.",
+              "Clean",
+              "Bench press",
+              "Overhead squat"
+            ]
+          }
+        ],
+        "note": "Benchmark: CrossFit Total II",
+        "parser": 1
+      },
+      {
+        "date": "2026-12-02",
+        "source": "open",
+        "source_name": "CrossFit Open Workouts",
+        "url": "https://games.crossfit.com/workouts/open",
+        "sections": [
+          {
+            "title": "Open 12.5",
+            "lines": [
+              "Complete as many reps as possible in 7 minutes following the rep scheme below:",
+              "100 pound Thruster, 3 reps",
+              "3 Chest to bar Pull-ups",
+              "100 pound Thruster, 6 reps",
+              "6 Chest to bar Pull-ups",
+              "100 pound Thruster, 9 reps",
+              "9 Chest to bar Pull-ups",
+              "100 pound Thruster, 12 reps",
+              "12 Chest to bar Pull-ups",
+              "100 pound Thruster, 15 reps",
+              "15 Chest to bar Pull-ups",
+              "100 pound Thruster, 18 reps",
+              "18 Chest to bar Pull-ups",
+              "100 pound Thruster, 21 reps",
+              "21 Chest to bar Pull-ups...",
+              "* This is a timed workout. If you complete the round of 21, go on to 24. If you complete 24, go on to 27, etc.",
+              "*WOMEN*",
+              "-",
+              "*includes Masters Women up to 54 years old*",
+              "Complete as many reps as possible in 7 minutes following the rep scheme below:",
+              "65 pound Thruster, 3 reps",
+              "3 Chest to bar Pull-ups",
+              "65 pound Thruster, 6 reps",
+              "6 Chest to bar Pull-ups",
+              "65 pound Thruster, 9 reps"
+            ]
+          }
+        ],
+        "note": "Open: Open 12.5",
+        "parser": 1
+      }
     ]
   },
-  "last_updated": "2026-12-01T13:46:05.041358"
+  "last_updated": "2026-12-02T05:27:27.063987"
 }
