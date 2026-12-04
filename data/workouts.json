@@ -4144,8 +4144,211 @@
         ],
         "note": "Open: Open 12.3",
         "parser": 1
+      },
+      {
+        "date": "2026-12-04",
+        "source": "myleo",
+        "source_name": "myleo CrossFit",
+        "url": "https://myleo.de/en/wods/2026-12-04/",
+        "sections": [
+          {
+            "title": "MOBILITY 3MIN",
+            "lines": [
+              "1:00 each",
+              "hamstring stretch on box",
+              "calf stretch",
+              "elbow instep rotations"
+            ]
+          },
+          {
+            "title": "WARM UP 4MIN",
+            "lines": [
+              "10 good mornings",
+              "10 squat jumps",
+              "200/175m row"
+            ],
+            "sub_title": "amrap 4min"
+          },
+          {
+            "title": "DEADLIFTS 15MIN",
+            "lines": [
+              "3 sets",
+              "5-5-max reps @72%"
+            ]
+          },
+          {
+            "title": "BENCHMARK CONDITIONING 15MIN",
+            "lines": [
+              "\"Christine\"",
+              "500/400m row",
+              "12 deadlifts @ bodyweight",
+              "21 box jumps 60/50cm"
+            ],
+            "sub_title": "3 rounds for time"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-04",
+        "source": "crossfit_com",
+        "source_name": "CrossFit.com",
+        "url": "https://www.crossfit.com/261204",
+        "sections": [
+          {
+            "title": "WORKOUT",
+            "lines": [
+              "2-minute air bike",
+              "2-minute rest"
+            ],
+            "sub_title": "5 rounds for calories of"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-04",
+        "source": "restoration",
+        "source_name": "CrossFit Restoration",
+        "url": "https://crossfitrestoration.com/wod-december-4-2026/",
+        "sections": [
+          {
+            "title": "Warm-Up",
+            "lines": [
+              "1:00 Bike",
+              "",
+              "20 Lateral Line Hops",
+              "10/10 Hand to Hand Wrist Circles",
+              "10 Alternating Arm Swings",
+              "8/8 Quadruped Thoracic Rotations",
+              ":20 Extended Plank Reverse Bridge",
+              "Specific Prep",
+              "Empty Barbell",
+              "3 High Hang High Pull",
+              "3 High Hang Muscle Snatch",
+              "3 Overhead Squat",
+              "",
+              "3 Hang High Pull",
+              "3 Hang Muscle Snatch",
+              "3 Snatch Balance to Power Positions (2-4-6″)",
+              "",
+              "3-Pos Power Snatch (High Hang + Hang + Low Hang)",
+              "3 Overhead Squats",
+              "Barbell Prep",
+              "W/Light Loads",
+              "Snatch Lift Off",
+              "Segmented Power Snatch",
+              "Overhead Squat",
+              "Power Snatch"
+            ],
+            "sub_title": "General Warm-Up"
+          },
+          {
+            "title": "Add Loads",
+            "lines": [
+              "Overhead Squat",
+              "Power Snatch"
+            ],
+            "sub_title": "Power Snatch"
+          },
+          {
+            "title": "Snatch",
+            "lines": [
+              "* Loading Notes: Starting at 65% of 1RM power snatch and building to a heavy for the day"
+            ],
+            "sub_title": "Every 1:30 x 8 Sets Power Snatch + Overhead Squat + Power Snatch"
+          },
+          {
+            "title": "The Departed",
+            "lines": [
+              "30 Power Snatch",
+              "",
+              "3 Rounds",
+              "15 Overhead Squats",
+              "15 Lateral Burpees Over the Bar",
+              "* Time Cap: 14:00",
+              "* Score = Time",
+              "Barbell: 95/65lb (42.5/30kg)",
+              "* Goals: 7:00-11:00",
+              "* Stimulus: Barbell Cycling",
+              "RPE: 8.5/10",
+              "* Primary Objective: Finish inside the 14:00 cap with the Overhead Squats unbroken every round.",
+              "* Secondary Objective: Keep the opening 30 Power Snatches in sets of 5 or more."
+            ],
+            "sub_title": "For Time"
+          },
+          {
+            "title": "[The Departed: Levels]",
+            "lines": [
+              "For Time",
+              "30 Power Snatch",
+              "",
+              "3 Rounds",
+              "15 Overhead Squats",
+              "15 Lateral Burpees Over the Bar",
+              "Barbell: 75/55lb (35/25kg)",
+              "Level 1:",
+              "For Time",
+              "30 Hang Power Snatch",
+              "",
+              "3 Rounds",
+              "12 Front Squats",
+              "12 Lateral Burpees Over the Bar",
+              "Barbell: 45/35lb (20/15kg)",
+              "Masters 55+:",
+              "For Time",
+              "30 Power Snatch",
+              "",
+              "3 Rounds",
+              "12 Overhead Squats",
+              "12 Lateral Burpees Over the Bar",
+              "Barbell: 75/55lb (35/25kg)",
+              "Competitor:",
+              "For Time",
+              "30 Power Snatch",
+              "",
+              "3 Rounds",
+              "15 Overhead Squats",
+              "15 Lateral Burpees Over the Bar",
+              "Barbell: 115/75lb (52.5/35kg)",
+              "Hotel Gym / Travel:",
+              "For Time",
+              "30 Dual Dumbbell Power Snatch",
+              "",
+              "3 Rounds",
+              "10/10 Single Arm Overhead Squats",
+              "15 Lateral Burpees Over the Dumbbell",
+              "Dumbbells: 35/25lb (15/12kg)"
+            ],
+            "sub_title": "Level 2"
+          },
+          {
+            "title": "PRVN Reset",
+            "lines": [
+              "3 Sets:",
+              "5/5 Side Lying Windmill",
+              ":20/:20 Crossbody Lat Stretch",
+              ":20 Extended Plank Reverse Bridge",
+              ":30/:30 Couch Stretch"
+            ],
+            "sub_title": "For Quality"
+          },
+          {
+            "title": "Optional Accessories",
+            "lines": [
+              "3 Sets:",
+              "10/10 Single Arm 3-Point Dumbbell Bent Over Row, moderate",
+              ":20/:20 Copenhagen Plank",
+              "12 Anterior Tib Raises",
+              ":30 Weighted Sorenson Hold",
+              "* Keep the row controlled and off the back; no grinding, stop 2-3 reps shy. Copenhagen from the knee if the long lever bites. Tib raises slow on the way down, the shin should burn and nothing else. Sorenson is a hold, not a lift; add load only if the back stays flat for the full :30. Nothing overhead today, we leave the shoulders fresh."
+            ],
+            "sub_title": "For Quality"
+          }
+        ],
+        "parser": 2
       }
     ]
   },
-  "last_updated": "2026-12-04T00:06:25.353397"
+  "last_updated": "2026-12-04T03:29:02.288484"
 }
