@@ -4347,8 +4347,26 @@
           }
         ],
         "parser": 2
+      },
+      {
+        "date": "2026-12-04",
+        "source": "cf1013",
+        "source_name": "CrossFit 1013",
+        "url": "https://www.crossfit1013.com/wod",
+        "sections": [
+          {
+            "title": "WOD",
+            "sub_title": "FOR TIME",
+            "lines": [
+              "2-4-6-8-10-12",
+              "Thruster 52kg/34kg",
+              "Bar Muscle-Up"
+            ]
+          }
+        ],
+        "parser": 1
       }
     ]
   },
-  "last_updated": "2026-12-04T03:29:02.288484"
+  "last_updated": "2026-12-04T06:37:49.673640"
 }
