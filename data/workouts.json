@@ -1,290 +1,5 @@
 {
   "workouts": {
-    "2026-11-21": [
-      {
-        "date": "2026-11-21",
-        "source": "crossfit_com",
-        "source_name": "CrossFit.com",
-        "url": "https://www.crossfit.com/261121",
-        "sections": [
-          {
-            "title": "3 ROUNDS FOR TIME OF",
-            "lines": [
-              "500-meter row",
-              "200-meter suitcase carry",
-              "15 GHD sit-ups",
-              "♀ 35-lb dumbbell",
-              "♂ 50-lb dumbbell"
-            ]
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-11-21",
-        "source": "restoration",
-        "source_name": "CrossFit Restoration",
-        "url": "https://crossfitrestoration.com/wod-november-21-2026/",
-        "sections": [
-          {
-            "title": "Warm-Up",
-            "lines": [
-              "2:00 Cardio Choice (Echo Bike Ideally)",
-              "",
-              "10 Cat Cows",
-              "10 Alternating Bird Dogs",
-              "10/10 Quadruped Wrist Rocks",
-              "10 Down Dog Handstand Weight Shifts",
-              "10 Alternating Lateral Lunges"
-            ],
-            "sub_title": "General Warm-Up"
-          },
-          {
-            "title": "Specific Prep",
-            "lines": [
-              "2 Sets",
-              "10/7 Calorie Echo Bike",
-              "8-10 GHD Sit-Ups (Shorter ROM)",
-              "6/6 Single Arm Dumbbell Deadlift",
-              "6/6 Single Arm Dumbbell Hang Snatch",
-              "8 Wall Facing Shoulder Taps"
-            ]
-          },
-          {
-            "title": "Rise of the Machines",
-            "lines": [
-              "4-Person Team Waterfall",
-              "Every 6:00 x 5 Sets",
-              "15 GHD Sit-Ups",
-              "15/11 Calorie Echo Bike",
-              "16 Alternating Dumbbell Snatch",
-              "10m (35ft) Handstand Walk",
-              "* Flow: Athlete 1 starts at 0:00 and each teammate waterfalls in behind, GHD to Bike to Dumbbell to Handstand Walk. You may not move to the next station until it is empty. The set time stops when Athlete 4 finishes the final station.",
-              "Dumbbell: 50/35lb (22.5/15kg)",
-              "Handstand Walk: 5m (15ft) out and 5m (15ft) back",
-              "* Echo Bike Alternatives: 16/13 Calorie BikeErg or Row / 15/12 Calorie SkiErg",
-              "* Goals: 5:00-5:30 per Set with all teammates working, roughly 3:00 per athlete",
-              "* Stimulus: Sprint Conditioning (Team Style), Midline Endurance, Gymnastics Skill Capacity",
-              "RPE: 8.5/10",
-              "* Primary Objective: Keep every station fast and unbroken so the team clears the set inside 5:30.",
-              "* Secondary Objective: Consistent set times across all five sets, no drop-off from Set 1 to Set 5."
-            ],
-            "sub_title": "5 Rounds for reps"
-          },
-          {
-            "title": "[Rise of the Machines: Levels]",
-            "lines": [
-              "Level 2:",
-              "Every 6:00 x 5 Sets",
-              "12 GHD Sit-Ups",
-              "15/11 Calorie Echo Bike",
-              "14 Alternating Dumbbell Snatch",
-              "10m (35ft) Handstand Walk or 3 Wall Walks",
-              "Dumbbell: 35/25lb (15/12kg)",
-              "Level 1:",
-              "Every 6:00 x 5 Sets",
-              "15 V-Ups",
-              "12/9 Calorie Echo Bike",
-              "12 Alternating Dumbbell Snatch",
-              "2 Wall Walks + :20 Wall Facing Handstand Hold",
-              "Dumbbell: 25/15lb (12/7kg)",
-              "Masters 55+:",
-              "Every 6:00 x 5 Sets",
-              "12 GHD Sit-Ups (Shorter ROM)",
-              "12/9 Calorie Echo Bike",
-              "14 Alternating Dumbbell Snatch",
-              "10m (35ft) Handstand Walk or Bear Crawl",
-              "Dumbbell: 35/25lb (15/12kg)",
-              "Competitor:",
-              "Every 6:00 x 5 Sets",
-              "20 GHD Sit-Ups",
-              "18/14 Calorie Echo Bike",
-              "16 Alternating Dumbbell Snatch",
-              "14m (45ft) Handstand Walk",
-              "Dumbbell: 70/50lb (32/22.5kg)",
-              "Hotel Gym / Travel:",
-              "Every 6:00 x 5 Sets",
-              "15 V-Ups",
-              "15/11 Calorie Machine of Choice",
-              "16 Alternating Dumbbell Snatch",
-              "3 Wall Walks",
-              "Dumbbell: 50/35lb (22.5/15kg)"
-            ],
-            "sub_title": "5 Rounds for reps"
-          },
-          {
-            "title": "PRVN Reset",
-            "lines": [
-              "3 Rounds:",
-              ":30/:30 Doorway Pec Stretch",
-              "8/8 Banded Shoulder External Rotations",
-              ":30 Dead Hang from Pull-Up Bar (relaxed grip, decompress)",
-              ":30/:30 Couch Stretch"
-            ],
-            "sub_title": "For Quality"
-          },
-          {
-            "title": "Optional Accessories",
-            "lines": [
-              "3 Sets:",
-              "100ft (30m) Single Arm Farmers Carry, 50ft (15m)/arm",
-              "8/8 Side Lying Dumbbell External Rotation, light",
-              ":45 Quadruped Wrist Rocks (:20 forward, :25 reverse)"
-            ],
-            "sub_title": "For Quality"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-11-21",
-        "source": "myleo",
-        "source_name": "myleo CrossFit",
-        "url": "https://myleo.de/en/wods/2026-11-21/",
-        "sections": [
-          {
-            "title": "WORKOUT",
-            "lines": [
-              "Team WODs im Loft"
-            ]
-          },
-          {
-            "title": "MOBILITY 3MIN",
-            "lines": [
-              "1:00 each",
-              "hand walk",
-              "90/90 hip rotations",
-              "lat stretch"
-            ]
-          },
-          {
-            "title": "WARM UP 5MIN",
-            "lines": [
-              "8 burpees",
-              "8 prone snow angels",
-              "*partner is holding plank position"
-            ],
-            "sub_title": "amrap 5min"
-          },
-          {
-            "title": "CONDITIONING 30MIN",
-            "lines": [
-              "in teams of 2",
-              "* (I go, you go)",
-              "24 sit ups",
-              "16 alternating db hang snatches 22,5/15kg",
-              "8 burpees to target"
-            ],
-            "sub_title": "amrap 30min"
-          },
-          {
-            "title": "ENDURANCE FOR OPEN GYM",
-            "lines": [
-              "10 sets",
-              "600/500m ski",
-              "– rest :30 between sets"
-            ],
-            "sub_title": "for time"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-11-21",
-        "source": "cf1013",
-        "source_name": "CrossFit 1013",
-        "url": "https://www.crossfit1013.com/wod",
-        "sections": [
-          {
-            "title": "WOD",
-            "sub_title": "“ROPED IN”",
-            "lines": [
-              "TEAMS OF 2",
-              "4 ROUNDS FOR TIME",
-              "4 Rope Climbs (20 Strict Pull Ups)",
-              "40 Wall Balls (20/14)",
-              "400m Run (Together)",
-              "*Split Rope Climbs/Wall Balls as needed"
-            ]
-          }
-        ]
-      },
-      {
-        "date": "2026-11-21",
-        "source": "tonbridge",
-        "source_name": "CrossFit TonBridge",
-        "url": "https://crossfittonbridge.co.uk/wod/",
-        "sections": [
-          {
-            "title": "Strength",
-            "lines": [
-              "Min 1: Handstand work (fresh), pick your level:",
-              "– Walk: 10m attempts",
-              "– Hold: 10 wall-facing shoulder taps",
-              "– Strict HSPU: 5–7",
-              "– Kipping HSPU: 8–10",
-              "Min 2: 40 sec Max Cal Bike",
-              "Min 3: Rest"
-            ]
-          },
-          {
-            "title": "METCON",
-            "lines": [
-              "60 Partner Wall Balls 9/6kg (one ball, both squat every rep, alternate throws)",
-              "400m Run together",
-              "40 T2B (shared reps, one working at a time)",
-              "400m Run together",
-              "30 Syncro KB Swings 32/24kg"
-            ],
-            "sub_title": "PAIRS Chipper",
-            "sub_title2": "For time (14 min cap)"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-11-21",
-        "source": "hero",
-        "source_name": "CrossFit Hero Workouts",
-        "hero_story": "",
-        "sections": [
-          {
-            "title": "Nukes",
-            "sub_title": "8 minutes to complete:",
-            "lines": [
-              "1-mile run",
-              "Max reps deadlifts",
-              "Then, 10 minutes to complete:",
-              "1-mile run",
-              "Max reps power cleans",
-              "Then, 12 minutes to complete:",
-              "1-mile run",
-              "Max reps overhead squats",
-              "Do not rest between rounds."
-            ]
-          }
-        ]
-      },
-      {
-        "date": "2026-11-21",
-        "source": "benchmark",
-        "source_name": "CrossFit Benchmark Workouts",
-        "url": "https://www.wodconnect.com/workout_lists/benchmarks",
-        "sections": [
-          {
-            "title": "Heavy DT",
-            "lines": [
-              "5 rounds for time of",
-              "*♀ 145 lb.  ♂ 205 lb.*",
-              "12  deadlift s",
-              "9  hang power clean s",
-              "6  push jerk s"
-            ]
-          }
-        ],
-        "note": "Benchmark: Heavy DT"
-      }
-    ],
     "2026-11-22": [
       {
         "date": "2026-11-22",
@@ -4416,7 +4131,259 @@
         "note": "Open: Open 20.3",
         "parser": 1
       }
+    ],
+    "2026-12-06": [
+      {
+        "date": "2026-12-06",
+        "source": "myleo",
+        "source_name": "myleo CrossFit",
+        "url": "https://myleo.de/en/wods/2026-12-06/",
+        "sections": [
+          {
+            "title": "MOBILITY 3MIN",
+            "lines": [
+              "1:00 each",
+              "hand walk",
+              "crab stretch",
+              "instep rotation"
+            ]
+          },
+          {
+            "title": "WARM UP 6MIN",
+            "lines": [
+              "1. air squats",
+              "2. row",
+              "3. scap. push ups",
+              "4. kb deadlifts"
+            ],
+            "sub_title": "30sec on / 15sec off x2 rounds"
+          },
+          {
+            "title": "CONDITIONING 35MIN",
+            "lines": [
+              "1. 30-50sec (weighted) wall sit",
+              "2. 10-15cal row",
+              "3. 5-8 strict ring dips",
+              "4. 14-18 kb swings",
+              "5. rest"
+            ],
+            "sub_title": "emom 35min (7 rounds)"
+          },
+          {
+            "title": "SUNDAY ENDURANCE FOR OPEN GYM",
+            "lines": [
+              "8 sets row",
+              "400m rpe 7,5-8,5",
+              "100m recovery pace"
+            ]
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-06",
+        "source": "restoration",
+        "source_name": "CrossFit Restoration",
+        "url": "https://crossfitrestoration.com/wod-december-6-2026/",
+        "sections": [
+          {
+            "title": "Warm-Up",
+            "lines": [
+              "2:00 Cardio Choice (Row Ideally)",
+              "",
+              "10 Alternating Leg Swings Front to Back",
+              "10/10 Alternating Leg Swings Side to Side",
+              "5/5 World’s Greatest Stretch",
+              ":20/:20 Couch Stretch",
+              "10 Bootstrap Squats",
+              "10 Banded Pull-Aparts",
+              ":20 Child’s Pose w/ Overhead Reach",
+              "Specific Prep",
+              "10/8 Calorie Row (Smooth Drive, Long Finish)",
+              "10/7 Calorie Echo Bike (Settle into a Conversational Pace)",
+              "",
+              "2 Sets",
+              "6 Wall Balls @ Lighter Ball (Full Hip Extension, Catch in the Squat)",
+              "5 GHD Sit-Ups to Parallel (Progressive Range, Bend the Knees on the Return)",
+              "",
+              "1 Set:",
+              "8/6 Calorie Row @ Workout Pace",
+              "8 Wall Balls @ Workout Load and Target",
+              "8/5 Calorie Echo Bike @ Workout Pace",
+              "6 GHD Sit-Ups @ Workout Range and Modification"
+            ],
+            "sub_title": "General Warm-Up"
+          },
+          {
+            "title": "After Hours",
+            "lines": [
+              "40:00 EMOM",
+              "Minute 1: 15/12 Calorie Row",
+              "Minute 2: 15 Wall Balls",
+              "Minute 3: 15/11 Calorie Echo Bike",
+              "Minute 4: 15 GHD Sit-Ups",
+              "Minute 5: Rest",
+              "* Score = Check / Completion / Notes",
+              "Wall Ball: 20/14lb (9/6kg) to 10/9ft",
+              "* Echo Bike Alternatives: 16/13 Calorie BikeErg / 15/12 Calorie SkiErg / 16/13 Calorie Row",
+              "* Goals: Completion, Machines :45-:50 / Movements :30-:40",
+              "* Stimulus: Muscular Endurance, Aerobic Base",
+              "RPE: 6.5/10",
+              "* Primary Objective: Complete every minute inside the pace window with the same output in round 8 as round 1.",
+              "* Secondary Objective: Accumulate the volume with clean positions, using the rest minute to reset breathing."
+            ]
+          },
+          {
+            "title": "[After Hours: Levels]",
+            "lines": [
+              "40:00 EMOM",
+              "Minute 1: 13/10 Calorie Row",
+              "Minute 2: 12 Wall Balls",
+              "Minute 3: 12/9 Calorie Echo Bike",
+              "Minute 4: 12 GHD Sit-Ups",
+              "Minute 5: Rest",
+              "Wall Ball: 20/14lb (9/6kg) to 10/9ft",
+              "Level 1:",
+              "40:00 EMOM",
+              "Minute 1: 10/8 Calorie Row",
+              "Minute 2: 10 Wall Balls",
+              "Minute 3: 10/7 Calorie Echo Bike",
+              "Minute 4: 15 AbMat Sit-Ups",
+              "Minute 5: Rest",
+              "Wall Ball: 14/10lb (6/4kg) to 10/9ft",
+              "Masters 55+:",
+              "40:00 EMOM",
+              "Minute 1: 12/9 Calorie Row",
+              "Minute 2: 12 Wall Balls",
+              "Minute 3: 12/8 Calorie Echo Bike",
+              "Minute 4: 12 GHD Sit-Ups to shorter range of motion",
+              "Minute 5: Rest",
+              "Wall Ball: 14/10lb (6/4kg) to 10/9ft",
+              "Competitor:",
+              "40:00 EMOM",
+              "Minute 1: 18/14 Calorie Row",
+              "Minute 2: 18 Wall Balls",
+              "Minute 3: 18/13 Calorie Echo Bike",
+              "Minute 4: 15 GHD Sit-Ups",
+              "Minute 5: Rest",
+              "Wall Ball: 30/20lb (14/9kg) to 10/9ft",
+              "Hotel Gym / Travel:",
+              "40:00 EMOM",
+              "Minute 1: 15/12 Calorie Machine of Choice",
+              "Minute 2: 12 Dumbbell Thrusters",
+              "Minute 3: 15/12 Calorie Machine of Choice",
+              "Minute 4: 15 V-Ups",
+              "Minute 5: Rest",
+              "Dumbbells: 35/25lb (15/12kg)"
+            ],
+            "sub_title": "Level 2"
+          },
+          {
+            "title": "PRVN Reset",
+            "lines": [
+              "4 Sets",
+              "6 / side Quadruped T-Spine Rotation w/ Reach",
+              ":45 / side Half-Kneeling Hip Flexor + Overhead Reach",
+              ":45 Child’s Pose w/ Side Bend",
+              "* Intent: Restore thoracic rotation and shoulder mechanics while opening hip flexors."
+            ],
+            "sub_title": "For Quality"
+          },
+          {
+            "title": "Optional Accessories",
+            "lines": [
+              "3 Sets:",
+              "12-15 Seated Dumbbell Lateral Raises, light",
+              "100ft (30m) Reverse Sled Drag, smooth and controlled pace",
+              ":45 Deep Goblet Squat Hold, elbows driving the knees out"
+            ],
+            "sub_title": "For Quality"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-06",
+        "source": "hero",
+        "source_name": "CrossFit Hero Workouts",
+        "hero_story": "",
+        "sections": [
+          {
+            "title": "Nukes",
+            "sub_title": "8 minutes to complete:",
+            "lines": [
+              "1-mile run",
+              "Max reps deadlifts",
+              "Then, 10 minutes to complete:",
+              "1-mile run",
+              "Max reps power cleans",
+              "Then, 12 minutes to complete:",
+              "1-mile run",
+              "Max reps overhead squats",
+              "Do not rest between rounds."
+            ]
+          }
+        ],
+        "parser": 1
+      },
+      {
+        "date": "2026-12-06",
+        "source": "benchmark",
+        "source_name": "CrossFit Benchmark Workouts",
+        "url": "https://www.wodconnect.com/workout_lists/benchmarks",
+        "sections": [
+          {
+            "title": "ANNIE\" - Benchmark",
+            "lines": [
+              "For time:",
+              "50–40–30–20–10",
+              "Double-Under (Sc. SU x2)",
+              "Sit-up",
+              "*time cap 12:00"
+            ]
+          }
+        ],
+        "note": "Benchmark: ANNIE\" - Benchmark",
+        "parser": 1
+      },
+      {
+        "date": "2026-12-06",
+        "source": "open",
+        "source_name": "CrossFit Open Workouts",
+        "url": "https://games.crossfit.com/workouts/open",
+        "sections": [
+          {
+            "title": "Open 13.1",
+            "lines": [
+              "Complete as many rounds and reps as possible in 10 minutes of:",
+              "115 pound Shoulder to overhead, 5 reps",
+              "115 pound Deadlift, 10 reps",
+              "15 Box jumps, 24\" box",
+              "*WOMEN -*",
+              "*includes Masters Women up to 54 years old*",
+              "Complete as many rounds and reps as possible in 10 minutes of:",
+              "75 pound Shoulder to overhead, 5 reps",
+              "75 pound Deadlift, 10 reps",
+              "15 Box jumps, 20\" box",
+              "*MASTERS MEN -*",
+              "*includes Masters Men 55+*",
+              "Complete as many rounds and reps as possible in 10 minutes of:",
+              "95 pound Shoulder to overhead, 5 reps",
+              "95 pound Deadlift, 10 reps",
+              "15 Box jumps, 20\" box",
+              "*MASTERS WOMEN -*",
+              "*includes Masters Women 55+*",
+              "Complete as many rounds and reps as possible in 10 minutes of:",
+              "55 pound Shoulder to overhead, 5 reps",
+              "55 pound Deadlift, 10 reps",
+              "15 Box jumps, 20\" box"
+            ]
+          }
+        ],
+        "note": "Open: Open 13.1",
+        "parser": 1
+      }
     ]
   },
-  "last_updated": "2026-12-05T06:18:51.995333"
+  "last_updated": "2026-12-06T05:54:31.263749"
 }
