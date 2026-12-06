@@ -4382,8 +4382,33 @@
         ],
         "note": "Open: Open 13.1",
         "parser": 1
+      },
+      {
+        "date": "2026-12-06",
+        "source": "tonbridge",
+        "source_name": "CrossFit TonBridge",
+        "url": "https://crossfittonbridge.co.uk/wod/",
+        "sections": [
+          {
+            "title": "Hero WOD",
+            "lines": [
+              "2000m Row",
+              "100 Deadlifts (Bodyweight)",
+              "50 Thrusters 43/30kg",
+              "1000m Row",
+              "100 Hand-Release Push-Ups",
+              "50 Pull Ups",
+              "500m Row",
+              "100 Abmat Sit Ups",
+              "100 Wallballs 9/6kg"
+            ],
+            "sub_title": "Martin Bell",
+            "sub_title2": "For Time – with a Partner"
+          }
+        ],
+        "parser": 2
       }
     ]
   },
-  "last_updated": "2026-12-06T05:54:31.263749"
+  "last_updated": "2026-12-06T22:23:44.066032"
 }
