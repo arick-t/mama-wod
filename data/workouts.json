@@ -1,321 +1,5 @@
 {
   "workouts": {
-    "2026-11-23": [
-      {
-        "date": "2026-11-23",
-        "source": "crossfit_com",
-        "source_name": "CrossFit.com",
-        "url": "https://www.crossfit.com/261123",
-        "sections": [
-          {
-            "title": "WORKOUT",
-            "lines": [
-              "Power snatch 3-3-3-3-3-3-3 reps"
-            ]
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-11-23",
-        "source": "restoration",
-        "source_name": "CrossFit Restoration",
-        "url": "https://crossfitrestoration.com/wod-november-23-2026/",
-        "sections": [
-          {
-            "title": "Weekly Challenge: Turkey Trot",
-            "lines": [
-              "5k Run Time Trial",
-              "Scoreboard"
-            ]
-          },
-          {
-            "title": "Warm-Up",
-            "lines": [
-              "2:00 Cardio Choice",
-              "",
-              ":15/:15 Crossbody Lat Stretch",
-              "5/5 Alternating Iron Cross Stretch",
-              "10 Bootstrap Squats",
-              "25ft (7.5m) Spiderman Crawling Lunge",
-              "",
-              "2 Sets (Priming the Overhead Position and the Front Rack)",
-              "6/6 Single Arm Dumbbell Strict Press @ Light Load",
-              "4/4 Dumbbell Windmill",
-              "4/4 Single Arm Dumbbell Front Squat, 2 Second Pause in the Bottom"
-            ],
-            "sub_title": "General Warm-Up"
-          },
-          {
-            "title": "Specific Barbell Prep",
-            "lines": [
-              ":20/:20 Banded Front Rack Mobility Drill",
-              "",
-              "2 Sets w/ Empty Barbell",
-              "5 Push Press (Dip Straight Down, Heels Stay Loaded)",
-              "3 Split Jerk w/focused Footwork (Feet Land at the Same Time, Front Shin Vertical, Back Knee Soft, Return with Purpose)",
-              "",
-              "3 Push Press + 2 Split Jerk @ 40%",
-              "3 Push Press + 2 Split Jerk @ 50%",
-              "3 Push Press + 2 Split Jerk @ 60%, Building to Opening Load (Hold the Catch for 2 Seconds, Punch the Bar Back Over the Ears)"
-            ]
-          },
-          {
-            "title": "Push Press",
-            "lines": [
-              "* Loading Notes:",
-              "* • Start at 70% of the 1RM Push Press and build to roughly 80% across the four sets in small jumps.",
-              "* • Work speed and footwork on the Split Jerk today; the pause in the catch on the first rep dials in the position and the second rep reinforces it.",
-              "* • The push press is the limiter, so if the bar slows or the catch gets soft, hold the load rather than adding."
-            ],
-            "sub_title": "Every 2:30 x 4 Sets 3 Push Press + 2 Split Jerk *Pause in the Catch for 2 seconds on the first Split Jerk"
-          },
-          {
-            "title": "The Reaping",
-            "lines": [
-              "4 Rounds",
-              "4 Shuttle Run",
-              "10 Dual Dumbbell Thrusters",
-              "4 Shuttle Run",
-              "10 Lateral Burpees Over Dumbbells",
-              "* Time Cap: 15:00",
-              "* Score = Time",
-              "Dumbbells: 2 x 50/35lb (22.5/15kg)",
-              "Shuttle Run: 25/25ft (7.5/7.5m)",
-              "* Goals: 11:00-15:00",
-              "* Stimulus: Benchmark Conditioning / Classic CrossFit Triplet",
-              "RPE: 8/10",
-              "* Primary Objective: Hold round times within 20 seconds of each other across all four rounds.",
-              "* Secondary Objective: Keep the thrusters to two sets or fewer every round."
-            ],
-            "sub_title": "For Time"
-          },
-          {
-            "title": "[The Reaping: Levels]",
-            "lines": [
-              "For Time",
-              "4 Rounds",
-              "4 Shuttle Run",
-              "10 Dual Dumbbell Thrusters",
-              "4 Shuttle Run",
-              "10 Lateral Burpees Over Dumbbells",
-              "Dumbbells: 2 x 35/25lb (15/12kg)",
-              "Level 1:",
-              "For Time",
-              "3 Rounds",
-              "4 Shuttle Run",
-              "10 Dual Dumbbell Thrusters",
-              "4 Shuttle Run",
-              "10 Lateral Burpees Over Dumbbells",
-              "Dumbbells: 2 x 25/15lb (12/7kg)",
-              "Masters 55+:",
-              "For Time",
-              "4 Rounds",
-              "4 Shuttle Run",
-              "10 Dual Dumbbell Thrusters",
-              "4 Shuttle Run",
-              "10 Lateral Burpees Over Dumbbells",
-              "Dumbbells: 2 x 35/25lb (15/12kg)",
-              "Competitor:",
-              "For Time",
-              "4 Rounds",
-              "4 Shuttle Run",
-              "10 Dual Dumbbell Thrusters",
-              "4 Shuttle Run",
-              "10 Lateral Burpees Over Dumbbells",
-              "Dumbbells: 2 x 50/35lb (22.5/15kg)",
-              "Hotel Gym / Travel:",
-              "For Time",
-              "4 Rounds",
-              "200m Run",
-              "10 Dual Dumbbell Thrusters",
-              "200m Run",
-              "10 Lateral Burpees Over Dumbbells",
-              "Dumbbells: 2 x 50/35lb (22.5/15kg)"
-            ],
-            "sub_title": "Level 2"
-          },
-          {
-            "title": "PRVN Reset",
-            "lines": [
-              "1:00/1:00 Scorpion Stretch",
-              "1:00/1:00 Extended Arm Lizard Pose",
-              "1:00 Standing Forward Fold",
-              "1:00/1:00 Crossbody Lat Stretch"
-            ]
-          },
-          {
-            "title": "Optional Accessories",
-            "lines": [
-              "3 Sets:",
-              "12-15 Standing Dumbbell Tricep Extensions, Light-Moderate Load",
-              "10/10 Half Kneeling Single Arm Dumbbell Strict Press, Moderate Load",
-              ":30/:30 Bottoms Up Kettlebell Overhead Hold",
-              "10/10 Single Leg Calf Raise, 3 Seconds Down"
-            ],
-            "sub_title": "For Quality"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-11-23",
-        "source": "myleo",
-        "source_name": "myleo CrossFit",
-        "url": "https://myleo.de/en/wods/2026-11-23/",
-        "sections": [
-          {
-            "title": "MOBILITY 3MIN",
-            "lines": [
-              "1:00 each",
-              "instep rotation",
-              "sumo squat stretch",
-              "lat stretch"
-            ]
-          },
-          {
-            "title": "WARM UP 5MIN",
-            "lines": [
-              "10 scap. push ups",
-              "10 elbow rotations",
-              "20sec squat hold",
-              "* *remaining time bike/ski"
-            ],
-            "sub_title": "on every 2:30 x 2 rounds"
-          },
-          {
-            "title": "FRONT SQUAT 14MIN",
-            "lines": [
-              "3 sets",
-              "12-10-8 reps @rpe 8-9",
-              "hypertrophy"
-            ]
-          },
-          {
-            "title": "CONDITIONING 16MIN",
-            "lines": [
-              "30-40-40-30",
-              "wall balls 20/14lbs",
-              "15/12-20/16-20/16-15/12",
-              "cal bike/ski",
-              "* rx+: 20/16-30/24-30/24-20/16cals",
-              "* lactate threshold & muscular endurance"
-            ],
-            "sub_title": "for time"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-11-23",
-        "source": "cf1013",
-        "source_name": "CrossFit 1013",
-        "url": "https://www.crossfit1013.com/wod",
-        "sections": [
-          {
-            "title": "Strength",
-            "lines": [
-              "Deadlift 1x6",
-              "3 SETS",
-              "6 Deadlifts",
-              "*Start Mod-Heavy and Build to Heavy. Note -- this is our final week of the 12-10-8-6 Deadlift Cycle.",
-              "* -Rest as Needed b/t Sets-",
-              "* (Score is Heaviest Weight)"
-            ]
-          },
-          {
-            "title": "WOD",
-            "sub_title": "FOR TIME",
-            "lines": [
-              "50-35-20",
-              "Calorie Air Bike",
-              "Kettlebell Swings 25kg/16kg",
-              "Air Squats",
-              "*Women's calories = 40-25-15, other movements remain 50-35-20"
-            ]
-          }
-        ]
-      },
-      {
-        "date": "2026-11-23",
-        "source": "tonbridge",
-        "source_name": "CrossFit TonBridge",
-        "url": "https://crossfittonbridge.co.uk/wod/",
-        "sections": [
-          {
-            "title": "Skill",
-            "lines": [
-              "10 False Grip Ring Rows",
-              "2–5 Low Ring Transitions",
-              "3–5 Kipping Ring Dips",
-              "Then E2MOM × 5 rounds, alternate with your partner:",
-              "Advanced (high rings): 4–6 Ring Muscle Ups",
-              "Intermediate (low rings): 2–4 Low Ring Muscle Ups",
-              "Beginner (rig): 3–8 Strict Pull-ups (bands OK)"
-            ],
-            "sub_title": "Every 3 mins × 2 rounds"
-          },
-          {
-            "title": "METCON",
-            "lines": [
-              "500/450m Row",
-              "50 Air Squats",
-              "20 HSPU"
-            ],
-            "sub_title": "3 rounds for time"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-11-23",
-        "source": "hero",
-        "source_name": "CrossFit Hero Workouts",
-        "hero_story": "",
-        "sections": [
-          {
-            "title": "Bull",
-            "sub_title": "2 rounds for time of:",
-            "lines": [
-              "200 double-unders",
-              "50 overhead squats",
-              "50 pull-ups",
-              "1-mile run"
-            ]
-          }
-        ]
-      },
-      {
-        "date": "2026-11-23",
-        "source": "benchmark",
-        "source_name": "CrossFit Benchmark Workouts",
-        "url": "https://www.wodconnect.com/workout_lists/benchmarks",
-        "sections": [
-          {
-            "title": "The Gauntlet",
-            "lines": [
-              "30 minute AMRAP of:",
-              "Jackie",
-              "Then",
-              "Karabell",
-              "Then",
-              "AMRAP of Cindy in the remaining 30 minutes:",
-              "Your result is rounds of Cindy completed.",
-              "1000m  Row",
-              "50  Thruster s (45/35 pound)",
-              "30 Pull-ups",
-              "10 rounds",
-              "3  Snatch es (135/90 pounds)",
-              "15 Wall Ball (20/14lbs @ 10″/8″ target)",
-              "5 pull-up",
-              "10  push -up",
-              "15 squat"
-            ]
-          }
-        ],
-        "note": "Benchmark: The Gauntlet"
-      }
-    ],
     "2026-11-24": [
       {
         "date": "2026-11-24",
@@ -4497,7 +4181,310 @@
         "note": "Open: Open 20.5",
         "parser": 1
       }
+    ],
+    "2026-12-08": [
+      {
+        "date": "2026-12-08",
+        "source": "myleo",
+        "source_name": "myleo CrossFit",
+        "url": "https://myleo.de/en/wods/2026-12-08/",
+        "sections": [
+          {
+            "title": "WARM UP 4MIN",
+            "lines": [
+              "emom",
+              "",
+              "1. bike/ski",
+              "2. hand walk/ elbow rotations"
+            ]
+          },
+          {
+            "title": "SKILL/PREP 9MIN",
+            "lines": [
+              "sumo deadlift high pull",
+              "hang power clean"
+            ]
+          },
+          {
+            "title": "HANG POWER CLEAN 12MIN",
+            "lines": [
+              "find a heavy set of 4",
+              "hang power cleans",
+              "explosive power"
+            ]
+          },
+          {
+            "title": "CONDITIONING 14MIN",
+            "lines": [
+              "4 rounds",
+              "",
+              "10 hang power cleans",
+              "12/10cal bike/ski",
+              "into",
+              "4 rounds",
+              "",
+              "10 sumo deadlift high pulls",
+              "12/10cal bike/ski",
+              "* barbell: 40/30kg"
+            ],
+            "sub_title": "for time"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-08",
+        "source": "crossfit_com",
+        "source_name": "CrossFit.com",
+        "url": "https://www.crossfit.com/261208",
+        "sections": [
+          {
+            "title": "WORKOUT",
+            "lines": [
+              "Test 2",
+              "15 reps for load of:",
+              "Clean and jerks",
+              "Perform the set unbroken."
+            ]
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-08",
+        "source": "restoration",
+        "source_name": "CrossFit Restoration",
+        "url": "https://crossfitrestoration.com/wod-december-8-2026/",
+        "sections": [
+          {
+            "title": "Warm-Up",
+            "lines": [
+              "2:00 Cardio Choice (Run Ideally)",
+              "",
+              "10 Cat Cows",
+              "10/10 Half Kneeling Ankle Rocks",
+              "10 Alternating Lateral Lunges",
+              ":20/:20 Half Kneeling Hip Flexor Stretch",
+              "10 Alternating Arm Swings",
+              "10 Back Slaps",
+              ":15/:15 Hand to Hand Wrist Circles",
+              "",
+              "2 Sets (Priming the Legs and Calves for Cleans, Runs, and Rope)",
+              ":20 Pogo Hops",
+              "10 Knee Hug + Lunge and Twist",
+              ":20 Single Unders or Double Unders",
+              "Specific Barbell Prep",
+              "2 Sets w/ Empty Barbell",
+              "5 Tall Muscle Cleans",
+              "8 Barbell Good Mornings",
+              ":20 Behind the Neck Elbow Punch Throughs",
+              "2 x 3 Position Squat Cleans (Fast Elbows, Receive in a Full Squat)",
+              "",
+              "5 Squat Cleans @ 40% (First 2 cued with watchful eye from floor to knee)",
+              "3 Squat Cleans @ 55%",
+              "2 Squat Cleans @ 65%",
+              "2 Squat Cleans @ 75% (Working Load, Touch and Go Only if the Bar Stays in the Hips)"
+            ],
+            "sub_title": "General Warm-Up"
+          },
+          {
+            "title": "Juicy",
+            "lines": [
+              "20:00 EMOM",
+              "Minute 1+2: 300m Run",
+              "Minute 3: 30 Second Max Squat Cleans",
+              "Minute 4: 50 Double Unders",
+              "* Score = Sum Total Reps",
+              "Barbell: 75% of 1RM Squat Clean",
+              "* Run Alternatives: 9 Shuttle Runs / 750/675m BikeErg / 375/340m Row",
+              "* Goals: 3-5 Squat Cleans per Set",
+              "* Stimulus: Barbell Conditioning / Fatigued Run",
+              "RPE: 7/10",
+              "* Primary Objective: 3+ Squat Cleans",
+              "* Secondary Objective: 300m Run in Under 1:30"
+            ],
+            "sub_title": "5 Rounds for reps"
+          },
+          {
+            "title": "[Juicy: Levels]",
+            "lines": [
+              "Level 2:",
+              "20:00 EMOM",
+              "Minute 1+2: 250m Run",
+              "Minute 3: 30 Second Max Squat Cleans",
+              "Minute 4: 35 Double Unders",
+              "Barbell: 65-70% of 1RM Squat Clean",
+              "* Run Alternatives: 7-8 Shuttle Runs / 625/565m BikeErg / 315/280m Row",
+              "Level 1:",
+              "20:00 EMOM",
+              "Minute 1+2: 200m Run",
+              "Minute 3: 30 Second Max Squat Cleans",
+              "Minute 4: 60 Single Unders",
+              "Barbell: 95/65lb (42.5/30kg)",
+              "* Run Alternatives: 6 Shuttle Runs / 500/450m BikeErg / 250/225m Row",
+              "Masters 55+:",
+              "20:00 EMOM",
+              "Minute 1+2: 250m Run",
+              "Minute 3: 30 Second Max Squat Cleans",
+              "Minute 4: 35 Double Unders",
+              "Barbell: 65% of 1RM Squat Clean",
+              "* Run Alternatives: 7-8 Shuttle Runs / 625/565m BikeErg / 315/280m Row",
+              "Competitor:",
+              "20:00 EMOM",
+              "Minute 1+2: 300m Run",
+              "Minute 3: 30 Second Max Squat Cleans",
+              "Minute 4: 60 Double Unders",
+              "Barbell: 80% of 1RM Squat Clean",
+              "* Run Alternatives: 9 Shuttle Runs / 750/675m BikeErg / 375/340m Row",
+              "Hotel Gym / Travel:",
+              "20:00 EMOM",
+              "Minute 1+2: 300m Run or 1:30 Machine of Choice",
+              "Minute 3: 30 Second Max Dual Dumbbell Squat Cleans",
+              "Minute 4: 50 Double Unders",
+              "Dumbbells: 50/35lb (22.5/15kg)"
+            ],
+            "sub_title": "5 Rounds for reps"
+          },
+          {
+            "title": "PRVN Reset",
+            "lines": [
+              "1-2 Sets",
+              "10/10 Quadruped Adductor Hip Rock (5s Pause)",
+              "1:00/1:00 Half Kneeling Hamstring Stretch",
+              "1:00 Down Dog Calf Stretch",
+              "1:00 Saddle Pose"
+            ],
+            "sub_title": "For Quality"
+          },
+          {
+            "title": "Optional Accessories",
+            "lines": [
+              "3 Sets:",
+              "20 Dual Dumbbell Death March",
+              "12-15 Seated Barbell Calf Raises, light, 3 second lower",
+              "10/10 Goblet Cossack Squats, light",
+              ":15/:15 Star Plank",
+              "* Rest as needed between sets. Calf raises are slow and full range, pause at the bottom and at the top; this is achilles and ankle work after the run and double unders, not a burner. Cossacks stay light and controlled, the aim is end range at the hip and adductor. Keep the star plank quiet; brace and do not let the hips drop or rotate."
+            ],
+            "sub_title": "For Quality"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-08",
+        "source": "tonbridge",
+        "source_name": "CrossFit TonBridge",
+        "url": "https://crossfittonbridge.co.uk/wod/",
+        "sections": [
+          {
+            "title": "Strength",
+            "lines": [
+              "Primer: Hip Squat Snatch (from the hip) — 3 × 3, light, building",
+              "then",
+              "Every 60 secs:",
+              "3 × 2 Squat Snatch",
+              "6 × 1 Squat Snatch — build to a heavy single"
+            ]
+          },
+          {
+            "title": "METCON",
+            "lines": [
+              "60 Double Unders",
+              "30 Alt DB Snatch 22.5/15kg",
+              "15 Box Jumps 24/20″",
+              "*Scale DU: 120 singles"
+            ],
+            "sub_title": "AMRAP 15 min"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-08",
+        "source": "hero",
+        "source_name": "CrossFit Hero Workouts",
+        "hero_story": "",
+        "sections": [
+          {
+            "title": "Cameron",
+            "sub_title": "For time:",
+            "lines": [
+              "50 walking lunge steps",
+              "25 chest-to-bar pull-ups",
+              "50 box jumps",
+              "25 triple-unders",
+              "50 back extensions",
+              "25 ring dips",
+              "50 knees-to-elbows",
+              "25 wall-ball shot \"two-for-ones\"",
+              "50 sit-ups",
+              "5 rope climbs to 15 feet"
+            ]
+          }
+        ],
+        "parser": 1
+      },
+      {
+        "date": "2026-12-08",
+        "source": "benchmark",
+        "source_name": "CrossFit Benchmark Workouts",
+        "url": "https://www.wodconnect.com/workout_lists/benchmarks",
+        "sections": [
+          {
+            "title": "Nasty Girls V2",
+            "lines": [
+              "3 rounds for time of:",
+              "50 one-legged squats, alternating",
+              "7  muscle-up s",
+              "175/115lb.  hang power clean s, 10 reps"
+            ]
+          }
+        ],
+        "note": "Benchmark: Nasty Girls V2",
+        "parser": 1
+      },
+      {
+        "date": "2026-12-08",
+        "source": "open",
+        "source_name": "CrossFit Open Workouts",
+        "url": "https://games.crossfit.com/workouts/open",
+        "sections": [
+          {
+            "title": "Open 25.1",
+            "lines": [
+              "*2025 Open Workout 25.1 Women Rx*",
+              "Games Season",
+              "2027 Open",
+              "Feb 18 – March 8",
+              "Overview",
+              "Leaderboard",
+              "Schedule",
+              "Workouts",
+              "2026 Quarterfinals",
+              "March 26-30",
+              "Overview",
+              "Leaderboard",
+              "Schedule",
+              "Workouts",
+              "2026 Semifinals",
+              "April – June",
+              "Overview",
+              "Leaderboard",
+              "Schedule",
+              "Workouts",
+              "2026 CrossFit Games",
+              "July",
+              "Leaderboard",
+              "Events",
+              "The CrossFit Games"
+            ]
+          }
+        ],
+        "note": "Open: Open 25.1",
+        "parser": 1
+      }
     ]
   },
-  "last_updated": "2026-12-07T06:14:31.683114"
+  "last_updated": "2026-12-08T03:52:26.488977"
 }
