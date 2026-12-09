@@ -4389,8 +4389,186 @@
         ],
         "note": "Open: Open 25.2",
         "parser": 1
+      },
+      {
+        "date": "2026-12-09",
+        "source": "crossfit_com",
+        "source_name": "CrossFit.com",
+        "url": "https://www.crossfit.com/261209",
+        "sections": [
+          {
+            "title": "WORKOUT",
+            "lines": [
+              "Test 3",
+              "8 rounds of:",
+              "20 seconds of air squats",
+              "10 seconds of rest",
+              "Followed immediately by ...",
+              "As many reps as possible in 4 minutes of:",
+              "Muscle-ups"
+            ]
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-09",
+        "source": "restoration",
+        "source_name": "CrossFit Restoration",
+        "url": "https://crossfitrestoration.com/wod-december-9-2026/",
+        "sections": [
+          {
+            "title": "Warm-Up",
+            "lines": [
+              "2:00 Cardio Choice (Bike Ideally)",
+              "",
+              "10/10 Hand to Hand Wrist Circles",
+              ":15/:15 PVC Pipe Front Rack Stretch",
+              ":20/:20 Standing PVC Pipe Prayer Stretch",
+              ":30/:30 Samson Lunge and Stretch",
+              "",
+              "2 Sets (Opening the Overhead Position and the Gymnastics Pull)",
+              ":15 Dead Hang + :15 Active Hang",
+              "8 Scapular Pull-Ups",
+              "8 Ring Rows, :02 Pause at the Top (Rings to Chest)",
+              "8 Prone Swimmers",
+              "Specific Barbell Prep",
+              "1 Set w/ Empty Barbell",
+              "8 Bradford Press w/ Lockout",
+              "5 Strict Press in the Split Stance Footwork (Front Foot Flat, Back Heel Up)",
+              "5 Push Jerks (Dip Vertical, Punch Under Fast)",
+              "5 Split Jerks (Land Feet Loud and Simultaneous, Shoulders Stacked Over Hips)"
+            ],
+            "sub_title": "General Warm-Up"
+          },
+          {
+            "title": "Build to Opening Load",
+            "lines": [
+              "3 Split Jerks @ 50%",
+              "2 Split Jerks @ 60%",
+              "1 Split Jerk @ 65%",
+              "1 Split Jerk @ 70% (First Working Minute)"
+            ]
+          },
+          {
+            "title": "Split Jerk",
+            "lines": [
+              "* Loading Notes: % of 1RM Split Jerk",
+              "Dial in Footwork and patterns here with the focus to really hit the receiving position, own it and stay steady with tension through the belly, bent back knee, and then have the front foot retreat first, then bring the back leg forward and stand with global tension"
+            ],
+            "sub_title": "10:00 EMOM 1 Split Jerk at 70-75%"
+          },
+          {
+            "title": "Meat Pie",
+            "lines": [
+              "4 Sets",
+              "1:15 AMRAP",
+              "15 Chest to Bar Pull-Ups",
+              "– Max Calorie Bike in the Remaining Time",
+              ":45 Rest",
+              "* Score = Sum Total Calories",
+              "Machine: Echo Bike or BikeErg",
+              "* Goals: 10/7 Calories per set on the Echo or BikeErg",
+              "* Stimulus: Gymnastics Capacity + Aerobic Power",
+              "RPE: 8.5/10",
+              "* Primary Objective: Complete each set of chest to bar in under :45 seconds",
+              "* Secondary Objective: Consistent output on the Bike"
+            ],
+            "sub_title": "4 Rounds for reps"
+          },
+          {
+            "title": "[Meat Pie: Levels]",
+            "lines": [
+              "Level 2:",
+              "4 Sets",
+              "1:15 AMRAP",
+              "10 Chest to Bar Pull-Ups",
+              "– Max Calorie Bike in the Remaining Time",
+              ":45 Rest",
+              "Level 1:",
+              "4 Sets",
+              "1:15 AMRAP",
+              "10 Jumping Pull-Ups or 8/6 Strict Banded Pull-Up",
+              "– Max Calorie Bike in the Remaining Time",
+              ":45 Rest",
+              "Masters 55+:",
+              "4 Sets",
+              "1:15 AMRAP",
+              "10 Chest to Bar Pull-Ups",
+              "– Max Calorie Bike in the Remaining Time",
+              ":45 Rest",
+              "Competitor:",
+              "4 Sets",
+              "1:15 AMRAP",
+              "18 Chest to Bar Pull-Ups",
+              "– Max Calorie Bike in the Remaining Time",
+              ":45 Rest",
+              "Hotel Gym / Travel:",
+              "4 Sets",
+              "1:15 AMRAP",
+              "15 Pull-Ups or Ring Rows",
+              "– Max Calorie Machine in the Remaining Time",
+              ":45 Rest"
+            ],
+            "sub_title": "4 Rounds for reps"
+          },
+          {
+            "title": "PRVN Reset",
+            "lines": [
+              "1-2 Sets",
+              "1:00 Elevated Prayer Stretch",
+              "1:00/1:00 Elevated Pigeon Stretch",
+              "1:00 Seated Chest Stretch",
+              "1:00/1:00 Crossbody Lat Stretch"
+            ],
+            "sub_title": "For Quality"
+          },
+          {
+            "title": "Optional Accessories",
+            "lines": [
+              "3 Sets:",
+              "12-15 Incline Bench Chest Supported Dumbbell Rows, Light to Moderate",
+              ":20/:20 Single Arm Ring Plank",
+              "12/12 Seated Dumbbell Wrist Curl and Wrist Extension, Light",
+              "* The jerk ran through the wrists, elbows and thoracic spine today, so the overhead positions are the priority here. Keep the row chest down and controlled, well short of failure, and keep the ring plank quiet with the ribs down rather than chasing time. Nothing today should leave fatigue in the legs, the low back or the triceps."
+            ],
+            "sub_title": "For Quality"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-09",
+        "source": "cf1013",
+        "source_name": "CrossFit 1013",
+        "url": "https://www.crossfit1013.com/wod",
+        "sections": [
+          {
+            "title": "Strength",
+            "lines": [
+              "Bench Press 1x12",
+              "4 SETS",
+              "12 Bench Press*",
+              "*Start Light and Build to Moderate-Heavy"
+            ]
+          },
+          {
+            "title": "WOD",
+            "sub_title": "FOR TIME",
+            "lines": [
+              "50 Box Jump Overs 24\"/20\"",
+              "Into...",
+              "5 ROUNDS",
+              "20 GHD Sit-Ups",
+              "10 Strict Pull-Ups",
+              "Into...",
+              "50 Box Jump Overs 24\"/20\""
+            ]
+          }
+        ],
+        "parser": 1
       }
     ]
   },
-  "last_updated": "2026-12-09T01:29:12.621741"
+  "last_updated": "2026-12-09T09:39:55.927488"
 }
