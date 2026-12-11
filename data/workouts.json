@@ -1,234 +1,5 @@
 {
   "workouts": {
-    "2026-11-27": [
-      {
-        "date": "2026-11-27",
-        "source": "crossfit_com",
-        "source_name": "CrossFit.com",
-        "url": "https://www.crossfit.com/261127",
-        "sections": [
-          {
-            "title": "FOR TIME",
-            "lines": [
-              "100 double-unders",
-              "7 barbell complexes",
-              "25 toes-to-bars",
-              "7 barbell complexes",
-              "25 toes-to-bars",
-              "7 barbell complexes",
-              "100 double-unders",
-              "* The barbell complex is 1 power clean + 1 front squat + 1 push press + 1 thruster.",
-              "All complex sets must be unbroken.",
-              "♀ 75-lb barbell",
-              "♂ 115-lb barbell"
-            ]
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-11-27",
-        "source": "restoration",
-        "source_name": "CrossFit Restoration",
-        "url": "https://crossfitrestoration.com/wod-november-27-2026/",
-        "sections": [
-          {
-            "title": "Full body warm up",
-            "lines": [
-              "10 cat/cow",
-              "5/5 thread the needle",
-              "10 alt. standing arm screws",
-              "10 bootstrappers",
-              "10 foot to hip",
-              "6 inchworm→ pushup → WGS",
-              "grab a KB:",
-              "2 rounds",
-              "10 swings",
-              "8 goblet squats",
-              "3/3 SA push press"
-            ],
-            "sub_title": "Alley jog down and back"
-          },
-          {
-            "title": "EMOM x5",
-            "lines": [
-              "1: 10 goblet clean thrusters",
-              "2: 40s machine"
-            ]
-          },
-          {
-            "title": "30min cap",
-            "lines": [
-              "3, 6, 9, 12, 15, 18, 15, 12, 9, 6, 3",
-              "American swings",
-              "box jump overs",
-              "toes to bar"
-            ]
-          },
-          {
-            "title": "Full Body Decompression",
-            "lines": [
-              "60s child’s pose",
-              "30s/30s seated SL hamstring stretch",
-              "60s standing fwd fold",
-              "60s butterfly",
-              "30s/30s quad stretch"
-            ]
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-11-27",
-        "source": "myleo",
-        "source_name": "myleo CrossFit",
-        "url": "https://myleo.de/en/wods/2026-11-27/",
-        "sections": [
-          {
-            "title": "WARM UP 4MIN",
-            "lines": [
-              "emom 4min",
-              "1. bike/ski",
-              "2. calf stretch/scorpions"
-            ]
-          },
-          {
-            "title": "SKILL/PREP 8MIN",
-            "lines": [
-              "push jerk / double under"
-            ]
-          },
-          {
-            "title": "PUSH JERK 10MIN",
-            "lines": [
-              "find a heavy complex of",
-              "2 push press",
-              "1 push jerk",
-              "explosive power"
-            ]
-          },
-          {
-            "title": "CONDITIONING 15MIN",
-            "lines": [
-              "50 double unders",
-              "8 push jerks 60/40kg",
-              "max cal bike/ski",
-              "* score: total cals",
-              "* explosive capacity & aerobic power"
-            ],
-            "sub_title": "amrap 2:30 x 6 rounds"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-11-27",
-        "source": "cf1013",
-        "source_name": "CrossFit 1013",
-        "url": "https://www.crossfit1013.com/wod",
-        "sections": [
-          {
-            "title": "WOD",
-            "sub_title": "EVERY 1:00 (15:00)",
-            "lines": [
-              "MIN 1 - Max Power Snatch 70kg/48kg",
-              "MIN 2 - Max Calorie Bike",
-              "MIN 3 - Rest",
-              "* (Score is Total Reps)"
-            ]
-          }
-        ]
-      },
-      {
-        "date": "2026-11-27",
-        "source": "tonbridge",
-        "source_name": "CrossFit TonBridge",
-        "url": "https://crossfittonbridge.co.uk/wod/",
-        "sections": [
-          {
-            "title": "Strength",
-            "lines": [
-              "Min 1: Handstand work (fresh), pick your level:",
-              "– Walk: max distance in 40 sec",
-              "– Hold: freestanding kick-up holds",
-              "– Strict HSPU: 3–5 deficit",
-              "– Kipping HSPU: 10–12",
-              "Min 2: 40 sec Max Cal Bike",
-              "Min 3: Rest"
-            ]
-          },
-          {
-            "title": "METCON",
-            "lines": [
-              "400m Run",
-              "50 Double Unders",
-              "40 Alt DB Front Rack Lunges 2×15/10kg",
-              "30 Hand-Release Push-ups",
-              "20 Devil Press 2×15/10kg",
-              "400m Run"
-            ],
-            "sub_title": "Chipper",
-            "sub_title2": "For time (14 min cap)"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-11-27",
-        "source": "hero",
-        "source_name": "CrossFit Hero Workouts",
-        "hero_story": "",
-        "sections": [
-          {
-            "title": "Thompson",
-            "sub_title": "10 rounds for time of:",
-            "lines": [
-              "1 rope climb to 15 feet",
-              "29 back squats",
-              "10-meter barbell farmers carry",
-              "Begin the rope climbs seated on the floor."
-            ]
-          }
-        ]
-      },
-      {
-        "date": "2026-11-27",
-        "source": "benchmark",
-        "source_name": "CrossFit Benchmark Workouts",
-        "url": "https://www.wodconnect.com/workout_lists/benchmarks",
-        "sections": [
-          {
-            "title": "Christine",
-            "lines": [
-              "3 rounds for time of:",
-              "500m Row",
-              "12 Deadlifts (Bodyweight)",
-              "21 Box jumps (60/50 cm)",
-              "TC 15 min"
-            ]
-          }
-        ],
-        "note": "Benchmark: Christine"
-      },
-      {
-        "date": "2026-11-27",
-        "source": "open",
-        "source_name": "CrossFit Open Workouts",
-        "url": "https://games.crossfit.com/workouts/open",
-        "sections": [
-          {
-            "title": "Open 17.5",
-            "lines": [
-              "10 rounds for time of:",
-              "9 thrusters, 95 lb.",
-              "35 double-unders"
-            ]
-          }
-        ],
-        "note": "Open: Open 17.5",
-        "parser": 1
-      }
-    ],
     "2026-11-28": [
       {
         "date": "2026-11-28",
@@ -4626,7 +4397,141 @@
         ],
         "parser": 2
       }
+    ],
+    "2026-12-12": [
+      {
+        "date": "2026-12-12",
+        "source": "myleo",
+        "source_name": "myleo CrossFit",
+        "url": "https://myleo.de/en/wods/2026-12-12/",
+        "sections": [
+          {
+            "title": "MOBILITY 3MIN",
+            "lines": [
+              "1:00 each",
+              "lat stretch",
+              "instep rotations",
+              "sumo squat stretch"
+            ]
+          },
+          {
+            "title": "WARM UP 6MIN",
+            "lines": [
+              "10 scap. push ups",
+              "10 medball squats",
+              "10 ring rows",
+              "*partner is rowing"
+            ],
+            "sub_title": "amrap 6min"
+          },
+          {
+            "title": "CONDITIONING 32MIN",
+            "lines": [
+              "in teams of 2",
+              "6 rounds",
+              "",
+              "44 wall balls 20/14lbs",
+              "24/22/20cal row",
+              "14 strict pull ups"
+            ],
+            "sub_title": "for time"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-12",
+        "source": "tonbridge",
+        "source_name": "CrossFit TonBridge",
+        "url": "https://crossfittonbridge.co.uk/wod/",
+        "sections": [
+          {
+            "title": "Strength",
+            "lines": [
+              "1 Power Clean + 1 Front Squat + 1 Push Press + 1 Back Squat + 1 Push Press",
+              "*Not a thruster — finish each squat, then press",
+              "7 mins to build to a working weight",
+              "Then 5 sets every 2 mins at that weight"
+            ]
+          },
+          {
+            "title": "METCON",
+            "lines": [
+              "400m Run",
+              "8 Double KB Clean & Jerks 2×24/16kg",
+              "12 Pull-ups"
+            ],
+            "sub_title": "For time",
+            "sub_title2": "4 rounds for time (16 min cap)"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-12",
+        "source": "hero",
+        "source_name": "CrossFit Hero Workouts",
+        "hero_story": "",
+        "sections": [
+          {
+            "title": "Riley",
+            "sub_title": "For time:",
+            "lines": [
+              "Run 1.5 miles",
+              "150 burpees",
+              "Run 1.5 miles"
+            ]
+          }
+        ],
+        "parser": 1
+      },
+      {
+        "date": "2026-12-12",
+        "source": "benchmark",
+        "source_name": "CrossFit Benchmark Workouts",
+        "url": "https://www.wodconnect.com/workout_lists/benchmarks",
+        "sections": [
+          {
+            "title": "Helen",
+            "lines": [
+              "RX",
+              "3 rounds for time",
+              "- 400 m run",
+              "- 21 KB swings @24/16kg",
+              "- 12 Pull Ups",
+              "SC",
+              "3 rounds for time",
+              "- 400 m run",
+              "- 21 KB swings @20/12kg",
+              "- 12 Jumping Pull Ups",
+              "TC: 15 min"
+            ]
+          }
+        ],
+        "note": "Benchmark: Helen",
+        "parser": 1
+      },
+      {
+        "date": "2026-12-12",
+        "source": "open",
+        "source_name": "CrossFit Open Workouts",
+        "url": "https://games.crossfit.com/workouts/open",
+        "sections": [
+          {
+            "title": "Open 20.5",
+            "lines": [
+              "For time, partitioned any way:",
+              "40 muscle-ups",
+              "80-cal. row",
+              "120 wall-ball shots, 20-lb. ball to 10 ft.",
+              "* Time cap: 20 min."
+            ]
+          }
+        ],
+        "note": "Open: Open 20.5",
+        "parser": 1
+      }
     ]
   },
-  "last_updated": "2026-12-11T17:47:57.257209"
+  "last_updated": "2026-12-12T01:53:33.301420"
 }
