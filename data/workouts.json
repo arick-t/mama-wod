@@ -4607,8 +4607,26 @@
           }
         ],
         "parser": 1
+      },
+      {
+        "date": "2026-12-11",
+        "source": "crossfit_com",
+        "source_name": "CrossFit.com",
+        "url": "https://www.crossfit.com/261211",
+        "sections": [
+          {
+            "title": "WORKOUT",
+            "lines": [
+              "Test 4",
+              "1 set for load and reps of:",
+              "1-rep-max deadlift",
+              "Max set of deficit handstand push-ups"
+            ]
+          }
+        ],
+        "parser": 2
       }
     ]
   },
-  "last_updated": "2026-12-11T07:48:15.176138"
+  "last_updated": "2026-12-11T17:47:57.257209"
 }
