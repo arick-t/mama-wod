@@ -1,238 +1,5 @@
 {
   "workouts": {
-    "2026-11-29": [
-      {
-        "date": "2026-11-29",
-        "source": "myleo",
-        "source_name": "myleo CrossFit",
-        "url": "https://myleo.de/en/wods/2026-11-29/",
-        "sections": [
-          {
-            "title": "MOBILITY 3MIN",
-            "lines": [
-              "1:00 each",
-              "hand walk",
-              "lat stretch",
-              "instep rotation"
-            ]
-          },
-          {
-            "title": "WARM UP 6MIN",
-            "lines": [
-              "1. prone snow angels",
-              "2. row",
-              "3. hollow hold",
-              "4. side lunges"
-            ],
-            "sub_title": "30sec on / 15sec off x2 rounds"
-          },
-          {
-            "title": "CONDITIONING 35MIN",
-            "lines": [
-              "1. 4-6 wall walks",
-              "2. 10-15cal row",
-              "3. 6-8 strict toes to bar",
-              "4. 10-16 goblet cossack squats",
-              "5. rest"
-            ],
-            "sub_title": "emom 35min (7 rounds)"
-          },
-          {
-            "title": "SUNDAY ENDURANCE FOR OPEN GYM",
-            "lines": [
-              "bike, ski or row",
-              "for calories",
-              "30sec on / 30sec rest",
-              "2:00 rest",
-              "6 rounds",
-              "",
-              "for calories",
-              "20sec on / 40sec rest"
-            ],
-            "sub_title": "6 rounds"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-11-29",
-        "source": "restoration",
-        "source_name": "CrossFit Restoration",
-        "url": "https://crossfitrestoration.com/wod-november-29-2026/",
-        "sections": [
-          {
-            "title": "Warm-up",
-            "lines": [
-              "2:00 Cardio Choice (Row Ideally)",
-              "",
-              "10 Banded Pass-Throughs",
-              "10 Banded Pull-Aparts",
-              "10 Scap Push-Ups",
-              "10 Prone Snow Angels",
-              ":20/:20 Side Plank Hold",
-              "8 Plank Walk-Outs",
-              "",
-              "2 Sets (Priming the Press and Bracing for Renegade Rows)",
-              "10 Banded Face Pulls",
-              "8 Push-Ups w/ :01 Pause at the Bottom",
-              "6/6 Single Arm Dumbbell Row from a Tall Plank (Hips Square, No Rotation)"
-            ],
-            "sub_title": "General Warm-Up"
-          },
-          {
-            "title": "Specific Barbell Prep",
-            "lines": [
-              "8 Empty Barbell Bench Press (Set the Feet, Shoulder Blades Pinned to the Bench)",
-              "8 Renegade Rows @ Light Dumbbells (Feet Wide, Slow Pull)",
-              "",
-              "3 Sets, Building to the Opening Load",
-              "5 Bench Press (Set 1 @ 40%, Set 2 @ 50%, Set 3 @ 60%)",
-              "6 Renegade Rows @ Workout Loads (Last Set Only)"
-            ]
-          },
-          {
-            "title": "Bench Press",
-            "lines": [
-              "5 Bench Press @ 65 to ~80%",
-              "+",
-              "20 Renegade Rows",
-              "Renegade Rows: 2 x 50/35lb (22.5/15kg)",
-              "* Loading Notes:",
-              "* • Suggested build across the five sets: 65% / 70% / 72.5% / 75% / 77.5-80% of the 1RM Bench Press.",
-              "* • Small, even jumps. If bar speed drops or a spotter touches the bar, hold the load rather than adding.",
-              "* • Renegade Rows stay at 50/35lb (22.5/15kg) and alternate 10/10; reduce reps before you reduce quality."
-            ],
-            "sub_title": "Every 3:00 x 5 Sets"
-          },
-          {
-            "title": "Accessory Finisher",
-            "lines": [
-              "3 Sets",
-              "8/8 Single Arm Dumbbell Row",
-              "10-12 Glute Bridge Dumbbell Pull-Overs",
-              "20 Banded Tricep Press-Downs",
-              ":30/:30 Pallof Press Hold"
-            ],
-            "sub_title": "For Quality"
-          },
-          {
-            "title": "PRVN Reset",
-            "lines": [
-              "3 Sets",
-              ":45/side Scorpion Stretch",
-              "1:00 Elevated Prayer Stretch",
-              "5/side Side Lying Windmills",
-              "* Intent: Decompress the chest, shoulders, and thoracic spine after significant pressing, pulling, and overhead volume."
-            ],
-            "sub_title": "For Quality"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-11-29",
-        "source": "tonbridge",
-        "source_name": "CrossFit TonBridge",
-        "url": "https://crossfittonbridge.co.uk/wod/",
-        "sections": [
-          {
-            "title": "Hero WOD",
-            "lines": [
-              "30 Air Squats",
-              "20 Box Jumps (24/20 in)",
-              "32m Walking Lunges",
-              "20 Hand Release Push-Ups",
-              "15 Burpees",
-              "100m Run"
-            ],
-            "sub_title": "John’s Will",
-            "sub_title2": "30 min AMRAP"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-11-29",
-        "source": "hero",
-        "source_name": "CrossFit Hero Workouts",
-        "hero_story": "",
-        "sections": [
-          {
-            "title": "Luce",
-            "sub_title": "Wearing a weight vest, 3 rounds for time of:",
-            "lines": [
-              "1K run",
-              "10 muscle-ups",
-              "100 squats"
-            ]
-          }
-        ]
-      },
-      {
-        "date": "2026-11-29",
-        "source": "benchmark",
-        "source_name": "CrossFit Benchmark Workouts",
-        "url": "https://www.wodconnect.com/workout_lists/benchmarks",
-        "sections": [
-          {
-            "title": "J.J.",
-            "lines": [
-              "For time:",
-              "1 Squat  clean  185 lbs/125 lbs",
-              "10 parallette  handstand push-up s",
-              "2 Squat  clean  185 lbs/125 lbs",
-              "9 parallette  handstand push-up s",
-              "3 Squat  clean  185 lbs/125 lbs",
-              "8 parallette  handstand push-up s",
-              "4 Squat  clean  185 lbs/125 lbs",
-              "7 parallette  handstand push-up s",
-              "5 Squat  clean  185 lbs/125 lbs",
-              "6 parallette  handstand push-up s",
-              "6 Squat  clean  185 lbs/125 lbs",
-              "5 parallette  handstand push-up s",
-              "7 Squat  clean  185 lbs/125 lbs",
-              "4 parallette  handstand push-up s",
-              "8 Squat  clean  185 lbs/125 lbs",
-              "3 parallette  handstand push-up s",
-              "9 Squat  clean  185 lbs/125 lbs",
-              "2 parallette  handstand push-up s",
-              "10 Squat  clean  185 lbs/125 lbs",
-              "1 parallette  handstand push-up"
-            ]
-          }
-        ],
-        "note": "Benchmark: J.J."
-      },
-      {
-        "date": "2026-11-29",
-        "source": "open",
-        "source_name": "CrossFit Open Workouts",
-        "url": "https://games.crossfit.com/workouts/open",
-        "sections": [
-          {
-            "title": "Open 20.4",
-            "lines": [
-              "For time:",
-              "30 box jumps, 24 in.",
-              "15 clean and jerks, 95 lb.",
-              "30 box jumps, 24 in.",
-              "15 clean and jerks, 135 lb.",
-              "30 box jumps, 24 in.",
-              "10 clean and jerks, 185 lb.",
-              "30 single-leg squats",
-              "10 clean and jerks, 225 lb.",
-              "30 single-leg squats",
-              "5 clean and jerks, 275 lb.",
-              "30 single-leg squats",
-              "5 clean and jerks, 315 lb.",
-              "* Time cap: 20 minutes"
-            ]
-          }
-        ],
-        "note": "Open: Open 20.4",
-        "parser": 1
-      }
-    ],
     "2026-11-30": [
       {
         "date": "2026-11-30",
@@ -4643,7 +4410,125 @@
         ],
         "parser": 2
       }
+    ],
+    "2026-12-14": [
+      {
+        "date": "2026-12-14",
+        "source": "tonbridge",
+        "source_name": "CrossFit TonBridge",
+        "url": "https://crossfittonbridge.co.uk/wod/",
+        "sections": [
+          {
+            "title": "Strength",
+            "lines": [],
+            "sub_title": "Every 90 secs × 6: 1 Squat Snatch"
+          },
+          {
+            "title": "METCON",
+            "lines": [
+              "200m Run",
+              "6 Power Clean & Jerks 60/42.5kg",
+              "6 HSPU",
+              "*Scale HSPU: pike or box HSPU"
+            ],
+            "sub_title": "For time",
+            "sub_title2": "6 rounds for time (16 min cap)"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-14",
+        "source": "hero",
+        "source_name": "CrossFit Hero Workouts",
+        "hero_story": "",
+        "sections": [
+          {
+            "title": "Foundation",
+            "sub_title": "CrossFit Medical Society",
+            "lines": [
+              "Find a gym today!",
+              "Start your fitness journey today and get healthy.",
+              "Find a gym near you",
+              "Subscribe to the Workout of the Day"
+            ]
+          }
+        ],
+        "parser": 1
+      },
+      {
+        "date": "2026-12-14",
+        "source": "benchmark",
+        "source_name": "CrossFit Benchmark Workouts",
+        "url": "https://www.wodconnect.com/workout_lists/benchmarks",
+        "sections": [
+          {
+            "title": "”NICOLE” AMRAP20",
+            "lines": [
+              "Warm-up together:",
+              "4:00 ergo, then:",
+              "10+10 Shoulder rolls",
+              "10 Scapula pull-ups",
+              "10 wall squats",
+              "10+10 band pull aparts",
+              "10 ring rows",
+              "10 air squats",
+              "10 +10 banded shoulder presses",
+              "5 kipping pull-ups or 10 ring rows",
+              "20 air squats",
+              "WORKOUT:",
+              "20 min AMRAP:",
+              "* Your final score is total pull-up reps after 20minutes.",
+              "* Every Time you break on the pull ups go for a run! Choose a scaling option that always allows more than 10 Pull Up repetitions each time.",
+              "400 m  run  or erg cals 25/20",
+              "max rep unbroken pull-ups"
+            ]
+          }
+        ],
+        "note": "Benchmark: ”NICOLE” AMRAP20",
+        "parser": 1
+      },
+      {
+        "date": "2026-12-14",
+        "source": "open",
+        "source_name": "CrossFit Open Workouts",
+        "url": "https://games.crossfit.com/workouts/open",
+        "sections": [
+          {
+            "title": "Open 14.3",
+            "lines": [
+              "Complete as many reps as possible in 8 minutes of:",
+              "135-lb. deadlifts, 10 reps",
+              "15 box jumps, 24-inch",
+              "185-lb. deadlifts, 15 reps",
+              "15 box jumps, 24-inch",
+              "225-lb. deadlifts, 20 reps",
+              "15 box jumps, 24-inch",
+              "275-lb. deadlifts, 25 reps",
+              "15 box jumps, 24-inch",
+              "315-lb. deadlifts, 30 reps",
+              "15 box jumps, 24-inch",
+              "365-lb. deadlifts, 35 reps",
+              "15 box jumps, 24-inch",
+              "*WOMEN*",
+              "*- includes Masters Women up to 54 years old*",
+              "Complete as many reps as possible in 8 minutes of:",
+              "95-lb. deadlifts, 10 reps",
+              "15 box jumps, 20-inch",
+              "135-lb. deadlifts, 15 reps",
+              "15 box jumps, 20-inch",
+              "155-lb. deadlifts, 20 reps",
+              "15 box jumps, 20-inch",
+              "185-lb. deadlifts, 25 reps",
+              "15 box jumps, 20-inch",
+              "205-lb. deadlifts, 30 reps"
+            ]
+          }
+        ],
+        "note": "Open: Open 14.3",
+        "parser": 1
+      }
     ]
   },
-  "last_updated": "2026-12-13T06:19:05.315368"
+  "last_updated": "2026-12-14T00:11:14.228523"
 }
