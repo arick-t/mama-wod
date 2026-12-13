@@ -4503,8 +4503,147 @@
         ],
         "note": "Open: Open 12.2",
         "parser": 1
+      },
+      {
+        "date": "2026-12-13",
+        "source": "myleo",
+        "source_name": "myleo CrossFit",
+        "url": "https://myleo.de/en/wods/2026-12-13/",
+        "sections": [
+          {
+            "title": "MOBILITY 3MIN",
+            "lines": [
+              "1:00 each",
+              "hand walk",
+              "lat stretch",
+              "calf stretch"
+            ]
+          },
+          {
+            "title": "WARM UP 6MIN",
+            "lines": [
+              "1. db deadlifts",
+              "2. row",
+              "3. hollow hold",
+              "4. squat jumps"
+            ],
+            "sub_title": "30sec on / 15sec off x2 rounds"
+          },
+          {
+            "title": "CONDITIONING 35MIN",
+            "lines": [
+              "1. 14-18 db hang snatches",
+              "2. 10-15cal row",
+              "3. 6-8 strict toes to bar",
+              "4. 15-20 box jumps",
+              "5. rest"
+            ],
+            "sub_title": "emom 35min (7 rounds)"
+          },
+          {
+            "title": "SUNDAY ENDURANCE FOR OPEN GYM",
+            "lines": [
+              "30/24cal bike",
+              "* rest 2:00 between rounds"
+            ],
+            "sub_title": "5 rounds"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-13",
+        "source": "restoration",
+        "source_name": "CrossFit Restoration",
+        "url": "https://crossfitrestoration.com/wod-december-13-2026/",
+        "sections": [
+          {
+            "title": "Warm-Up (Part 1)",
+            "lines": [
+              "2:00 Cardio Choice",
+              "",
+              "10 Alternating Scorpions",
+              "8 Down Dog to Up Dog",
+              "10 x 90/90 Hip Switch",
+              "8/8 World’s Greatest Stretch",
+              ":20/:20 Samson Stretch",
+              "8 Bootstrap Squats",
+              ":20/:20 Crossbody Lat Stretch",
+              "",
+              "2 Sets (Priming the Squat, the Overhead Position and the Midline)",
+              "10 Air Squats w/ :02 Pause in the Bottom",
+              "6/6 Half Kneeling Bottoms Up Kettlebell Press (Light)",
+              "5/5 Kettlebell Windmills (Light)",
+              "10 Hollow Rocks",
+              ":20/:20 Single Arm Front Rack Hold"
+            ],
+            "sub_title": "General Warm-Up"
+          },
+          {
+            "title": "Warm-Up (Part 2)",
+            "lines": [
+              "1 Set:",
+              "8 Box Squats @ Empty Barbell (Sit Back to the Box, Stay Tight, Do Not Relax on the Box)",
+              "5/5 Turkish Sit-Up (Light)",
+              ":20/:20 Single Arm Overhead Kettlebell Hold (Light)",
+              "",
+              "1 Set:",
+              "5 Box Squats @ 40-50%",
+              "1/1 Turkish Get-Up @ Warm-Up Load (Pause at Each Position, Eyes on the Bell)",
+              ":30 Sandbag Carry @ Light Load (Bag High on the Chest, Ribs Down)",
+              "",
+              "1 Set:",
+              "5 Box Squats @ 55-65% (Drive the Knees Out, Stand Through the Mid Foot)",
+              "1/1 Turkish Get-Up @ Working Load",
+              ":20 Sandbag Carry @ Working Load"
+            ],
+            "sub_title": "Specific Prep"
+          },
+          {
+            "title": "Box Squat + Turkish Get-Up + Carry",
+            "lines": [
+              "5 Box Squats",
+              "+",
+              "2/2 Turkish Get-Ups",
+              "+",
+              "1:00 Sandbag Carry, For Distance",
+              "* Loading Notes: Box Squat @ 70-75%",
+              "Turkish Get-Up @ 1x 53/35lb, 24/16kg",
+              "Sandbag: 150/100lb, 65/45kg",
+              "* These are suggested loads on Turkish Get-Ups and Sandbag, but do not go heavier on the Box Squats as we are setting up the next week for test week. By moving to the box today we will get less eccentric load and overall CNS fatigue from this style of strength work, but for those that come in on a Sunday it allows enough time before Wednesday’s from squat to recover from it."
+            ],
+            "sub_title": "Every 4:00 x 5 Sets"
+          },
+          {
+            "title": "Accessory Finisher",
+            "lines": [
+              "3 Sets:",
+              "10-12 Ring Hamstring Curls",
+              ":20/:20 Single Leg Foot Elevated Glute Bridge Hold",
+              "8/8 Half Kneeling KB Chop and Lift, Light",
+              "15/15 Banded Terminal Knee Extensions",
+              "-rest 1:00 b/t sets-",
+              "* Keep the chop light and slow; this is bracing work, not a core burner. Terminal knee extensions are for the knees that caught the box squats, full lockout and a one second hold each rep."
+            ],
+            "sub_title": "For Quality"
+          },
+          {
+            "title": "PRVN Reset",
+            "lines": [
+              "1-2 Sets",
+              ":30/:30 Scorpion Stretch",
+              "1:00/1:00 Elevated Pigeon Stretch",
+              ":30sec/:30sec KB Calf Smash",
+              "1:00/1:00 Half Kneeling Hamstring Stretch",
+              "1:00 Child’s Pose",
+              "1:00 Cobra Pose"
+            ],
+            "sub_title": "For Quality"
+          }
+        ],
+        "parser": 2
       }
     ]
   },
-  "last_updated": "2026-12-13T00:41:19.331273"
+  "last_updated": "2026-12-13T06:19:05.315368"
 }
