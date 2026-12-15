@@ -1,337 +1,5 @@
 {
   "workouts": {
-    "2026-12-01": [
-      {
-        "date": "2026-12-01",
-        "source": "myleo",
-        "source_name": "myleo CrossFit",
-        "url": "https://myleo.de/en/wods/2026-12-01/",
-        "sections": [
-          {
-            "title": "MOBILITY 4MIN",
-            "lines": [
-              "samson stretch",
-              "hand walk",
-              "instep rotations",
-              "lying hip cross over"
-            ]
-          },
-          {
-            "title": "WARM UP 4MIN",
-            "lines": [
-              "10 prone snow angels",
-              "10 good mornings",
-              "20 single unders"
-            ],
-            "sub_title": "amrap 4min"
-          },
-          {
-            "title": "HANG POWER SNATCH 9MIN",
-            "lines": [
-              "on every 1:30 x 6 sets",
-              "1 hang high pull",
-              "1 hang power snatch",
-              "* (build in weight)",
-              "explosive power"
-            ]
-          },
-          {
-            "title": "CONDITIONING 14MIN",
-            "lines": [
-              "6 rounds",
-              "",
-              "6 hang power snatches 50/35kg",
-              "50 double unders",
-              "on every 2:00 (starting at 0:00) 6 burpees over the bar",
-              "* aerobic power"
-            ],
-            "sub_title": "for time"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-12-01",
-        "source": "crossfit_com",
-        "source_name": "CrossFit.com",
-        "url": "https://www.crossfit.com/261201",
-        "sections": [
-          {
-            "title": "WORKOUT",
-            "lines": [
-              "1,600-meter run",
-              "10 rope climbs to 15 feet",
-              "* Log three scores: run time, rope climb time, and total time.",
-              "Compare mile run time to 260727."
-            ],
-            "sub_title": "For time"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-12-01",
-        "source": "restoration",
-        "source_name": "CrossFit Restoration",
-        "url": "https://crossfitrestoration.com/wod-december-1-2026/",
-        "sections": [
-          {
-            "title": "Warm-Up",
-            "lines": [
-              "200m Run",
-              "1:00 Row",
-              "",
-              "2 Sets",
-              "10 Cat Cows",
-              "5/5 Thread the Needle to Thoracic Rotation",
-              ":15 Reverse Plank Bridge",
-              "10 Hollow Rocks",
-              "10 Arch Rocks",
-              "Specific Prep",
-              "10 Scapular Pull-Ups",
-              "8 Bar Kip Swings",
-              "6/6 Single Arm Ring Rows",
-              "4 Strict Knees Raise / Knee to Chest",
-              "",
-              "6 Bar Beat Swings",
-              "4 Jumping Pull-Ups or Elevator Kipping Pull-Ups",
-              "Then get into the Bar Muscle-Up Specific Progressions"
-            ],
-            "sub_title": "General Prep"
-          },
-          {
-            "title": "Bar Muscle-Ups",
-            "lines": [
-              "3-5 Bar Muscle-Ups",
-              "Modifications:",
-              "3-5 Low Bar Box Transition – Bar Muscle Up Drill",
-              "3-5 High Bar Banded Muscle-Ups (Double Banded)",
-              "3-5 Jumping Box Bar Muscle-Ups"
-            ],
-            "sub_title": "Every 1:30 x 6 Sets"
-          },
-          {
-            "title": "Taxi Driver",
-            "lines": [
-              "15:00 AMRAP",
-              "3 Rounds",
-              "500/450m Row",
-              "400m Run",
-              "In Remaining Time",
-              "Max Toes to Bar",
-              "* Score = Reps",
-              "* Goals: 40+ Toes to Bar",
-              "* Stimulus: Cyclical Posterior Chain, Grip, and Gymnastics Pulling",
-              "RPE: 7/10",
-              "* Primary Objective: Finish the three rounds of row and run by the 12:20 mark.",
-              "* Secondary Objective: Hold sets of 3-5+ toes to bar from the first set to the last."
-            ],
-            "sub_title": "AMRAP – Reps"
-          },
-          {
-            "title": "[Taxi Driver: Levels]",
-            "lines": [
-              "Level 2:",
-              "15:00 AMRAP",
-              "3 Rounds",
-              "500/450m Row",
-              "400m Run",
-              "In Remaining Time",
-              "Max Toes to Bar",
-              "Level 1:",
-              "15:00 AMRAP",
-              "3 Rounds",
-              "400/360m Row",
-              "300m Run",
-              "In Remaining Time",
-              "Max Hanging Knee Raises",
-              "Masters 55+:",
-              "15:00 AMRAP",
-              "3 Rounds",
-              "450/405m Row",
-              "300m Run",
-              "In Remaining Time",
-              "Max Toes to Bar or Alternating Toes to Bar",
-              "Competitor:",
-              "15:00 AMRAP",
-              "3 Rounds",
-              "600/540m Row",
-              "500m Run",
-              "In Remaining Time",
-              "Max Toes to Bar",
-              "Hotel Gym / Travel:",
-              "15:00 AMRAP",
-              "3 Rounds",
-              "500/450m Row or 1000/900m BikeErg",
-              "400m Run or 12 Shuttle Runs",
-              "In Remaining Time",
-              "Max Toes to Bar or V-Ups"
-            ],
-            "sub_title": "AMRAP – Reps"
-          },
-          {
-            "title": "PRVN Reset",
-            "lines": [
-              "3 Sets",
-              "8 Prone Swimmers",
-              "12/12 Side Lying Dumbbell External Rotations",
-              ":30/:30 Cross Body Lat Stretch",
-              "* Intent: Restore tissue health and promote mobility in the shoulders."
-            ],
-            "sub_title": "For Quality"
-          },
-          {
-            "title": "Optional Accessories",
-            "lines": [
-              "5 Sets",
-              "4-6 Weighted Strict Pull-Ups",
-              "8-10 Ring Bicep Curls",
-              ":15 Extended GHD Supine Hold",
-              "Rest 1:30 between sets."
-            ],
-            "sub_title": "For Quality"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-12-01",
-        "source": "tonbridge",
-        "source_name": "CrossFit TonBridge",
-        "url": "https://crossfittonbridge.co.uk/wod/",
-        "sections": [
-          {
-            "title": "Strength",
-            "lines": [
-              "Even mins: 3 Power Cleans, touch and go @ 77.5%",
-              "Odd mins: 5–8 C2B Pull-ups or 2–6 Bar Muscle Ups (your choice)"
-            ],
-            "sub_title": "For 20 mins (10 rounds of each)"
-          },
-          {
-            "title": "METCON",
-            "lines": [
-              "40 Double Unders",
-              "20 Regional Lunge steps 2×22.5/15kg (one DB overhead, one in front rack — swap at 10)",
-              "*Scale DU: 80 singles"
-            ],
-            "sub_title": "AMRAP 8 min"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-12-01",
-        "source": "hero",
-        "source_name": "CrossFit Hero Workouts",
-        "hero_story": "",
-        "sections": [
-          {
-            "title": "Alec",
-            "sub_title": "For time:",
-            "lines": [
-              "3 rounds of:",
-              "8 burpees",
-              "28 air squats",
-              "9 push-ups"
-            ]
-          }
-        ],
-        "parser": 1
-      },
-      {
-        "date": "2026-12-01",
-        "source": "benchmark",
-        "source_name": "CrossFit Benchmark Workouts",
-        "url": "https://www.wodconnect.com/workout_lists/benchmarks",
-        "sections": [
-          {
-            "title": "121023 ADVANCED BOOTCAMP (JW)",
-            "lines": [
-              "4 x 6 heavy dual db floorpress",
-              "2/2 turkish getup",
-              "For time:",
-              "5  handstand push-up s",
-              "10  box jump  overs",
-              "15 pull-ups",
-              "10  handstand push-up s",
-              "20  box jump  overs",
-              "30 pull-ups",
-              "15  handstand push-up s",
-              "30  box jump  overs",
-              "45 pull-ups",
-              "10  handstand push-up s",
-              "20  box jump  overs",
-              "30 pull-ups",
-              "5  handstand push-up s",
-              "10  box jump  overs",
-              "15 pull-ups"
-            ]
-          }
-        ],
-        "note": "Benchmark: 121023 ADVANCED BOOTCAMP (JW)",
-        "parser": 1
-      },
-      {
-        "date": "2026-12-01",
-        "source": "open",
-        "source_name": "CrossFit Open Workouts",
-        "url": "https://games.crossfit.com/workouts/open",
-        "sections": [
-          {
-            "title": "Open 25.1",
-            "lines": [
-              "*2025 Open Workout 25.1 Women Rx*",
-              "Games Season",
-              "2027 Open",
-              "Feb 18 – March 8",
-              "Overview",
-              "Leaderboard",
-              "Schedule",
-              "Workouts",
-              "2026 Quarterfinals",
-              "March 26-30",
-              "Overview",
-              "Leaderboard",
-              "Schedule",
-              "Workouts",
-              "2026 Semifinals",
-              "April – June",
-              "Overview",
-              "Leaderboard",
-              "Schedule",
-              "Workouts",
-              "2026 CrossFit Games",
-              "July",
-              "Leaderboard",
-              "Events",
-              "The CrossFit Games"
-            ]
-          }
-        ],
-        "note": "Open: Open 25.1",
-        "parser": 1
-      },
-      {
-        "date": "2026-12-01",
-        "source": "cf1013",
-        "source_name": "CrossFit 1013",
-        "url": "https://www.crossfit1013.com/wod",
-        "sections": [
-          {
-            "title": "WOD",
-            "sub_title": "15:00 AMRAP",
-            "lines": [
-              "6 Strict Pull-Ups",
-              "8 DB Bench Press (50s/35s)",
-              "12/10 Calorie Bike",
-              "* (Score is Rounds + Reps)"
-            ]
-          }
-        ],
-        "parser": 1
-      }
-    ],
     "2026-12-02": [
       {
         "date": "2026-12-02",
@@ -4734,7 +4402,150 @@
         ],
         "parser": 2
       }
+    ],
+    "2026-12-16": [
+      {
+        "date": "2026-12-16",
+        "source": "myleo",
+        "source_name": "myleo CrossFit",
+        "url": "https://myleo.de/en/wods/2026-12-16/",
+        "sections": [
+          {
+            "title": "WARM UP 4MIN",
+            "lines": [
+              "emom 4min",
+              "1. row",
+              "2. hand walk/ samson stretch"
+            ]
+          },
+          {
+            "title": "SKILL/PREP 8MIN",
+            "lines": [
+              "push jerk",
+              "& toes to bar"
+            ]
+          },
+          {
+            "title": "CONDITIONING 16MIN",
+            "lines": [
+              "1000/900m row",
+              "into",
+              "5 rounds",
+              "",
+              "15 toes to bar",
+              "8 shoulder to overhead 60/40kg",
+              "* aerobic power"
+            ],
+            "sub_title": "for time"
+          },
+          {
+            "title": "LEG STABILITY 10MIN",
+            "lines": [
+              "1. wall sit march",
+              "2. deep lunge hold (20/20)"
+            ],
+            "sub_title": "40sec on / 20sec off x 10 rounds"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-16",
+        "source": "tonbridge",
+        "source_name": "CrossFit TonBridge",
+        "url": "https://crossfittonbridge.co.uk/wod/",
+        "sections": [
+          {
+            "title": "Strength",
+            "lines": [
+              "5 × 5 Straight Leg Deadlift @ 55–65%"
+            ]
+          },
+          {
+            "title": "METCON",
+            "lines": [
+              "20 Double Unders",
+              "5 Ground-to-Overhead 55/35kg",
+              "5 Over-the-Bar Burpees",
+              "*Partner rests while you work",
+              "*Scale DU: 40 singles"
+            ],
+            "sub_title": "PAIRS YGIG",
+            "sub_title2": "12 rounds for time (6 each),"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-16",
+        "source": "hero",
+        "source_name": "CrossFit Hero Workouts",
+        "hero_story": "",
+        "sections": [
+          {
+            "title": "Carse",
+            "sub_title": "21-18-15-12-9-6-3 reps for time of:",
+            "lines": [
+              "Squat cleans",
+              "Double-unders"
+            ]
+          }
+        ],
+        "parser": 1
+      },
+      {
+        "date": "2026-12-16",
+        "source": "benchmark",
+        "source_name": "CrossFit Benchmark Workouts",
+        "url": "https://www.wodconnect.com/workout_lists/benchmarks",
+        "sections": [
+          {
+            "title": "Christine",
+            "lines": [
+              "3 rounds for time of:",
+              "500m Row",
+              "12 Deadlifts (Bodyweight)",
+              "21 Box jumps (60/50 cm)",
+              "TC 15 min"
+            ]
+          }
+        ],
+        "note": "Benchmark: Christine",
+        "parser": 1
+      },
+      {
+        "date": "2026-12-16",
+        "source": "open",
+        "source_name": "CrossFit Open Workouts",
+        "url": "https://games.crossfit.com/workouts/open",
+        "sections": [
+          {
+            "title": "Open 23.3",
+            "lines": [
+              "Starting with a 6-minute time cap, complete as many reps as possible of:",
+              "5 wall walks",
+              "50 double-unders",
+              "15 snatches (weight 1)",
+              "5 wall walks",
+              "50 double-unders",
+              "12 snatches (weight 2)",
+              "*If completed before the 6-minute time cap, add 3 minutes to the time cap and complete:",
+              "20 strict handstand push-ups",
+              "50 double-unders",
+              "9 snatches (weight 3)",
+              "*If completed before the 9-minute time cap, add 3 minutes to the time cap and complete:",
+              "20 strict handstand push-ups",
+              "50 double-unders",
+              "6 snatches (weight 4)",
+              "*♀ 65 lb, 95 lb, 125 lb, 155 lb*",
+              "*♂ 95 lb, 135 lb, 185 lb, 225 lb*"
+            ]
+          }
+        ],
+        "note": "Open: Open 23.3",
+        "parser": 1
+      }
     ]
   },
-  "last_updated": "2026-12-15T18:45:27.619322"
+  "last_updated": "2026-12-16T01:31:06.838881"
 }
