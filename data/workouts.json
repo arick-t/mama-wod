@@ -4703,8 +4703,38 @@
         ],
         "note": "Open: Open 23.2",
         "parser": 1
+      },
+      {
+        "date": "2026-12-15",
+        "source": "tonbridge",
+        "source_name": "CrossFit TonBridge",
+        "url": "https://crossfittonbridge.co.uk/wod/",
+        "sections": [
+          {
+            "title": "Strength",
+            "lines": [
+              "Strict Press 10-8-6-4-2 — add weight every set, beat last week’s double",
+              "superset with",
+              "3 × Max Strict Pull-ups (add weight if you get more than 8)"
+            ]
+          },
+          {
+            "title": "METCON",
+            "lines": [
+              "1 — Wall Balls 9/6kg",
+              "2 — Sumo Deadlift High Pulls 35/25kg",
+              "3 — Box Jumps 24/20″",
+              "4 — Push Press 35/25kg",
+              "5 — Row (cals)",
+              "6 — Rest"
+            ],
+            "sub_title": "FIGHT GONE BAD",
+            "sub_title2": "3 rounds for total reps, 1 min at each station"
+          }
+        ],
+        "parser": 2
       }
     ]
   },
-  "last_updated": "2026-12-15T04:35:08.609063"
+  "last_updated": "2026-12-15T18:45:27.619322"
 }
