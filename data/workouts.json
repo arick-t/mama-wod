@@ -4544,8 +4544,51 @@
         ],
         "note": "Open: Open 23.3",
         "parser": 1
+      },
+      {
+        "date": "2026-12-16",
+        "source": "crossfit_com",
+        "source_name": "CrossFit.com",
+        "url": "https://www.crossfit.com/261216",
+        "sections": [
+          {
+            "title": "WORKOUT",
+            "lines": [
+              "350/500-calorie Echo bike"
+            ],
+            "sub_title": "For time"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-16",
+        "source": "cf1013",
+        "source_name": "CrossFit 1013",
+        "url": "https://www.crossfit1013.com/wod",
+        "sections": [
+          {
+            "title": "Strength",
+            "lines": [
+              "Back Squat 1x10",
+              "EVERY 1:00 (5:00)*",
+              "10 Back Squats",
+              "*Use the Monthly Challenge Weight (135/95 | 115/75 | 95/65) or a light-moderate weight that can be completed in under :20 seconds"
+            ]
+          },
+          {
+            "title": "WOD",
+            "sub_title": "AMRAP 15:00",
+            "lines": [
+              "250m Row",
+              "20 Walking Lunges",
+              "20 Sit-Ups"
+            ]
+          }
+        ],
+        "parser": 1
       }
     ]
   },
-  "last_updated": "2026-12-16T01:31:06.838881"
+  "last_updated": "2026-12-16T04:37:08.040025"
 }
