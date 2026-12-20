@@ -4522,8 +4522,35 @@
         ],
         "note": "Open: Open 12.1",
         "parser": 1
+      },
+      {
+        "date": "2026-12-20",
+        "source": "tonbridge",
+        "source_name": "CrossFit TonBridge",
+        "url": "https://crossfittonbridge.co.uk/wod/",
+        "sections": [
+          {
+            "title": "Hero Wod",
+            "lines": [
+              "Cash-In: 1,943 meter Row",
+              "100 Wallball 9/6kg",
+              "90 Deadlifts 60/42.5kg",
+              "80 Hand Release Push-Ups",
+              "70 Box Jumps (24/20 in)",
+              "60 Toes-to-Bars",
+              "50 Burpees",
+              "40 Power Cleans 60/42.5kg",
+              "30 Push Presses 60/42.5kg",
+              "20 Weighted Lunges 9/6kg",
+              "10 Thrusters 60/42.5kg"
+            ],
+            "sub_title": "Lupo",
+            "sub_title2": "For Time (with a Partner)"
+          }
+        ],
+        "parser": 2
       }
     ]
   },
-  "last_updated": "2026-12-20T03:53:09.546919"
+  "last_updated": "2026-12-20T07:39:11.271336"
 }
