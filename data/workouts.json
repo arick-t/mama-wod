@@ -4606,8 +4606,28 @@
         ],
         "note": "Open: Open 21.3",
         "parser": 1
+      },
+      {
+        "date": "2026-12-21",
+        "source": "crossfit_com",
+        "source_name": "CrossFit.com",
+        "url": "https://www.crossfit.com/261221",
+        "sections": [
+          {
+            "title": "WORKOUT",
+            "lines": [
+              "25 double-unders",
+              "5 box jumps",
+              "1 legless rope climb to 15 feet",
+              "â 24-inch box",
+              "â 30-inch box"
+            ],
+            "sub_title": "10 rounds for time of"
+          }
+        ],
+        "parser": 2
       }
     ]
   },
-  "last_updated": "2026-12-21T04:00:37.176573"
+  "last_updated": "2026-12-21T08:19:18.366246"
 }
