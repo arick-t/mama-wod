@@ -1,325 +1,5 @@
 {
   "workouts": {
-    "2026-12-07": [
-      {
-        "date": "2026-12-07",
-        "source": "myleo",
-        "source_name": "myleo CrossFit",
-        "url": "https://myleo.de/en/wods/2026-12-07/",
-        "sections": [
-          {
-            "title": "MOBILITY 4MIN",
-            "lines": [
-              "samson stretch",
-              "sumo squat stretch",
-              "lat stretch",
-              "calf stretch"
-            ]
-          },
-          {
-            "title": "WARM UP 4MIN",
-            "lines": [
-              "10 elbow rotations",
-              "10 air squats",
-              "20 single unders"
-            ],
-            "sub_title": "amrap 4min"
-          },
-          {
-            "title": "FRONT SQUAT 14MIN",
-            "lines": [
-              "find a heavy set of",
-              "8 front squats",
-              "strength"
-            ]
-          },
-          {
-            "title": "CONDITIONING 15MIN",
-            "lines": [
-              "70 double unders",
-              "12 thrusters 40/30kg",
-              "max toes to bar",
-              "1min rest between amraps",
-              "",
-              "* score: total toes to bar",
-              "* aerobic power & muscular endurance"
-            ],
-            "sub_title": "amrap 3min x 4 rounds"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-12-07",
-        "source": "crossfit_com",
-        "source_name": "CrossFit.com",
-        "url": "https://www.crossfit.com/261207",
-        "sections": [
-          {
-            "title": "WORKOUT",
-            "lines": [
-              "* The countdown continues: The 2027 CrossFit Open starts in 72 days. Today we launch âHow Fit Are You?â week, based on the April 2003 CrossFit Journal article of the same name. Its five tests set a simple standard: Score highest across all of them, and you can claim to be one of the fittest people on the planet.",
-              "* All week on CrossFit.com, weâll bring those tests to you. Some of you will make Saturdayâs leaderboard, and many wonât. Either way, what matters most is what the tests reveal about your strengths and weaknesses. Pick one or two weaknesses and spend the next few months building capacity there. When the tests return, youâll see how far youâve come.",
-              "Test 1",
-              "1 set for load and reps of:",
-              "1-rep-max bench press",
-              "Max set of pull-ups"
-            ]
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-12-07",
-        "source": "restoration",
-        "source_name": "CrossFit Restoration",
-        "url": "https://crossfitrestoration.com/wod-december-7-2026/",
-        "sections": [
-          {
-            "title": "The L-Sit Challenge",
-            "lines": [
-              "* Accumulate the Most Accumulated Time in an L-Sit over the Course of the Week.",
-              "Level 3: Parallette L-Sit",
-              "Level 2: Single Leg Tuck L-Sit on Parallettes",
-              "Level 1: Tuck L-Sit on Parallettes",
-              "* Score = Total Reps (1 Rep = 1 Sec)",
-              "* Scoreboard: The L-Sit Challenge"
-            ],
-            "sub_title": "AMRAP – Reps"
-          },
-          {
-            "title": "Warm-Up",
-            "lines": [
-              "1:30 Cardio Choice",
-              "",
-              "10 Banded Pull-Aparts",
-              "5 Inchworm Push-Ups",
-              "10 Down Dog Toe Touches",
-              "5/5 Quadruped Thoracic Rotations",
-              ":20 Hollow Hold",
-              "",
-              "2 Sets (Priming the Press, Hinge, and Box Jumps)",
-              "8/8 Single Arm Dumbbell Strict Press @ Light Load",
-              "6 Dumbbell Romanian Deadlifts @ Light Load",
-              "8 Box Jumps",
-              "20 Bear Plank Shoulder Taps",
-              "Specific Bench Prep",
-              "2 Sets w/ Empty Barbell",
-              "5 Bench Press w/ :02 Pause on the Chest (Feet Driven into the Floor, Shoulder Blades Pinned to the Bench)",
-              "5 Scapular Retractions on the Bench",
-              "",
-              "5 Bench Press @ 40%",
-              "4 Bench Press @ 50%",
-              "1 Pause Bench Press + 3 Bench Press @ 60%, Building to Opening Load (Bar Touches the Same Spot Every Rep)"
-            ],
-            "sub_title": "General Warm-Up"
-          },
-          {
-            "title": "Bench Press",
-            "lines": [
-              "1 Pause Bench Press + 3 Bench Press",
-              "* Loading Notes: Working at 75% of 1RM Bench Press",
-              "Pause Bench Press = 1 sec pause on chest"
-            ],
-            "sub_title": "Every 2:00 x 5 Sets"
-          },
-          {
-            "title": "Jack Fruit",
-            "lines": [
-              "Every 3:00 x 5 Sets",
-              "5 Strict Handstand Push-Ups",
-              "7 Burpee Box Jumps",
-              "12 Alternating Dumbbell Snatch",
-              "* Score = Average Time",
-              "Dumbbell: 1 x 50/35lb (22.5/15kg)",
-              "Box Height: 24/20in",
-              "* Goals: 1:45-2:00 per set",
-              "* Stimulus: Upper Body Pressing Interference",
-              "RPE: 7/10",
-              "* Primary Objective: Finish every set between 1:45 and 2:00 with at least 1:00 of rest.",
-              "* Secondary Objective: Strict Handstand Push-Ups unbroken in all five sets."
-            ],
-            "sub_title": "5 Rounds for reps"
-          },
-          {
-            "title": "[Jack Fruit: Levels]",
-            "lines": [
-              "Level 2:",
-              "Every 3:00 x 5 Sets",
-              "4 Strict Handstand Push-Ups to 2in riser (abmat)",
-              "7 Burpee Box Jumps",
-              "12 Alternating Dumbbell Snatch",
-              "Dumbbell: 1 x 35/25lb (15/12kg)",
-              "Box Height: 24/20in",
-              "Level 1:",
-              "Every 3:00 x 5 Sets",
-              "5 Box Piked Handstand Push-Ups (Box / Feet or Knees)",
-              "7 Burpee Box Step-Ups",
-              "12 Alternating Dumbbell Snatch",
-              "Dumbbell: 1 x 25/15lb (12/7kg)",
-              "Box Height: 20in or Lower",
-              "Masters 55+:",
-              "Every 3:00 x 5 Sets",
-              "4 Strict Handstand Push-Ups",
-              "7 Burpee Box Step-Ups",
-              "12 Alternating Dumbbell Snatch",
-              "Dumbbell: 1 x 35/25lb (15/12kg)",
-              "Box Height: 20in",
-              "Competitor:",
-              "Every 3:00 x 5 Sets",
-              "7 Strict Handstand Push-Ups",
-              "7 Burpee Box Jumps",
-              "12 Alternating Dumbbell Snatch",
-              "Dumbbell: 1 x 70/50lb (32/22.5kg)",
-              "Box Height: 30/24in",
-              "Hotel Gym / Travel:",
-              "Every 3:00 x 5 Sets",
-              "5 Strict Handstand Push-Ups or Pike Push-Ups",
-              "7 Burpee Bench or Platform Jumps",
-              "12 Alternating Dumbbell Snatch",
-              "Dumbbell: 1 x 50/35lb (22.5/15kg)"
-            ],
-            "sub_title": "5 Rounds for reps"
-          },
-          {
-            "title": "PRVN Reset",
-            "lines": [
-              "1-2 Sets",
-              "1:00 Elevated Prayer Stretch",
-              "1:00/1:00 Elevated Pigeon Stretch",
-              "1:00 Seated Chest Stretch",
-              "1:00/1:00 Crossbody Lat Stretch"
-            ]
-          },
-          {
-            "title": "Optional Accessories",
-            "lines": [
-              "3-4 Sets:",
-              "10-12 Chest Supported Dumbbell Reverse Flys @ 31×1 Tempo, light",
-              "10/10 Bird Dog Rows",
-              ":20 Weighted Hollow Hold"
-            ],
-            "sub_title": "For Quality"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-12-07",
-        "source": "cf1013",
-        "source_name": "CrossFit 1013",
-        "url": "https://www.crossfit1013.com/wod",
-        "sections": [
-          {
-            "title": "WOD",
-            "sub_title": "AMRAP 6:00",
-            "lines": [
-              "800m Run",
-              "Max Power Snatch 52kg/34kg",
-              "* -Rest 2:00-",
-              "AMRAP 6:00",
-              "800m Run",
-              "Max Clean & Jerk 52kg/34kg",
-              "* -Rest 2:00-",
-              "AMRAP 6:00",
-              "800m Run",
-              "Max Lateral Burpee Over Bar",
-              "* (Score is Total Reps of Max Movements)"
-            ]
-          }
-        ],
-        "parser": 1
-      },
-      {
-        "date": "2026-12-07",
-        "source": "tonbridge",
-        "source_name": "CrossFit TonBridge",
-        "url": "https://crossfittonbridge.co.uk/wod/",
-        "sections": [
-          {
-            "title": "Strength",
-            "lines": [
-              "TGU 3 × 3 each side — start light, build if it’s solid"
-            ]
-          },
-          {
-            "title": "METCON",
-            "lines": [
-              "7 HSPU",
-              "7 Thrusters 60/42.5kg",
-              "7 Knees-to-Elbows",
-              "7 Deadlifts 112.5/75kg",
-              "7 Burpees",
-              "7 KB Swings 32/24kg",
-              "7 Pull-ups"
-            ],
-            "sub_title": "THE SEVEN",
-            "sub_title2": "7 rounds for time"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-12-07",
-        "source": "hero",
-        "source_name": "CrossFit Hero Workouts",
-        "hero_story": "",
-        "sections": [
-          {
-            "title": "Gaza",
-            "sub_title": "5 rounds for time of:",
-            "lines": [
-              "35 kettlebell swings",
-              "30 push-ups",
-              "25 pull-ups",
-              "20 box jumps",
-              "1-mile run"
-            ]
-          }
-        ],
-        "parser": 1
-      },
-      {
-        "date": "2026-12-07",
-        "source": "benchmark",
-        "source_name": "CrossFit Benchmark Workouts",
-        "url": "https://www.wodconnect.com/workout_lists/benchmarks",
-        "sections": [
-          {
-            "title": "Kelly",
-            "lines": [
-              "5 Rounds For Time:",
-              "400m Run",
-              "30 box jumps 60/50",
-              "30 wall balls 9/6kg",
-              "TC: 35min"
-            ]
-          }
-        ],
-        "note": "Benchmark: Kelly",
-        "parser": 1
-      },
-      {
-        "date": "2026-12-07",
-        "source": "open",
-        "source_name": "CrossFit Open Workouts",
-        "url": "https://games.crossfit.com/workouts/open",
-        "sections": [
-          {
-            "title": "Open 20.5",
-            "lines": [
-              "For time, partitioned any way:",
-              "40 muscle-ups",
-              "80-cal. row",
-              "120 wall-ball shots, 20-lb. ball to 10 ft.",
-              "* Time cap: 20 min."
-            ]
-          }
-        ],
-        "note": "Open: Open 20.5",
-        "parser": 1
-      }
-    ],
     "2026-12-08": [
       {
         "date": "2026-12-08",
@@ -4627,7 +4307,341 @@
         ],
         "parser": 2
       }
+    ],
+    "2026-12-22": [
+      {
+        "date": "2026-12-22",
+        "source": "myleo",
+        "source_name": "myleo CrossFit",
+        "url": "https://myleo.de/en/wods/2026-12-22/",
+        "sections": [
+          {
+            "title": "MOBILITY 4MIN",
+            "lines": [
+              "1:00 each",
+              "hand walk",
+              "instep rotation",
+              "sumo squats stretch",
+              "scorpions"
+            ]
+          },
+          {
+            "title": "WARM UP 5MIN",
+            "lines": [
+              "10 scap. push ups",
+              "10 reverse lunges",
+              "20sec deep squat hold",
+              "* *remaining time row"
+            ],
+            "sub_title": "on every 2:30 x 2 rounds"
+          },
+          {
+            "title": "CONDITIONING 30MIN",
+            "lines": [
+              "for max cal row",
+              "on every 3:00 (starting at 0:00)",
+              "10 hand release push ups",
+              "20 air squats",
+              "* aerobic capacity & muscular endurance"
+            ],
+            "sub_title": "amrap 30min"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-22",
+        "source": "crossfit_com",
+        "source_name": "CrossFit.com",
+        "url": "https://www.crossfit.com/261222",
+        "sections": [
+          {
+            "title": "WORKOUT",
+            "lines": [
+              "Shoulder press 3-3-3-3-3 reps",
+              "Push press 2-2-2-2-2 reps",
+              "Push jerk 1-1-1-1-1 reps",
+              "Record the heaviest load for each movement."
+            ]
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-22",
+        "source": "restoration",
+        "source_name": "CrossFit Restoration",
+        "url": "https://crossfitrestoration.com/wod-december-22-2026/",
+        "sections": [
+          {
+            "title": "Warm-Up",
+            "lines": [
+              "2:00 Cardio Choice (Row Ideally)",
+              "",
+              ":15/:15 Hand to Hand Wrist Circles",
+              "10 Back Slaps",
+              "10 Alternating Arm Swings",
+              "8/8 Deep Lunge Mountain Climbers",
+              "10 Alternating Cossack Squats",
+              "",
+              "2 Sets",
+              "10 Russian Kettlebell Swings @ Light Load",
+              "8 Plank Shoulder Taps",
+              "5 Inchworm Push-Ups",
+              ":20 Quarter Squat Reactive Jumps",
+              "Specific Barbell Prep",
+              "2 Sets w/ Empty Barbell",
+              "5 Dip and Shrug High Pull",
+              "3 High Hang Muscle Cleans",
+              "3 Hang Muscle Clean",
+              "5 Bradford Press w/Lockout",
+              ":20 Behind the Neck Elbow Punch Throughs",
+              "5 Barbell Good Mornings"
+            ],
+            "sub_title": "General Warm-Up"
+          },
+          {
+            "title": "Add Loads",
+            "lines": [
+              "2 Sets",
+              "Clean Lift Off",
+              "Slow Pull Power Clean",
+              "Power Clean",
+              "Then…",
+              "3 Power Cleans @ 40%",
+              "2 Power Cleans @ 50%",
+              "2 Power Cleans @ 55-60% (Patient off the Floor, Elbows Fast Around the Bar), Then Into the EMOM"
+            ]
+          },
+          {
+            "title": "Power Clean",
+            "lines": [
+              "1 Power Clean @ 60%+",
+              "* Loading Notes:",
+              "* – Start at 60% of the current 1RM Power Clean and build to a heavy single for the day.",
+              "* – Plan the jumps before the clock starts, smaller increments as the bar gets heavy.",
+              "* – Stop building when the catch position, feet or elbows break down; stay at the last clean load.",
+              "* Points of Performance:",
+              "* – Patient off the floor, shoulders over the bar, full extension through the hips.",
+              "* – Quick feet to the receiving position, elbows fast around the bar.",
+              "* – Tall front rack on the catch, stand all the way up to finish the rep.",
+              "* Modifications:",
+              "* – Level 1: Hang Power Clean at a light to moderate load, or Muscle Clean for technique.",
+              "* – Hotel Gym / Travel: Dual Dumbbell Power Cleans, 1-3 reps per minute at a moderate load."
+            ],
+            "sub_title": "10:00 EMOM"
+          },
+          {
+            "title": "Sleigh Ride",
+            "lines": [
+              "Score Time",
+              "4 Rounds for Time",
+              "15/12 Calorie Row",
+              "8 Hang Power Clean",
+              "12 Lateral Burpees over the Barbell",
+              "8 Push Jerks",
+              "* Time Cap: 15:00",
+              "* Score = Time",
+              "Barbell: 135/95lb (60/42.5kg)",
+              "* Goals: 10:00-13:00",
+              "* Stimulus: Barbell Cycling / Upper Body Interference",
+              "RPE: 8/10",
+              "* Primary Objective: Unbroken Barbell Movements",
+              "* Secondary Objective: Cal Row in under 1:00 each set"
+            ],
+            "sub_title": "“Sleigh Ride”"
+          },
+          {
+            "title": "[Sleigh Ride: Levels]",
+            "lines": [
+              "4 Rounds for Time",
+              "15/12 Calorie Row",
+              "8 Hang Power Clean",
+              "12 Lateral Burpees over the Barbell",
+              "8 Push Jerks",
+              "Barbell: 115/75lb (52.5/35kg)",
+              "Level 1:",
+              "4 Rounds for Time",
+              "12/9 Calorie Row",
+              "6 Hang Power Clean",
+              "9 Lateral Burpees over the Barbell",
+              "6 Push Jerks",
+              "Barbell: 75/55lb (35/25kg)",
+              "Masters 55+:",
+              "4 Rounds for Time",
+              "12/9 Calorie Row",
+              "8 Hang Power Clean",
+              "10 Lateral Burpees over the Barbell",
+              "8 Push Jerks",
+              "Barbell: 95/65lb (42.5/30kg)",
+              "Competitor:",
+              "4 Rounds for Time",
+              "15/12 Calorie Row",
+              "8 Hang Power Clean",
+              "12 Lateral Burpees over the Barbell",
+              "8 Push Jerks",
+              "Barbell: 155/105lb (70/47.5kg)",
+              "Hotel Gym / Travel:",
+              "4 Rounds for Time",
+              "15/12 Calorie Machine",
+              "8 Dual Dumbbell Hang Power Cleans",
+              "12 Lateral Burpees over the Dumbbells",
+              "8 Dual Dumbbell Push Jerks",
+              "Dumbbells: 2 x 50/35lb (22.5/15kg)"
+            ],
+            "sub_title": "Level 2"
+          },
+          {
+            "title": "PRVN Reset",
+            "lines": [
+              "1:00 Barbell Adductor Stretch",
+              "1:00/1:00 Couch Stretch",
+              "1:00/1:00 Scorpion Stretch",
+              "1:00 Child’s Pose"
+            ],
+            "sub_title": "PRVN Mobility #7"
+          },
+          {
+            "title": "Optional Accessories",
+            "lines": [
+              "3 Sets:",
+              "7/7 Single Arm Dumbbell Z-Press",
+              "12-15 Banded Face Pulls",
+              "10/10 Cuban Rotations, light",
+              ":30 Hollow Hold"
+            ],
+            "sub_title": "For Quality"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-22",
+        "source": "cf1013",
+        "source_name": "CrossFit 1013",
+        "url": "https://www.crossfit1013.com/wod",
+        "sections": [
+          {
+            "title": "Strength",
+            "lines": [
+              "Back Squat 1x12",
+              "EVERY 2:00 (4 SETS)",
+              "12 Back Squats",
+              "*Start Light and Build to Moderate Weight",
+              "* (Scored is Heaviest Weight)"
+            ]
+          },
+          {
+            "title": "WOD",
+            "sub_title": "AMRAP 20:00",
+            "lines": [
+              "20 Air Squats",
+              "20 Push-ups",
+              "20 Alt. Lunges",
+              "30/21 Cal Bike",
+              "* (Score is Rounds + Reps)",
+              "*Option to Wear 20/14lb Vest"
+            ]
+          }
+        ],
+        "parser": 1
+      },
+      {
+        "date": "2026-12-22",
+        "source": "tonbridge",
+        "source_name": "CrossFit TonBridge",
+        "url": "https://crossfittonbridge.co.uk/wod/",
+        "sections": [
+          {
+            "title": "Strength",
+            "lines": [
+              "5 × 5 Straight Leg Deadlift @ 60–70%"
+            ]
+          },
+          {
+            "title": "METCON",
+            "lines": [
+              "50 Cal Row",
+              "50 Front Rack Lunges 42.5/30kg",
+              "50 Pull-ups",
+              "50 Cal Bike",
+              "50 DB Snatch 22.5/15kg",
+              "50 T2B",
+              "*Partner holds a plank while the other is on the rower or bike"
+            ],
+            "sub_title": "For time (20 min cap), shared reps with a partner"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-22",
+        "source": "hero",
+        "source_name": "CrossFit Hero Workouts",
+        "hero_story": "",
+        "sections": [
+          {
+            "title": "Otis",
+            "sub_title": "Complete as many reps as possible in 15 minutes of:",
+            "lines": [
+              "1 back squat, 1 shoulder press, 1 deadlift",
+              "2 back squats, 2 shoulder presses, 2 deadlifts",
+              "3 back squats, 3 shoulder presses, 3 deadlifts"
+            ]
+          }
+        ],
+        "parser": 1
+      },
+      {
+        "date": "2026-12-22",
+        "source": "benchmark",
+        "source_name": "CrossFit Benchmark Workouts",
+        "url": "https://www.wodconnect.com/workout_lists/benchmarks",
+        "sections": [
+          {
+            "title": "Cindy",
+            "lines": [
+              "\"Cindy\"",
+              "AMRAP 20",
+              "5 Pull-ups",
+              "10 Push-ups",
+              "15 Air squats"
+            ]
+          }
+        ],
+        "note": "Benchmark: Cindy",
+        "parser": 1
+      },
+      {
+        "date": "2026-12-22",
+        "source": "open",
+        "source_name": "CrossFit Open Workouts",
+        "url": "https://games.crossfit.com/workouts/open",
+        "sections": [
+          {
+            "title": "Open 20.4",
+            "lines": [
+              "For time:",
+              "30 box jumps, 24 in.",
+              "15 clean and jerks, 95 lb.",
+              "30 box jumps, 24 in.",
+              "15 clean and jerks, 135 lb.",
+              "30 box jumps, 24 in.",
+              "10 clean and jerks, 185 lb.",
+              "30 single-leg squats",
+              "10 clean and jerks, 225 lb.",
+              "30 single-leg squats",
+              "5 clean and jerks, 275 lb.",
+              "30 single-leg squats",
+              "5 clean and jerks, 315 lb.",
+              "* Time cap: 20 minutes"
+            ]
+          }
+        ],
+        "note": "Open: Open 20.4",
+        "parser": 1
+      }
     ]
   },
-  "last_updated": "2026-12-21T08:19:18.366246"
+  "last_updated": "2026-12-22T05:53:36.233294"
 }
