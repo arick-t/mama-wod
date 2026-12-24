@@ -8,6 +8,9 @@
  *  - a part with a title and nothing under it ("b) skill/prep 8min") is still shown;
  *  - every word of every day we hold is still read, in order (the whole ~14-day store);
  *  - every stored workout of every source still draws in the app;
+ *  - Restoration: its five levels (Level 2, Level 1, Masters 55+, Competitor, Hotel Gym /
+ *    Travel) were one long list where "Level 1:" read like a movement; each is now its own
+ *    part under its own name — checked on every Restoration day we hold, every word kept;
  *  - all of it offline: no check here may make a request (his rule: under the radar).
  */
 const assert = require("assert");
@@ -56,10 +59,23 @@ for (const d of out.myleo_stored) {
   ok(`myleo ${d.date}: every word still read, in order (${d.want})`, d.same_words);
 }
 
+ok("the whole store has Restoration days to check", out.restoration_stored.length >= 7);
+for (const d of out.restoration_stored) {
+  ok(`Restoration ${d.date}: every word kept, in order`, d.same_words);
+  ok(`Restoration ${d.date}: each of its ${d.levels} levels is its own part, named in the title`,
+    d.levels_in_titles && d.no_label_left_as_a_line);
+  ok(`Restoration ${d.date}: no empty part, and tidying twice changes nothing`, d.no_empty_part && d.stable);
+}
+ok("Restoration: most days carry the five levels", out.restoration_stored.filter((d) => d.levels === 5).length >= out.restoration_stored.length - 2);
+
 /* ---- the reader is still polite ----------------------------------------------------- */
 const myleo = read("backend/scrapers/myleo.py");
 ok("myleo: one request per day, through the polite reader", (myleo.match(/polite_get\(/g) || []).length === 1);
 ok("myleo: reading is split from fetching, so it can be checked offline", /def parse_page\(html, date_str, url\)/.test(myleo));
+const resto = read("backend/scrapers/restoration.py");
+ok("Restoration: one request per day, through the polite reader", (resto.match(/polite_get\(/g) || []).length === 1);
+ok("Restoration: the tidy step only rearranges what was read", /def tidy_sections\(sections\)/.test(resto) && /wodify = tidy_sections\(wodify\)/.test(resto));
+ok("Restoration: parser version unchanged — the store is not re-read", /'restoration': 2,/.test(read("backend/fetch_all.py")));
 ok("myleo: the parser version is unchanged — the store is not re-read (owner: leave it as is)",
   /'myleo': 2,/.test(read("backend/fetch_all.py")));
 
@@ -95,5 +111,13 @@ for (const [day, ws] of Object.entries(store)) {
   }
 }
 ok(`every stored workout draws, every line on screen (${drawn} workouts)`, drawn > 50 && bad.length === 0);
+let tidyDrawn = 0, tidyBad = [];
+for (const d of out.restoration_stored) {
+  const html = ctx.buildCard({ source: "restoration", source_name: "CrossFit Restoration", sections: d.sections }, null);
+  const titles = (html.match(/class="section-title"/g) || []).length;
+  if (titles !== d.sections.length) tidyBad.push(d.date);
+  tidyDrawn++;
+}
+ok(`every Restoration day, tidied, draws with one heading per part (${tidyDrawn} days)`, tidyDrawn > 0 && tidyBad.length === 0);
 
 console.log("\nwod-display-fidelity: all passed");

@@ -30,6 +30,7 @@ socket.socket.connect = _no_network          # belt and braces: any request fail
 socket.create_connection = _no_network
 
 import myleo  # noqa: E402
+import restoration  # noqa: E402
 from html import escape  # noqa: E402
 
 FIX = ROOT / 'scripts' / 'fixtures' / 'scrapers'
@@ -91,6 +92,41 @@ def main():
             got = [(k, v[2:] if v.startswith('* ') else v) for k, v in got]
             out['myleo_stored'].append({'date': day, 'same_words': got == want,
                                         'want': len(want), 'got': len(got)})
+    out['restoration_stored'] = []
+    for day, ws in sorted(data.get('workouts', {}).items()):
+        for w in ws:
+            if w.get('source') != 'restoration':
+                continue
+            before = w['sections']
+            after = restoration.tidy_sections(before)
+            # Every line the athlete reads before is read after, in order — less only an exact
+            # quoted copy of the title, and the level names, which move up into the titles.
+            want, labels = [], []
+            for sec in before:
+                lv = restoration._LEVELS_TITLE.match(sec.get('title', ''))
+                if lv and sec.get('sub_title') and restoration._LEVEL_LABEL.match(sec['sub_title']):
+                    labels.append(sec['sub_title'].rstrip(':').strip())
+                for l in sec.get('lines', []):
+                    if not l.strip() or (l[:1] in restoration._QUOTES and
+                                         restoration._same_name(l, sec.get('title', ''))):
+                        continue
+                    if lv and restoration._LEVEL_LINE.match(l):
+                        labels.append(l.rstrip(':').strip())
+                        continue
+                    want.append(l)
+            got = [l for sec in after for l in sec['lines'] if l.strip()]
+            titled = [t.split(' · ', 1)[1] for t in (s['title'] for s in after) if ' · ' in t]
+            out['restoration_stored'].append({
+                'date': day,
+                'same_words': got == want,
+                'levels_in_titles': titled == labels,
+                'levels': len(labels),
+                'no_label_left_as_a_line': not any(restoration._LEVEL_LINE.match(l)
+                                                   for s in after for l in s['lines']),
+                'no_empty_part': all(s['lines'] for s in after),
+                'stable': restoration.tidy_sections(after) == after,
+                'sections': after,
+            })
     json.dump(out, sys.stdout, ensure_ascii=False)
 
 

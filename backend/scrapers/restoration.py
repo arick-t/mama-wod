@@ -221,6 +221,80 @@ def parse_wodify(soup):
     return sections or None
 
 
+# ── Tidy for reading (owner, 2026-12-24: "Restoration is hard to show clearly") ──────────
+# Pure: sections in, sections out, every word kept except an exact copy of the title.
+# Restoration publishes one "[<Name>: Levels]" part holding five versions of the workout
+# one after another — Level 2, Level 1, Masters 55+, Competitor, Hotel Gym / Travel — and the
+# app drew them as one long list in which "Level 1:" looked like one more movement.
+_LEVELS_TITLE = re.compile(r'^\[(.+?):\s*Levels?\]$', re.I)
+_LEVEL_LABEL = re.compile(
+    r'^(Level\s*\d+|Masters(?:\s*\d+\+?)?|Competitor|Hotel\s+Gym\s*/\s*Travel|Travel|Scaled|'
+    r'Intermediate|Beginner|Rx\+?)\s*:?\s*$', re.I)
+_LEVEL_LINE = re.compile(_LEVEL_LABEL.pattern.replace(r'\s*:?\s*$', r'\s*:\s*$'), re.I)  # a line needs its colon
+_WARMUP_STEP = re.compile(r'^(?:Then\s+)?Specific\s+[A-Za-z/&\- ]{2,40}$')
+_QUOTES = '"“”\'‘’'
+
+
+def _same_name(text, title):
+    return text.strip().strip(_QUOTES).strip().lower() == title.strip().lower()
+
+
+def tidy_sections(sections):
+    out = []
+    for sec in sections or []:
+        title = sec.get('title', '')
+        lines = list(sec.get('lines') or [])
+        sub = sec.get('sub_title')
+        # The workout's name repeated under its own title ("Sleigh Ride" / “Sleigh Ride”).
+        if sub and _same_name(sub, title):
+            sub = None
+        lines = [l for l in lines if not (l[:1] in _QUOTES and _same_name(l, title))]
+        # A warm-up's second step ("Specific Barbell Prep") gets the gap the first one has.
+        spaced = []
+        for l in lines:
+            if _WARMUP_STEP.match(l) and spaced and spaced[-1] != '':
+                spaced.append('')
+            spaced.append(l)
+        lines = spaced
+
+        m = _LEVELS_TITLE.match(title)
+        if not m:
+            new = dict(sec, lines=lines)
+            new.pop('sub_title', None)
+            if sub:
+                new['sub_title'] = sub
+            out.append(new)
+            continue
+
+        # One part per level, each under its own name, so a level reads as its own workout.
+        name = m.group(1).strip()
+        fmt = None if (sub and _LEVEL_LABEL.match(sub)) else sub
+        parts = []
+        cur = {'label': sub.rstrip(':').strip() if (sub and _LEVEL_LABEL.match(sub)) else None,
+               'lines': []}
+        for l in lines:
+            if _LEVEL_LINE.match(l):
+                parts.append(cur)
+                cur = {'label': l.rstrip(':').strip(), 'lines': []}
+            else:
+                cur['lines'].append(l)
+        parts.append(cur)
+        for p in parts:
+            body = p['lines']
+            while body and body[0] == '':
+                body.pop(0)
+            while body and body[-1] == '':
+                body.pop()
+            if not body:
+                continue
+            piece = {'title': f"{name} · {p['label']}" if p['label'] else f"{name}: Levels",
+                     'lines': body}
+            if fmt:
+                piece['sub_title'] = fmt
+            out.append(piece)
+    return out
+
+
 
 def fetch_workout(date):
     date_str = date.strftime('%Y-%m-%d')
@@ -242,6 +316,7 @@ def fetch_workout(date):
         # Preferred path: the Wodify structure names every section explicitly.
         wodify = parse_wodify(soup)
         if wodify:
+            wodify = tidy_sections(wodify)
             print(f"    → Wodify: {len(wodify)} sections")
             return {
                 'date':        date_str,
