@@ -8,9 +8,10 @@
  *  - a part with a title and nothing under it ("b) skill/prep 8min") is still shown;
  *  - every word of every day we hold is still read, in order (the whole ~14-day store);
  *  - every stored workout of every source still draws in the app;
- *  - Restoration: its five levels (Level 2, Level 1, Masters 55+, Competitor, Hotel Gym /
- *    Travel) were one long list where "Level 1:" read like a movement; each is now its own
- *    part under its own name — checked on every Restoration day we hold, every word kept;
+ *  - Restoration: only the regular, as-written workout is shown. The "[Name: Levels]" part
+ *    (Level 2, Level 1, Masters 55+, Competitor, Hotel Gym / Travel) is left out — owner,
+ *    2026-12-24: "the rest are alternatives; I adapt it myself". Checked on every
+ *    Restoration day we hold: the main workout stays, every word of every kept part kept;
  *  - all of it offline: no check here may make a request (his rule: under the radar).
  */
 const assert = require("assert");
@@ -61,12 +62,11 @@ for (const d of out.myleo_stored) {
 
 ok("the whole store has Restoration days to check", out.restoration_stored.length >= 7);
 for (const d of out.restoration_stored) {
-  ok(`Restoration ${d.date}: every word kept, in order`, d.same_words);
-  ok(`Restoration ${d.date}: each of its ${d.levels} levels is its own part, named in the title`,
-    d.levels_in_titles && d.no_label_left_as_a_line);
+  ok(`Restoration ${d.date}: every word of every kept part, in order`, d.same_words);
+  ok(`Restoration ${d.date}: the levels part is gone, the regular workout stays`, d.no_levels_left && d.main_kept);
   ok(`Restoration ${d.date}: no empty part, and tidying twice changes nothing`, d.no_empty_part && d.stable);
 }
-ok("Restoration: most days carry the five levels", out.restoration_stored.filter((d) => d.levels === 5).length >= out.restoration_stored.length - 2);
+ok("Restoration: the levels part was there to drop on most days", out.restoration_stored.filter((d) => d.levels_dropped === 1).length >= out.restoration_stored.length - 2);
 
 /* ---- the reader is still polite ----------------------------------------------------- */
 const myleo = read("backend/scrapers/myleo.py");
@@ -74,7 +74,7 @@ ok("myleo: one request per day, through the polite reader", (myleo.match(/polite
 ok("myleo: reading is split from fetching, so it can be checked offline", /def parse_page\(html, date_str, url\)/.test(myleo));
 const resto = read("backend/scrapers/restoration.py");
 ok("Restoration: one request per day, through the polite reader", (resto.match(/polite_get\(/g) || []).length === 1);
-ok("Restoration: the tidy step only rearranges what was read", /def tidy_sections\(sections\)/.test(resto) && /wodify = tidy_sections\(wodify\)/.test(resto));
+ok("Restoration: the tidy step runs after reading and leaves the levels part out", /def tidy_sections\(sections\)/.test(resto) && /wodify = tidy_sections\(wodify\)/.test(resto) && /if _LEVELS_TITLE\.match\(title\):\s*\n\s*continue/.test(resto));
 ok("Restoration: parser version unchanged — the store is not re-read", /'restoration': 2,/.test(read("backend/fetch_all.py")));
 ok("myleo: the parser version is unchanged — the store is not re-read (owner: leave it as is)",
   /'myleo': 2,/.test(read("backend/fetch_all.py")));

@@ -99,31 +99,29 @@ def main():
                 continue
             before = w['sections']
             after = restoration.tidy_sections(before)
-            # Every line the athlete reads before is read after, in order — less only an exact
-            # quoted copy of the title, and the level names, which move up into the titles.
-            want, labels = [], []
+            # Every line of every part we keep is read after, in order — less only a quoted
+            # copy of the title. The "[Name: Levels]" part is gone; its main workout stays.
+            want, levels, mains = [], 0, []
             for sec in before:
                 lv = restoration._LEVELS_TITLE.match(sec.get('title', ''))
-                if lv and sec.get('sub_title') and restoration._LEVEL_LABEL.match(sec['sub_title']):
-                    labels.append(sec['sub_title'].rstrip(':').strip())
+                if lv:
+                    levels += 1
+                    mains.append(lv.group(1).strip())
+                    continue
                 for l in sec.get('lines', []):
                     if not l.strip() or (l[:1] in restoration._QUOTES and
                                          restoration._same_name(l, sec.get('title', ''))):
                         continue
-                    if lv and restoration._LEVEL_LINE.match(l):
-                        labels.append(l.rstrip(':').strip())
-                        continue
                     want.append(l)
             got = [l for sec in after for l in sec['lines'] if l.strip()]
-            titled = [t.split(' · ', 1)[1] for t in (s['title'] for s in after) if ' · ' in t]
+            titles = [s['title'] for s in after]
             out['restoration_stored'].append({
                 'date': day,
                 'same_words': got == want,
-                'levels_in_titles': titled == labels,
-                'levels': len(labels),
-                'no_label_left_as_a_line': not any(restoration._LEVEL_LINE.match(l)
-                                                   for s in after for l in s['lines']),
-                'no_empty_part': all(s['lines'] for s in after),
+                'levels_dropped': levels,
+                'no_levels_left': not any(restoration._LEVELS_TITLE.match(t) for t in titles),
+                'main_kept': all(m in titles for m in mains),
+                'no_empty_part': all(s['lines'] or s.get('sub_title') for s in after),
                 'stable': restoration.tidy_sections(after) == after,
                 'sections': after,
             })
