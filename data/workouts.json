@@ -1,294 +1,5 @@
 {
   "workouts": {
-    "2026-12-10": [
-      {
-        "date": "2026-12-10",
-        "source": "myleo",
-        "source_name": "myleo CrossFit",
-        "url": "https://myleo.de/en/wods/2026-12-10/",
-        "sections": [
-          {
-            "title": "WARM UP 4 MIN",
-            "lines": [
-              "line drills"
-            ]
-          },
-          {
-            "title": "PULL UP PREP 6MIN",
-            "lines": [
-              "1. hollow hold",
-              "2. arch hold",
-              "3. scap. pull up"
-            ]
-          },
-          {
-            "title": "CHIN UP 12MIN",
-            "lines": [
-              "3 sets",
-              "7-5-3",
-              "chin ups",
-              "* (build in weight)",
-              "strength"
-            ]
-          },
-          {
-            "title": "CONDITIONING 13MIN",
-            "lines": [
-              "50 sit ups",
-              "30 pull ups",
-              "40 sit ups",
-              "20 pull ups",
-              "30 sit ups",
-              "10 pull ups",
-              "20 sit ups",
-              "5 pull ups",
-              "* rx+: chest to bar pull ups"
-            ],
-            "sub_title": "for time"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-12-10",
-        "source": "restoration",
-        "source_name": "CrossFit Restoration",
-        "url": "https://crossfitrestoration.com/wod-december-10-2026/",
-        "sections": [
-          {
-            "title": "Warm-Up",
-            "lines": [
-              "2:00 Cardio Choice (Row Ideally)",
-              "",
-              "10 Bend and Bows",
-              "10/10 Single Leg Toe Touches",
-              "10 Glute Bridges",
-              "10 Scapular Push-Ups",
-              ":20/:20 Wrist Rocks in Quadruped",
-              "",
-              "2 Sets (Priming the Hips and Shoulders for Deadlifts, Push-Ups, and Wall Balls)",
-              "8 Dual Dumbbell Deadlifts (light loads)",
-              "8 Goblet Squats w/ :01 Pause in the Bottom (1 Dumbbell)",
-              "8 Push-Up Plus (Push-Up to Scapular Protraction)",
-              "8 Alternating Dead-Bug",
-              "Specific Prep",
-              "12/9 Calorie Row",
-              "",
-              "5-7 Barbell Romanian Deadlifts (Empty)",
-              "5-7 Kneeling Push-Ups @ 21×1 Tempo",
-              "5-7 Medicine Ball Front Squats",
-              "",
-              "2 Sets:",
-              "5 Deadlifts @ light loads of the floor",
-              "4 Deadlifts @ 40-50%",
-              "4 Deadlifts @ 50-60%",
-              "Then Build to Opening Deadlift Load"
-            ],
-            "sub_title": "General Warm-Up"
-          },
-          {
-            "title": "Deadlift",
-            "lines": [
-              "* Loading Notes: % of 1RM Deadlift"
-            ],
-            "sub_title": "Every 2:30 x 4 Sets Set 1: 5 Reps @ 65% Set 2: 5 Reps @ 70% Set 3: 4 Reps @ 75% Set 4: 3 Reps @ 80%"
-          },
-          {
-            "title": "Peanut Butter Jelly Time",
-            "lines": [
-              "5 Sets:",
-              "15 Dual Dumbbell Deadlifts",
-              "15/10 Push-Ups",
-              "15 Wall Balls",
-              "Rest 1:00 b/t sets",
-              "* Time Cap: 17:00",
-              "* Score = Running Time",
-              "Dumbbells: 2 x 50/35lb (22.5/15kg)",
-              "Wall Ball: 20/14lb (9/6kg), 10/9ft",
-              "* Goals: 13:00-16:00",
-              "* Stimulus: Mixed Muscular Stamina Triplet",
-              "RPE: 7.5/10",
-              "* Primary Objective: Complete each working set in 1:45-2:25",
-              "* Secondary Objective: Consistent sets and times across sets"
-            ],
-            "sub_title": "For Time"
-          },
-          {
-            "title": "[Peanut Butter Jelly Time: Levels]",
-            "lines": [
-              "For Time",
-              "5 Sets:",
-              "15 Dual Dumbbell Deadlifts",
-              "12/8 Push-Ups",
-              "15 Wall Balls",
-              "Rest 1:00 b/t sets",
-              "Dumbbells: 2 x 35/25lb (15/12kg)",
-              "Wall Ball: 20/14lb (9/6kg), 10/9ft",
-              "Level 1:",
-              "For Time",
-              "5 Sets:",
-              "12 Dual Dumbbell Deadlifts",
-              "10/8 Push-Ups to a Box",
-              "12 Wall Balls",
-              "Rest 1:00 b/t sets",
-              "Dumbbells: 2 x 25/15lb (12/7kg)",
-              "Wall Ball: 14/10lb (6/4kg), 9/8ft",
-              "Masters 55+:",
-              "For Time",
-              "5 Sets:",
-              "15 Dual Dumbbell Deadlifts",
-              "10/8 Push-Ups",
-              "12 Wall Balls",
-              "Rest 1:00 b/t sets",
-              "Dumbbells: 2 x 35/25lb (15/12kg)",
-              "Wall Ball: 14/10lb (6/4kg), 10/9ft",
-              "Competitor:",
-              "For Time",
-              "5 Sets:",
-              "15 Dual Dumbbell Deadlifts",
-              "20/15 Push-Ups",
-              "15 Wall Balls",
-              "Rest 1:00 b/t sets",
-              "Dumbbells: 2 x 70/50lb (32/22.5kg)",
-              "Wall Ball: 20/14lb (9/6kg), 10/9ft",
-              "Hotel Gym / Travel:",
-              "For Time",
-              "5 Sets:",
-              "15 Dual Dumbbell Deadlifts",
-              "15/10 Push-Ups",
-              "15 Dumbbell Thrusters",
-              "Rest 1:00 b/t sets",
-              "Dumbbells: 2 x 50/35lb (22.5/15kg)",
-              "Thruster Dumbbells: 2 x 25/15lb (12/7kg)"
-            ],
-            "sub_title": "Level 2"
-          },
-          {
-            "title": "PRVN Reset",
-            "lines": [
-              "1-2 Sets",
-              "1:00/1:00 Elevated Pigeon Stretch",
-              "1:00/1:00 Tall Dragon Stretch",
-              "1:00 Seated Chest Stretch",
-              "1:00/1:00 Single Leg Forward Fold"
-            ],
-            "sub_title": "For Quality"
-          },
-          {
-            "title": "Optional Accessories",
-            "lines": [
-              "3 Sets:",
-              "20 Banded Tricep Extensions",
-              "12 Weighted Maltese Raises, light",
-              "10/10 Tall Plank Alternating Knee to Elbow",
-              "* Choice on Loads; keep the raises light and the plank slow, nothing here should leave a mark on tomorrow."
-            ],
-            "sub_title": "For Quality"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-12-10",
-        "source": "cf1013",
-        "source_name": "CrossFit 1013",
-        "url": "https://www.crossfit1013.com/wod",
-        "sections": [
-          {
-            "title": "WOD",
-            "sub_title": "AMRAP 20:00",
-            "lines": [
-              "20/16 Cal Row",
-              "10 Back Squat 61kg/43kg",
-              "* (Score is Rounds + Reps)"
-            ]
-          }
-        ],
-        "parser": 1
-      },
-      {
-        "date": "2026-12-10",
-        "source": "tonbridge",
-        "source_name": "CrossFit TonBridge",
-        "url": "https://crossfittonbridge.co.uk/wod/",
-        "sections": [
-          {
-            "title": "Strength",
-            "lines": [
-              "5 × 5 Straight Leg Deadlift"
-            ]
-          },
-          {
-            "title": "METCON",
-            "lines": [
-              "5 Cals (any machine)",
-              "5 Burpees",
-              "5 Power Cleans 60/40kg",
-              "*Score = total team rounds"
-            ],
-            "sub_title": "Partner AMRAP, YGIG (20 min)",
-            "sub_title2": "Partner 1 completes a full round, then switch"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-12-10",
-        "source": "hero",
-        "source_name": "CrossFit Hero Workouts",
-        "hero_story": "",
-        "sections": [
-          {
-            "title": "Ledesma",
-            "sub_title": "Complete as many rounds and reps as possible in 20 minutes of:",
-            "lines": [
-              "5 parallette handstand push-ups",
-              "10 toes-to-rings",
-              "15 medicine-ball cleans"
-            ]
-          }
-        ],
-        "parser": 1
-      },
-      {
-        "date": "2026-12-10",
-        "source": "benchmark",
-        "source_name": "CrossFit Benchmark Workouts",
-        "url": "https://www.wodconnect.com/workout_lists/benchmarks",
-        "sections": [
-          {
-            "title": "GRACE",
-            "lines": [
-              "For Time:",
-              "30 Clean & Jerk",
-              "Rx 60/42,5"
-            ]
-          }
-        ],
-        "note": "Benchmark: GRACE",
-        "parser": 1
-      },
-      {
-        "date": "2026-12-10",
-        "source": "open",
-        "source_name": "CrossFit Open Workouts",
-        "url": "https://games.crossfit.com/workouts/open",
-        "sections": [
-          {
-            "title": "Open 18.1",
-            "lines": [
-              "Complete as many rounds as possible in 20 minutes of:",
-              "8 toes-to-bars",
-              "10 dumbbell hang clean and jerks",
-              "14-cal. row",
-              "*Men use 50-lb. dumbbell*"
-            ]
-          }
-        ],
-        "note": "Open: Open 18.1",
-        "parser": 1
-      }
-    ],
     "2026-12-11": [
       {
         "date": "2026-12-11",
@@ -4512,7 +4223,202 @@
         "note": "Open: Open 11.2",
         "parser": 1
       }
+    ],
+    "2026-12-25": [
+      {
+        "date": "2026-12-25",
+        "source": "myleo",
+        "source_name": "myleo CrossFit",
+        "url": "https://myleo.de/en/wods/2026-12-25/",
+        "sections": [
+          {
+            "title": "WORKOUT",
+            "lines": [
+              "Frohe Weihnachten wünscht das Team von myleo",
+              "",
+              "Next Classes: 26.12.26",
+              "10:00-13:00 Uhr"
+            ]
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-25",
+        "source": "crossfit_com",
+        "source_name": "CrossFit.com",
+        "url": "https://www.crossfit.com/261225",
+        "sections": [
+          {
+            "title": "WORKOUT",
+            "lines": [
+              "The 12 Days of CrossFit",
+              "12 rounds for time, starting with 1 and adding a movement each round:",
+              "1 wall walk",
+              "2 candlesticks",
+              "3 burpees",
+              "4 push-ups",
+              "5 walking lunges",
+              "6 air squats",
+              "7 sit-ups",
+              "8 jumping squats",
+              "9 jumping lunges",
+              "10 broad jumps",
+              "11 handstand push-ups",
+              "12 single-leg squats",
+              "* Complete the workout like the \"12 Days of Christmas\" song. In Round 1, complete 1 wall walk. In Round 2, complete 2 candlesticks, then 1 wall walk. In Round 3, complete 3 burpees, 2 candlesticks, then 1 wall walk. Continue adding a new movement each round.",
+              "-OR-",
+              "Hero workout of your choice.",
+              "* Review the list of Heroes and honor one with an all-out effort.",
+              "* Post your choice of workout and result to comments."
+            ]
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-25",
+        "source": "restoration",
+        "source_name": "CrossFit Restoration",
+        "url": "https://crossfitrestoration.com/wod-december-25-2026/",
+        "sections": [
+          {
+            "title": "Warm-Up",
+            "lines": [
+              "2:00 Cardio Choice (Echo Bike Ideally)",
+              "",
+              "10 Quadruped Thoracic Rotations",
+              "5 Yoga Push-Ups",
+              ":20 Child’s Pose",
+              "10/10 Hip Cars",
+              "10 Alternating Box Step-Ups",
+              "10/10 Single Leg Glute Bridges",
+              "",
+              "2 Sets (Priming the Shoulders for Wall Walks and the Grip and Midline for the Carries)",
+              "8 Pike Push-Ups",
+              ":20/:20 Single Arm Kettlebell Overhead Hold",
+              ":20/:20 Side Plank",
+              "6 Goblet Cossack Squats @ Light Load"
+            ],
+            "sub_title": "General Warm-Up"
+          },
+          {
+            "title": "Christmas Vacation",
+            "lines": [
+              "Score Rounds + Reps",
+              "20:00 AMRAP",
+              "3 Wall Walks",
+              "12/9 Calorie Echo Bike",
+              "30ft (9m) Farmers Walking Lunges",
+              "90ft (27m) Farmers Carry",
+              "* Score = Rounds + Reps",
+              "Wall Walk: 10-in From Wall",
+              "Dumbbells: 2 x 50/35lb (22.5/15kg)",
+              "* Goals: 7-9 Rounds",
+              "* Stimulus: Aerobic Stamina, Grip Endurance, and Shoulder Stability",
+              "RPE: 6/10",
+              "* Primary Objective: Unbroken Lunges and Farmers Carry",
+              "* Secondary Objective: Complete the Wall Walks and Echo Bike in 1:00-1:20 / round"
+            ],
+            "sub_title": "AMRAP – Rounds & Reps"
+          },
+          {
+            "title": "PRVN Reset",
+            "lines": [
+              "2 Sets:",
+              ":45/side Hip Flexor Stretch with Posterior Tilt",
+              ":45/side Banded Lat Stretch or Doorframe Lat Stretch",
+              "6/side Thread the Needle Stretch Thoracic Rotation (3 sec hold each side)",
+              "1:00 Wall Figure 4 Stretch / side",
+              "* Intent: Restore hip flexor length and decompress the lat and thoracic spine after repeated overhead and loaded carry demands across a long AMRAP."
+            ],
+            "sub_title": "For Quality"
+          },
+          {
+            "title": "Optional Accessories",
+            "lines": [
+              "3 Sets:",
+              "12-15 Ring Face Pulls",
+              "10/10 Bird-Dog Rows, moderate",
+              ":15/:15 Single Arm Ring Plank"
+            ],
+            "sub_title": "For Quality"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-25",
+        "source": "hero",
+        "source_name": "CrossFit Hero Workouts",
+        "hero_story": "",
+        "sections": [
+          {
+            "title": "Hammy",
+            "sub_title": "For time:",
+            "lines": [
+              "1,200-meter run",
+              "80 box step-overs",
+              "40 hand-release push-ups",
+              "800-meter run",
+              "40 burpees to target",
+              "20 strict pull-ups",
+              "400-meter run",
+              "20 burpee box jumps",
+              "10 ring muscle-ups",
+              "400-meter run",
+              "40 burpees to target",
+              "20 strict pull-ups",
+              "800-meter run",
+              "80 box step-overs",
+              "40 hand-release push-ups",
+              "1,200-meter run"
+            ]
+          }
+        ],
+        "parser": 1
+      },
+      {
+        "date": "2026-12-25",
+        "source": "benchmark",
+        "source_name": "CrossFit Benchmark Workouts",
+        "url": "https://www.wodconnect.com/workout_lists/benchmarks",
+        "sections": [
+          {
+            "title": "Eva",
+            "lines": [
+              "5 rounds for time:",
+              "Target: sub 50 min",
+              "Run  800m",
+              "30  KB Swings  32kg/24kg",
+              "30 pull-ups"
+            ]
+          }
+        ],
+        "note": "Benchmark: Eva",
+        "parser": 1
+      },
+      {
+        "date": "2026-12-25",
+        "source": "open",
+        "source_name": "CrossFit Open Workouts",
+        "url": "https://games.crossfit.com/workouts/open",
+        "sections": [
+          {
+            "title": "Open 16.5",
+            "lines": [
+              "21-18-15-12-9-6-3 reps for time of:",
+              "Thrusters",
+              "Burpees",
+              "*Men use 95 lb.*",
+              "*Women use 65 lb.*"
+            ]
+          }
+        ],
+        "note": "Open: Open 16.5",
+        "parser": 1
+      }
     ]
   },
-  "last_updated": "2026-12-24T19:30:09.492854"
+  "last_updated": "2026-12-25T05:03:31.347736"
 }
