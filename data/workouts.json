@@ -1,302 +1,5 @@
 {
   "workouts": {
-    "2026-12-15": [
-      {
-        "date": "2026-12-15",
-        "source": "myleo",
-        "source_name": "myleo CrossFit",
-        "url": "https://myleo.de/en/wods/2026-12-15/",
-        "sections": [
-          {
-            "title": "MOBILITY 4MIN",
-            "lines": [
-              "1:00 each",
-              "hand walk",
-              "calf stretch",
-              "lat stretch",
-              "scorpions"
-            ]
-          },
-          {
-            "title": "WARM UP 4MIN",
-            "lines": [
-              "20 single unders",
-              "10 hanging knee raises",
-              "10 ring rows"
-            ],
-            "sub_title": "amrap 4min"
-          },
-          {
-            "title": "SKILL/STRENGTH 10MIN",
-            "lines": [
-              "emom 10min",
-              "1. 1 (leg less) rope climb",
-              "2. 30sec double under practice"
-            ]
-          },
-          {
-            "title": "CONDITIONING 14MIN",
-            "lines": [
-              "2/1 rope climbs",
-              "8 hand release push ups",
-              "on every 2:00 (starting at 0:00)",
-              "40 double unders",
-              "* *pick up where you left off",
-              "* muscular endurance"
-            ],
-            "sub_title": "amrap 14min"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-12-15",
-        "source": "crossfit_com",
-        "source_name": "CrossFit.com",
-        "url": "https://www.crossfit.com/261215",
-        "sections": [
-          {
-            "title": "WORKOUT",
-            "lines": [
-              "3 hang power cleans",
-              "6 bar muscle-ups",
-              "â 155-lb barbell",
-              "â 225-lb barbell"
-            ],
-            "sub_title": "Complete as many rounds and reps as possible in 8 minutes of"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-12-15",
-        "source": "restoration",
-        "source_name": "CrossFit Restoration",
-        "url": "https://crossfitrestoration.com/wod-december-15-2026/",
-        "sections": [
-          {
-            "title": "Warm-Up",
-            "lines": [
-              "2:00 Cardio Choice",
-              "",
-              "2 Sets:",
-              "10 Banded Passthroughs",
-              "15 Banded Pull-Aparts",
-              "5 Inchworm Push-Ups",
-              "10 Down Dog Toe Touches",
-              ":15 Dead-Hang",
-              ":15 Active Hang",
-              "8 Bar Kip Swings (driving the hollow to arch rhythm from the shoulders, not the knees)"
-            ],
-            "sub_title": "General Warm-Up"
-          },
-          {
-            "title": "Rip Current",
-            "lines": [
-              "#TEAMPRVNTUESDAY",
-              "14:00 AMRAP",
-              "60/50 Calorie Row",
-              "50 Toes to Bar",
-              "40/30 Calorie Echo Bike",
-              "30 Chest to Bar Pull-Ups",
-              "20 Shuttle Runs",
-              "– Max Bar Muscle-Ups in the Remaining Time",
-              "* Score = Reps",
-              "Shuttle: 25/25ft (7.5/7.5m)",
-              "Run Alternatives (20 Shuttles): 660m Run / 1650/1485m BikeErg / 825/740m Row",
-              "* Goals: 10+ Bar Muscle-Ups (210/190 Total Reps)",
-              "* Stimulus: Gymnastics Density and Machine Aerobic Work",
-              "RPE: 9/10",
-              "* Primary Objective: Get to the Bar Muscle-Ups with 1:30+ remaining on the clock",
-              "* Secondary Objective: Consistent sets on all the gymnastics and strong paces on the machines and run."
-            ],
-            "sub_title": "AMRAP – Reps"
-          },
-          {
-            "title": "[Rip Current: Levels]",
-            "lines": [
-              "Level 2:",
-              "14:00 AMRAP",
-              "50/40 Calorie Row",
-              "40 Toes to Bar",
-              "30/24 Calorie Echo Bike",
-              "25 Chest to Bar Pull-Ups",
-              "20 Shuttle Runs",
-              "* – Max Bar Muscle-Ups or Jumping Bar Muscle-Ups in the Remaining Time",
-              "Shuttle: 25/25ft (7.5/7.5m)",
-              "Run Alternatives (20 Shuttles): 660m Run / 1650/1485m BikeErg / 825/740m Row",
-              "Level 1:",
-              "14:00 AMRAP",
-              "40/32 Calorie Row",
-              "30 Hanging Knee Raises",
-              "24/18 Calorie Echo Bike",
-              "20 Ring Rows",
-              "16 Shuttle Runs",
-              "– Max or Jumping Pull-Ups in the Remaining Time",
-              "Shuttle: 25/25ft (7.5/7.5m)",
-              "Run Alternatives (16 Shuttles): 530m Run / 1325/1190m BikeErg / 660/595m Row",
-              "Masters 55+:",
-              "14:00 AMRAP",
-              "50/40 Calorie Row",
-              "40 Toes to Bar",
-              "30/24 Calorie Echo Bike",
-              "20 Chest to Bar Pull-Ups",
-              "16 Shuttle Runs",
-              "* – Max Bar Muscle-Ups or Banded Bar Muscle-Ups in the Remaining Time",
-              "Shuttle: 25/25ft (7.5/7.5m)",
-              "Run Alternatives (16 Shuttles): 530m Run / 1325/1190m BikeErg / 660/595m Row",
-              "Competitor:",
-              "14:00 AMRAP",
-              "60/50 Calorie Row",
-              "50 Toes to Bar",
-              "40/30 Calorie Echo Bike",
-              "30 Chest to Bar Pull-Ups",
-              "20 Shuttle Runs",
-              "– Max Bar Muscle-Ups in the Remaining Time",
-              "Run Alternatives (20 Shuttles): 660m Run / 1650/1485m BikeErg / 825/740m Row",
-              "Hotel Gym / Travel:",
-              "14:00 AMRAP",
-              "4:00 Machine",
-              "50 V-Ups",
-              "3:00 Machine",
-              "30 Inverted Rows",
-              "2:00 Treadmill Run",
-              "– Max Strict Pull-Ups in the Remaining Time",
-              "Shuttle: 25/25ft (7.5/7.5m)",
-              "Run Alternatives (20 Shuttles): 660m Run / 1650/1485m BikeErg / 825/740m Row"
-            ],
-            "sub_title": "AMRAP – Reps"
-          },
-          {
-            "title": "PRVN Reset",
-            "lines": [
-              "1:00/1:00 Scorpion Stretch",
-              "1:00/1:00 Extended Arm Lizard Pose",
-              "1:00 Standing Forward Fold",
-              "1:00/1:00 Crossbody Lat Stretch"
-            ]
-          },
-          {
-            "title": "Optional Accessories",
-            "lines": [
-              "3 Sets:",
-              "10/10 Single Arm Dumbbell Rows",
-              "10/10 Plank Dumbbell Pull Throughs",
-              "15 Dual Dumbbell Bicep Curls"
-            ],
-            "sub_title": "For Quality"
-          }
-        ],
-        "parser": 2
-      },
-      {
-        "date": "2026-12-15",
-        "source": "cf1013",
-        "source_name": "CrossFit 1013",
-        "url": "https://www.crossfit1013.com/wod",
-        "sections": [
-          {
-            "title": "WOD",
-            "sub_title": "EVERY 8:00 (3 SETS)",
-            "lines": [
-              "21/16 Calorie Air Bike",
-              "15 Burpee to Target",
-              "9 Bar Muscle Ups",
-              "15 Burpee to Target",
-              "21/16 Calorie Air Bike",
-              "* (Score slowest set)"
-            ]
-          }
-        ],
-        "parser": 1
-      },
-      {
-        "date": "2026-12-15",
-        "source": "hero",
-        "source_name": "CrossFit Hero Workouts",
-        "hero_story": "",
-        "sections": [
-          {
-            "title": "Ned",
-            "sub_title": "7 rounds for time of:",
-            "lines": [
-              "11 back squats",
-              "1,000m row"
-            ]
-          }
-        ],
-        "parser": 1
-      },
-      {
-        "date": "2026-12-15",
-        "source": "benchmark",
-        "source_name": "CrossFit Benchmark Workouts",
-        "url": "https://www.wodconnect.com/workout_lists/benchmarks",
-        "sections": [
-          {
-            "title": "Marguerita",
-            "lines": [
-              "50 reps for time of:",
-              "Burpee/Push-up/Jumping-Jack/Sit-up/Handstand \n Video link"
-            ]
-          }
-        ],
-        "note": "Benchmark: Marguerita",
-        "parser": 1
-      },
-      {
-        "date": "2026-12-15",
-        "source": "open",
-        "source_name": "CrossFit Open Workouts",
-        "url": "https://games.crossfit.com/workouts/open",
-        "sections": [
-          {
-            "title": "Open 23.2",
-            "lines": [
-              "Complete as many reps as possible in 15 minutes of:",
-              "5 burpee pull-ups",
-              "10 shuttle runs (1 rep = 25 ft out/25 ft back)",
-              "*Add 5 burpee pull-ups after each round.",
-              "23.2B:",
-              "Immediately following 23.2A, athletes will have 5 minutes to establish:",
-              "1-rep-max thruster (from the floor)"
-            ]
-          }
-        ],
-        "note": "Open: Open 23.2",
-        "parser": 1
-      },
-      {
-        "date": "2026-12-15",
-        "source": "tonbridge",
-        "source_name": "CrossFit TonBridge",
-        "url": "https://crossfittonbridge.co.uk/wod/",
-        "sections": [
-          {
-            "title": "Strength",
-            "lines": [
-              "Strict Press 10-8-6-4-2 — add weight every set, beat last week’s double",
-              "superset with",
-              "3 × Max Strict Pull-ups (add weight if you get more than 8)"
-            ]
-          },
-          {
-            "title": "METCON",
-            "lines": [
-              "1 — Wall Balls 9/6kg",
-              "2 — Sumo Deadlift High Pulls 35/25kg",
-              "3 — Box Jumps 24/20″",
-              "4 — Push Press 35/25kg",
-              "5 — Row (cals)",
-              "6 — Rest"
-            ],
-            "sub_title": "FIGHT GONE BAD",
-            "sub_title2": "3 rounds for total reps, 1 min at each station"
-          }
-        ],
-        "parser": 2
-      }
-    ],
     "2026-12-16": [
       {
         "date": "2026-12-16",
@@ -4182,7 +3885,253 @@
         ],
         "parser": 2
       }
+    ],
+    "2026-12-30": [
+      {
+        "date": "2026-12-30",
+        "source": "myleo",
+        "source_name": "myleo CrossFit",
+        "url": "https://myleo.de/en/wods/2026-12-30/",
+        "sections": [
+          {
+            "title": "WARM UP 4MIN",
+            "lines": [
+              "line drills"
+            ]
+          },
+          {
+            "title": "SKILL/PREP 6MIN",
+            "lines": []
+          },
+          {
+            "title": "FRONT SQUAT 14MIN",
+            "lines": [
+              "3 sets",
+              "8 front squats @ rpe 7,5-8,5",
+              "",
+              "strength"
+            ]
+          },
+          {
+            "title": "CONDITIONING 17MIN",
+            "lines": [
+              "10 rounds",
+              "15 sit ups",
+              "12 db reverse lunges",
+              "9 db push ups",
+              "",
+              "dumbbells: 2x22,5/15kg",
+              "",
+              "* aerobic power & muscular endurance"
+            ],
+            "sub_title": "for time"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-30",
+        "source": "crossfit_com",
+        "source_name": "CrossFit.com",
+        "url": "https://www.crossfit.com/261230",
+        "sections": [
+          {
+            "title": "WORKOUT",
+            "lines": [
+              "Hang power cleans",
+              "Bar-facing burpees",
+              "* Use the same load for all three sets. Complete each set of hang power cleans unbroken. If you drop the bar, restart the set."
+            ],
+            "sub_title": "15-12-9 reps for load and time of"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-30",
+        "source": "restoration",
+        "source_name": "CrossFit Restoration",
+        "url": "https://crossfitrestoration.com/wod-december-30-2026/",
+        "sections": [
+          {
+            "title": "Warm-Up",
+            "lines": [
+              "2:00 Cardio Choice (Row Ideally)",
+              "",
+              "10 Cat Cows",
+              "10/10 Inverted Hamstring Stretch",
+              "10 Alternating Lateral Lunges",
+              "10 Banded Pull-Aparts",
+              "5/5 Wall Shoulder Cars",
+              "",
+              "2 Sets",
+              "10 Glute Bridges",
+              "10 Dead-Bugs",
+              "5/5 Kettlebell Windmill @ Light Load",
+              "",
+              "Specific Prep",
+              "2 Sets",
+              "10 Kettlebell Deadlifts @ Lighter Load",
+              "10 Russian Kettlebell Swings, (bell to eye level, hip snap and tight midline)",
+              "8 American Kettlebell Swings @ Lighter Load",
+              ":15/:15 Single Arm Overhead Hold",
+              "10/8 Calorie Ski Erg @ Conversational Pace"
+            ],
+            "sub_title": "General Warm-Up"
+          },
+          {
+            "title": "“Auld Lang Syne”",
+            "lines": [
+              "10 Sets (5 @ Each Station)",
+              "2:00 AMRAP / 1:00 Rest",
+              "Station 1:",
+              "15/12 Calorie Ski",
+              "15 American Kettlebell Swings",
+              "* – Max Distance Single Arm Overhead Carry in the Remaining Time",
+              "Station 2:",
+              "15/12 Calorie Row",
+              "15 American Kettlebell Swings",
+              "* – Max Distance Single Arm Overhead Carry in the Remaining Time",
+              "* Score = Total Reps (1m = 1 Rep)",
+              "Kettlebell: 53/35lb (24/16kg)",
+              "Switch Arms Every 25ft (7.5m)",
+              "* Goals: 15-30m of Carry per set (15-30 reps)",
+              "* Stimulus: Aerobic Conditioning, Overhead Stability, and Unilateral Midline Stamina",
+              "RPE: 7.5/10",
+              "* Primary Objective: Maintain consistent Overhead Carry distances across all 10 sets.",
+              "* Secondary Objective: Complete the Kettlebell Swings unbroken and maintain a strong, stable overhead position throughout the carries."
+            ],
+            "sub_title": "10 Rounds for reps"
+          },
+          {
+            "title": "PRVN Reset",
+            "lines": [
+              "1-2 Sets",
+              "1:00/1:00 Pigeon Pose",
+              "1:00/1:00 Samson Stretch",
+              "1:00/1:00 Half Kneeling Hamstring Stretch",
+              "1:00 Elevated Prayer Stretch"
+            ]
+          },
+          {
+            "title": "Optional Accessories",
+            "lines": [
+              "3 Sets:",
+              "12 Bent Over Reverse Flys, light",
+              "15 Wall Anterior Tibialis Raises, slow",
+              ":20/:20 Copenhagen Plank"
+            ],
+            "sub_title": "For Quality"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-30",
+        "source": "cf1013",
+        "source_name": "CrossFit 1013",
+        "url": "https://www.crossfit1013.com/wod",
+        "sections": [
+          {
+            "title": "WOD",
+            "sub_title": "FOR TIME",
+            "lines": [
+              "21-15-9",
+              "Push Up",
+              "Strict Ring Dip",
+              "Strict Pull Up"
+            ]
+          }
+        ],
+        "parser": 1
+      },
+      {
+        "date": "2026-12-30",
+        "source": "tonbridge",
+        "source_name": "CrossFit TonBridge",
+        "url": "https://crossfittonbridge.co.uk/wod/",
+        "sections": [
+          {
+            "title": "Strength",
+            "lines": [
+              "BEAR COMPLEX",
+              "1 Power Clean + 1 Front Squat + 1 Push Press + 1 Back Squat + 1 Push Press"
+            ]
+          },
+          {
+            "title": "METCON",
+            "lines": [
+              "21/18 Cal Row",
+              "15 KB Swings 32/24kg",
+              "9 V-ups"
+            ],
+            "sub_title": "For time",
+            "sub_title2": "5 rounds for time"
+          }
+        ],
+        "parser": 2
+      },
+      {
+        "date": "2026-12-30",
+        "source": "hero",
+        "source_name": "CrossFit Hero Workouts",
+        "hero_story": "",
+        "sections": [
+          {
+            "title": "Meadows",
+            "sub_title": "For time:",
+            "lines": [
+              "20 muscle-ups",
+              "25 lowers from an inverted hang on the rings, slowly, with straight body and arms",
+              "30 ring handstand push-ups",
+              "35 ring rows",
+              "40 ring push-ups"
+            ]
+          }
+        ],
+        "parser": 1
+      },
+      {
+        "date": "2026-12-30",
+        "source": "benchmark",
+        "source_name": "CrossFit Benchmark Workouts",
+        "url": "https://www.wodconnect.com/workout_lists/benchmarks",
+        "sections": [
+          {
+            "title": "ANNIE\" - Benchmark",
+            "lines": [
+              "For time:",
+              "50–40–30–20–10",
+              "Double-Under (Sc. SU x2)",
+              "Sit-up",
+              "*time cap 12:00"
+            ]
+          }
+        ],
+        "note": "Benchmark: ANNIE\" - Benchmark",
+        "parser": 1
+      },
+      {
+        "date": "2026-12-30",
+        "source": "open",
+        "source_name": "CrossFit Open Workouts",
+        "url": "https://games.crossfit.com/workouts/open",
+        "sections": [
+          {
+            "title": "Open 16.3",
+            "lines": [
+              "Complete as many rounds and reps as possible in 7 minutes of:",
+              "10 power snatches",
+              "3 bar muscle-ups",
+              "*Men use 75 lb.*",
+              "*Women use 55 lb.*"
+            ]
+          }
+        ],
+        "note": "Open: Open 16.3",
+        "parser": 1
+      }
     ]
   },
-  "last_updated": "2026-12-29T06:38:15.071981"
+  "last_updated": "2026-12-30T05:29:58.143217"
 }
