@@ -3935,8 +3935,23 @@
         ],
         "note": "Open: Open 19.1",
         "parser": 1
+      },
+      {
+        "date": "2027-01-01",
+        "source": "tonbridge",
+        "source_name": "CrossFit TonBridge",
+        "url": "https://crossfittonbridge.co.uk/wod/",
+        "sections": [
+          {
+            "title": "WORKOUT",
+            "lines": [
+              "Happy New Year!"
+            ]
+          }
+        ],
+        "parser": 2
       }
     ]
   },
-  "last_updated": "2027-01-01T05:46:49.163392"
+  "last_updated": "2027-01-01T09:38:42.658035"
 }
